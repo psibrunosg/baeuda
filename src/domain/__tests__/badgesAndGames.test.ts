@@ -41,6 +41,16 @@ describe('badgesAndGames', () => {
     expect(earned.map((b) => [b.id, b.tier, b.progress])).toEqual([[badgeId, 'gold', 2]]);
   });
 
+  it('never shows more progress than the badge target', () => {
+    let profile = createInitialProfile();
+    for (const place of ['tire', 'clothes', 'tech', 'construction']) {
+      for (const n of [1, 2, 3]) profile = recordStreetDiscovery(profile, `world_${place}_${n}`);
+    }
+    for (const badge of evaluateNeighborhoodBadges(profile)) {
+      expect(badge.progress, badge.id).toBeLessThanOrEqual(badge.target);
+    }
+  });
+
   it('builds 12 matched icon/word memory cards and shuffled connect columns for all decks including professions', () => {
     expect(EVALUATION_DECKS.map((d) => d.id)).toContain('professions');
     expect(EVALUATION_DECKS.map((d) => d.id)).toContain('a2_directions');
