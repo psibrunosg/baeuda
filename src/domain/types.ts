@@ -4,6 +4,7 @@ import type { SchoolSpeechKey } from '../content/speech/school';
 import type { FamilyHomeSpeechKey } from '../content/speech/familyHome';
 import type { BookshopSpeechKey } from '../content/speech/bookshop';
 import type { PetShopSpeechKey } from '../content/speech/petShop';
+import type { PostBankSpeechKey } from '../content/speech/postBank';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -57,7 +58,14 @@ export type ConceptId =
   | 'brush'
   | 'play'
   | 'happy'
-  | 'gentle';
+  | 'gentle'
+  | 'send'
+  | 'letter'
+  | 'package'
+  | 'stamp'
+  | 'weight'
+  | 'pay'
+  | 'change';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -192,7 +200,7 @@ export type BiomeMapId =
   | 'station'
   | 'festival';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -484,6 +492,7 @@ export type SpeechKey =
   | BakerySpeechKey
   | BookshopSpeechKey
   | PetShopSpeechKey
+  | PostBankSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey

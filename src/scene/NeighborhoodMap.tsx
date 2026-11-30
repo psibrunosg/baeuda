@@ -11,6 +11,7 @@ import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
 import { PET_SHOP_TOWN_DOOR } from './petShopLayout';
+import { POST_BANK_TOWN_DOOR } from './postBankLayout';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -861,6 +862,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onInspectCuriosity={onInspectCuriosity}
         onTriggerAudio={makeFlippedShopAudio([0.0, 0.06, 8.8])}
       />
+      {/* Door portal into the Post Office & Bank 2.5D Interior */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...POST_BANK_TOWN_DOOR}
+          color="#facc15"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('interior_post_bank')}
+        />
+      )}
       <SchoolFacade position={[-11.8, 0.04, 8.8]} isNight={timeOfDay === 'night'} />
       {/* Door portal into the Baeuda Academy 2.5D Interior */}
       {onTravelToMap && (

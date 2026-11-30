@@ -26,6 +26,10 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['dog', 'cat', 'feed', 'wash', 'brush', 'play'],
     heard: ['happy', 'gentle'],
   },
+  post_bank_done: {
+    activityId: 'interior_post_bank',
+    concepts: ['send', 'letter', 'package', 'stamp', 'weight', 'coin', 'pay', 'change'],
+  },
 };
 
 /**

@@ -26,6 +26,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'school_task',
   'bookshop_task',
   'pet_shop_task',
+  'post_bank_task',
   'home_task',
   'constellation',
 ];

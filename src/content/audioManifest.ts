@@ -3,6 +3,7 @@ import { BAKERY_AUDIO_LINES } from './speech/bakery';
 import { BARBER_AUDIO_LINES } from './speech/barber';
 import { BOOKSHOP_AUDIO_LINES } from './speech/bookshop';
 import { PET_SHOP_AUDIO_LINES } from './speech/petShop';
+import { POST_BANK_AUDIO_LINES } from './speech/postBank';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1171,6 +1172,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...BAKERY_AUDIO_LINES,
   ...BOOKSHOP_AUDIO_LINES,
   ...PET_SHOP_AUDIO_LINES,
+  ...POST_BANK_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1231,4 +1233,11 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   play: 'petshop_word_play',
   happy: 'petshop_word_happy',
   gentle: 'petshop_word_gentle',
+  send: 'postbank_word_send',
+  letter: 'postbank_word_letter',
+  package: 'postbank_word_package',
+  stamp: 'postbank_word_stamp',
+  weight: 'postbank_word_weight',
+  pay: 'postbank_word_pay',
+  change: 'postbank_word_change',
 };

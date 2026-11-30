@@ -48,6 +48,7 @@ export type GuidanceContext =
   | 'school_task'
   | 'bookshop_task'
   | 'pet_shop_task'
+  | 'post_bank_task'
   | 'home_task'
   | 'constellation';
 
@@ -421,6 +422,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'vet', highlight: true },
       { text: ' asks for · tap the vet to listen again' },
+    ],
+  },
+  post_bank_task: {
+    onboarding: [{ text: 'Toque no que o atendente pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'clerk', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'clerk', highlight: true },
+      { text: ' asks for · tap the clerk to listen again' },
     ],
   },
   home_task: {
