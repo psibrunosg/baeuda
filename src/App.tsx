@@ -663,6 +663,7 @@ export default function App() {
         bookshop_done: { id: 'book', toast: '🎒 +1 📖 New book in backpack!' },
         pet_shop_done: { id: 'petfood', toast: '🎒 +1 🦴 Pet food in backpack!' },
         post_bank_done: { id: 'package', toast: '🎒 +1 📦 Package in backpack!' },
+        boutique_done: { id: 'scarf', toast: '🎒 +1 🧣 Red scarf in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -974,6 +975,8 @@ export default function App() {
                   ? 'pet_shop_task'
                 : activeView === 'map' && currentMapId === 'interior_post_bank'
                   ? 'post_bank_task'
+                : activeView === 'map' && currentMapId === 'interior_boutique'
+                  ? 'boutique_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'
@@ -1080,6 +1083,7 @@ export default function App() {
         onCompletePharmacy={handleCompletePharmacy}
         onTravelToMap={handleTravelToMap}
         onOpenWardrobe={() => {
+          audioPlayer.stop();
           stopVoice();
           setWardrobeOpen(true);
         }}

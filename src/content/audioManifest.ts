@@ -4,6 +4,7 @@ import { BARBER_AUDIO_LINES } from './speech/barber';
 import { BOOKSHOP_AUDIO_LINES } from './speech/bookshop';
 import { PET_SHOP_AUDIO_LINES } from './speech/petShop';
 import { POST_BANK_AUDIO_LINES } from './speech/postBank';
+import { BOUTIQUE_AUDIO_LINES } from './speech/boutique';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1173,6 +1174,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...BOOKSHOP_AUDIO_LINES,
   ...PET_SHOP_AUDIO_LINES,
   ...POST_BANK_AUDIO_LINES,
+  ...BOUTIQUE_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1240,4 +1242,9 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   weight: 'postbank_word_weight',
   pay: 'postbank_word_pay',
   change: 'postbank_word_change',
+  coat: 'boutique_word_coat',
+  hat: 'boutique_word_hat',
+  scarf: 'boutique_word_scarf',
+  mirror: 'boutique_word_mirror',
+  try: 'boutique_word_try',
 };
