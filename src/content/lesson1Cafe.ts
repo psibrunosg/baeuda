@@ -176,6 +176,14 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   play: { id: 'play', color: '#ef4444', position3D: [0.45, -2.2, 0.2], iconSymbol: '🎾' },
   happy: { id: 'happy', color: '#fde047', position3D: [0.75, -2.2, 0.2], iconSymbol: '😊' },
   gentle: { id: 'gentle', color: '#c4b5fd', position3D: [1.05, -2.2, 0.2], iconSymbol: '🤲' },
+  // Post office task (fourth bottom row)
+  send: { id: 'send', color: '#1d4ed8', position3D: [-0.9, -2.55, 0.2], iconSymbol: '📤' },
+  letter: { id: 'letter', color: '#fef3c7', position3D: [-0.6, -2.55, 0.2], iconSymbol: '✉️' },
+  package: { id: 'package', color: '#c28b5b', position3D: [-0.3, -2.55, 0.2], iconSymbol: '📦' },
+  stamp: { id: 'stamp', color: '#b91c1c', position3D: [0.0, -2.55, 0.2], iconSymbol: '🎟️' },
+  weight: { id: 'weight', color: '#0f766e', position3D: [0.3, -2.55, 0.2], iconSymbol: '⚖️' },
+  pay: { id: 'pay', color: '#22c55e', position3D: [0.6, -2.55, 0.2], iconSymbol: '💳' },
+  change: { id: 'change', color: '#86efac', position3D: [0.9, -2.55, 0.2], iconSymbol: '💵' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

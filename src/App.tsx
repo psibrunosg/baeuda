@@ -662,6 +662,7 @@ export default function App() {
         family_done: { id: 'cookie', toast: '🎒 +1 🍪 Cookie from Grandma in backpack!' },
         bookshop_done: { id: 'book', toast: '🎒 +1 📖 New book in backpack!' },
         pet_shop_done: { id: 'petfood', toast: '🎒 +1 🦴 Pet food in backpack!' },
+        post_bank_done: { id: 'package', toast: '🎒 +1 📦 Package in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -971,6 +972,8 @@ export default function App() {
                   ? 'bookshop_task'
                 : activeView === 'map' && currentMapId === 'interior_pet_shop'
                   ? 'pet_shop_task'
+                : activeView === 'map' && currentMapId === 'interior_post_bank'
+                  ? 'post_bank_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'
@@ -1084,6 +1087,12 @@ export default function App() {
           audioPlayer.stop();
           stopVoice();
           setActiveDialogueScenarioId('barber');
+          setTravelDialogueOpen(true);
+        }}
+        onOpenPostBankDialogue={() => {
+          audioPlayer.stop();
+          stopVoice();
+          setActiveDialogueScenarioId('postbank');
           setTravelDialogueOpen(true);
         }}
         onMarketStageChange={setMarketStage}

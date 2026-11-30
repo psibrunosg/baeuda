@@ -57,6 +57,13 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   play: { icon: '🎾', label: 'Play', hint: 'Have fun' },
   happy: { icon: '😊', label: 'Happy', hint: 'Feeling good' },
   gentle: { icon: '🤲', label: 'Gentle', hint: 'Soft and careful' },
+  send: { icon: '📤', label: 'Send', hint: 'Make it travel' },
+  letter: { icon: '✉️', label: 'Letter', hint: 'Paper in an envelope' },
+  package: { icon: '📦', label: 'Package', hint: 'A box in the mail' },
+  stamp: { icon: '🎟️', label: 'Stamp', hint: 'Goes on the letter' },
+  weight: { icon: '⚖️', label: 'Weight', hint: 'How heavy it is' },
+  pay: { icon: '💳', label: 'Pay', hint: 'Give money' },
+  change: { icon: '💵', label: 'Change', hint: 'Money you get back' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

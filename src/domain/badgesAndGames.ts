@@ -132,7 +132,7 @@ export function evaluateNeighborhoodBadges(profile: LearnerProfile): Neighborhoo
   const barberProgress = withInterior('interior_barber', countPrefix(discoveries, 'world_barber_') + (discoveries.includes('world_job_barber') ? 1 : 0));
   const bookProgress = withInterior('interior_bookshop', countPrefix(discoveries, 'world_book_') + (discoveries.includes('world_job_librarian') ? 1 : 0));
   const pizzaProgress = withInterior('interior_pizzeria', countPrefix(discoveries, 'world_pizza_') + (discoveries.includes('world_job_chef') ? 1 : 0));
-  const postProgress = Math.min(2, countPrefix(discoveries, 'world_post_') + countPrefix(discoveries, 'world_bank_') + (discoveries.includes('world_job_postal') ? 1 : 0));
+  const postProgress = withInterior('interior_post_bank', countPrefix(discoveries, 'world_post_') + countPrefix(discoveries, 'world_bank_') + (discoveries.includes('world_job_postal') ? 1 : 0));
   const marketProgress = profile.locations.market === 'familiar' ? 2 : profile.locations.market === 'discovered' ? 1 : 0;
   const plazaProgress = profile.locations.plaza === 'familiar' ? 2 : profile.locations.plaza === 'discovered' ? 1 : 0;
 

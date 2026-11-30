@@ -46,7 +46,7 @@ export const LESSON3_CONCEPTS: readonly ConceptId[] = [
   'slow',
 ] as const;
 
-/** Words taught by the bakery, school, family home, barber, bookshop and pet shop tasks. */
+/** Words taught by the bakery, school, family home, barber, bookshop, pet shop and post office tasks. */
 export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'butter',
   'croissant',
@@ -74,6 +74,13 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'play',
   'happy',
   'gentle',
+  'send',
+  'letter',
+  'package',
+  'stamp',
+  'weight',
+  'pay',
+  'change',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

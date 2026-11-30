@@ -42,6 +42,7 @@ const InteriorBarber = lazy(() => import('./maps/InteriorBarber'));
 const SchoolInteriorMap = lazy(() => import('./maps/SchoolInteriorMap'));
 const InteriorBookshop = lazy(() => import('./maps/InteriorBookshop'));
 const InteriorPetShop = lazy(() => import('./maps/InteriorPetShop'));
+const InteriorPostBank = lazy(() => import('./maps/InteriorPostBank'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
 export type CameraMode = 'fixed_2_5d' | 'overview';
@@ -85,6 +86,7 @@ export interface ExperienceCanvasProps {
   onTravelToMap?: (target: WorldMapId, spawn?: AvatarPose) => void;
   onOpenWardrobe?: () => void;
   onOpenBarberDialogue?: () => void;
+  onOpenPostBankDialogue?: () => void;
   onMarketStageChange?: (stage: MarketStage) => void;
   onCompleteMarket?: () => void;
   onPlazaStageChange?: (stage: PlazaStage) => void;
@@ -602,6 +604,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
             avatarPoseRef={avatarPoseRef}
             teleportRequest={props.teleportRequest}
             onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'interior_post_bank' && (
+        <Suspense fallback={null}>
+          <InteriorPostBank
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onOpenDialogue={props.onOpenPostBankDialogue}
             onTravelToMap={props.onTravelToMap ?? (() => {})}
           />
         </Suspense>
