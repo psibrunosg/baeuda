@@ -914,6 +914,41 @@ body,
   cursor: pointer;
 }
 
+/* "more items" arrow while the bag can still scroll; a bag that fits has an inactive timeline, so it stays hidden */
+@supports (animation-timeline: scroll()) {
+  .inventory-bar::after {
+    content: '›' / '';
+    position: sticky;
+    right: -10px; /* flush with the bar edge, past its padding */
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-left: -28px; /* cancels its width and the gap, so it adds no scroll */
+    border-radius: 999px;
+    background: var(--ink-dark);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    animation: inventory-more linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+}
+
+@keyframes inventory-more {
+  0%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 
 /* Explicit Back to Street Button & Clean Learner Subtitle Pill */
 .back-street-btn {
@@ -2749,7 +2784,7 @@ button:focus-visible {
     max-width: calc(50% - var(--hud-side) - 40px);
   }
 
-  /* shortcut: extra items scroll sideways; wrap or collapse the bag if learners miss them */
+  /* shortcut: extra items scroll sideways behind an arrow; wrap or collapse the bag if learners still miss them */
   .inventory-bar > * {
     flex-shrink: 0;
   }
