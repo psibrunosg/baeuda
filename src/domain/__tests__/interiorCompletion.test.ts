@@ -34,6 +34,13 @@ describe('interior task completion', () => {
     expect(recordInteriorCompletion(profile, 'bakery_welcome', now)).toBe(profile);
   });
 
+  it('leaves a word the learner already knows untouched when it is only heard', () => {
+    const start = createInitialProfile();
+    const big = { ...recordInteriorCompletion(start, 'boutique_done', now).constellation.big!, stage: 'voice' as const, intervalHours: 168 };
+    const done = recordInteriorCompletion({ ...start, constellation: { big } }, 'boutique_done', now);
+    expect(done.constellation.big).toEqual(big);
+  });
+
   it('brings the new words into spaced review', () => {
     const done = recordInteriorCompletion(createInitialProfile(), 'barber_done', now);
     expect(buildSrsReviewPairs(done).map((p) => p.label)).toEqual(

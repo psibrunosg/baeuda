@@ -184,6 +184,12 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   weight: { id: 'weight', color: '#0f766e', position3D: [0.3, -2.55, 0.2], iconSymbol: '⚖️' },
   pay: { id: 'pay', color: '#22c55e', position3D: [0.6, -2.55, 0.2], iconSymbol: '💳' },
   change: { id: 'change', color: '#86efac', position3D: [0.9, -2.55, 0.2], iconSymbol: '💵' },
+  // Boutique task (fifth bottom row)
+  coat: { id: 'coat', color: '#2563eb', position3D: [-0.6, -2.9, 0.2], iconSymbol: '🧥' },
+  hat: { id: 'hat', color: '#facc15', position3D: [-0.3, -2.9, 0.2], iconSymbol: '👒' },
+  scarf: { id: 'scarf', color: '#e11d48', position3D: [0.0, -2.9, 0.2], iconSymbol: '🧣' },
+  mirror: { id: 'mirror', color: '#bae6fd', position3D: [0.3, -2.9, 0.2], iconSymbol: '🪞' },
+  try: { id: 'try', color: '#a78bfa', position3D: [0.6, -2.9, 0.2], iconSymbol: '👕' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
