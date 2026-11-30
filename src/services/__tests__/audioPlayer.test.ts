@@ -44,6 +44,27 @@ describe('createAudioPlayer', () => {
     player.dispose();
   });
 
+  it('loads clips under the site base path and stretches the cues to the clip length', () => {
+    vi.stubEnv('BASE_URL', '/baeuda/');
+    const clip = {
+      duration: (AUDIO_MANIFEST.ask_cup.fallbackDurationMs * 2) / 1000,
+      play: () => Promise.resolve(),
+      pause: () => {},
+    } as unknown as HTMLAudioElement;
+    const createAudioElement = vi.fn(() => clip);
+    const player = createAudioPlayer({ createAudioElement });
+
+    player.play('ask_cup');
+    expect(createAudioElement).toHaveBeenCalledWith('/baeuda/audio/lesson1/ask_cup.mp3');
+
+    clip.onloadedmetadata?.(new Event('loadedmetadata'));
+    expect(player.speechRef.cues.map((c) => c.at)).toEqual(
+      AUDIO_MANIFEST.ask_cup.cues.map((c) => c.at * 2),
+    );
+    player.dispose();
+    vi.unstubAllEnvs();
+  });
+
   it('clears pending fallback timers on dispose without firing onEnded', () => {
     vi.useFakeTimers();
     const onEnded = vi.fn();
