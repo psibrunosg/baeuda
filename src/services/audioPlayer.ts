@@ -171,7 +171,8 @@ export function createAudioPlayer(options: CreateAudioPlayerOptions = {}): Audio
     clearCurrent();
     speechRef.cues = entry.cues;
 
-    const audio = createEl(entry.src);
+    // the manifest path is rooted at the site; GitHub Pages serves the site under /baeuda/
+    const audio = createEl(import.meta.env.BASE_URL + entry.src.slice(1));
     if (!audio) {
       startFallback(token, key, rate, finish);
       return;
@@ -179,6 +180,13 @@ export function createAudioPlayer(options: CreateAudioPlayerOptions = {}): Audio
 
     activeAudio = audio;
     audio.playbackRate = rate;
+
+    // cues were timed against fallbackDurationMs; stretch them to the recorded clip
+    audio.onloadedmetadata = () => {
+      if (token !== playToken || activeAudio !== audio || !Number.isFinite(audio.duration)) return;
+      const stretch = (audio.duration * 1000) / entry.fallbackDurationMs;
+      speechRef.cues = entry.cues.map((cue) => ({ ...cue, at: cue.at * stretch }));
+    };
 
     audio.onended = () => {
       if (token !== playToken || activeAudio !== audio) return;

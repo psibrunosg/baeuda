@@ -1,0 +1,76 @@
+"""Speaks every line of AUDIO_MANIFEST into public/audio/lesson1/<key>.mp3, one voice per character.
+
+Needs `pip install kokoro-onnx`, ffmpeg, and kokoro-v1.0.onnx + voices-v1.0.bin in ~/.cache/kokoro-v1.0
+(or KOKORO_DIR). Run from the repo root: `python scripts/generate_audio.py [key ...]`.
+"""
+
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+NARRATOR = "af_heart"
+SPEED = 0.9
+
+# First match wins; anything unmatched (objects, jobs, city phrases) is the narrator.
+VOICES = [
+    (r"customer_|cafe_guest_|cafe_shift_order_", "af_bella"),
+    (r"hi_leo|demo_|word_|ask_|thanks_|recast_|pour_|choice_|echo_|farewell_|cafe_|quest_leo_", "am_michael"),
+    (r"market_", "af_sarah"),
+    (r"plaza_", "am_puck"),
+    (r"quest_mechanic_", "am_puck"),
+    (r"bakery_", "am_fenrir"),
+    (r"barber_", "am_puck"),
+    (r"school_", "af_aoede"),
+    (r"bookshop_(?!word_)", "af_kore"),
+    (r"petshop_(?!word_)|pet_shop_done", "am_puck"),
+    (r"postbank_(?!word_)|post_bank_done", "am_fenrir"),
+    (r"pizza_", "am_fenrir"),
+    (r"pharm_", "af_sarah"),
+    (r"family_(grandma|cookie)", "af_kore"),
+    (r"family_brother", "am_puck"),
+    (r"family_(?!that_|time_|tv|swing|grill)", "af_sarah"),
+]
+
+
+def voice_for(key: str) -> str:
+    return next((voice for pattern, voice in VOICES if re.match(pattern, key)), NARRATOR)
+
+
+def main() -> None:
+    import numpy as np
+    from kokoro_onnx import Kokoro
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    model = pathlib.Path(os.environ.get("KOKORO_DIR", pathlib.Path.home() / ".cache" / "kokoro-v1.0"))
+    out = root / "public" / "audio" / "lesson1"
+    dump = subprocess.run(
+        [shutil.which("npx"), "vite-node", "scripts/dump-speech.ts"],
+        cwd=root, check=True, capture_output=True, encoding="utf-8",
+    )
+    lines = dict(json.loads(dump.stdout))
+    keys = sys.argv[1:] or list(lines)
+    unknown = [key for key in keys if key not in lines]
+    if unknown:
+        sys.exit(f"unknown keys: {unknown}")
+
+    kokoro = Kokoro(str(model / "kokoro-v1.0.onnx"), str(model / "voices-v1.0.bin"))
+    for number, key in enumerate(keys, 1):
+        samples, rate = kokoro.create(lines[key], voice=voice_for(key), speed=SPEED, lang="en-us")
+        peak = float(np.abs(samples).max())
+        if peak < 0.01:
+            sys.exit(f"{key}: silent output")
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1",
+             "-i", "-", "-b:a", "48k", str(out / f"{key}.mp3")],
+            input=(samples * (0.9 / peak)).astype("<f4").tobytes(),
+            check=True,
+        )
+        print(f"{number}/{len(keys)} {key} {voice_for(key)} {len(samples) / rate:.2f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
