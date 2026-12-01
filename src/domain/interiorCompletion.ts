@@ -45,6 +45,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['wheel', 'tire', 'air', 'pump', 'wrench', 'tight'],
     heard: ['flat', 'ready'],
   },
+  buildsite_done: {
+    activityId: 'interior_construction',
+    concepts: ['careful', 'stone', 'brick', 'build', 'measure', 'wood', 'hammer'],
+    heard: ['tall', 'strong'],
+  },
 };
 
 /**
