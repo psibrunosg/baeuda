@@ -88,6 +88,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'interior_tech_shop',
   'interior_tire_shop',
   'interior_construction',
+  'station',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -334,6 +335,7 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     cameraTargetOffset: [0, 0.35, -0.35],
     shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
     contactShadowScale: 26,
+    portraitPullback: 0.9,
   },
   festival: {
     id: 'festival',

@@ -9,6 +9,7 @@ import type { BoutiqueSpeechKey } from '../content/speech/boutique';
 import type { TechShopSpeechKey } from '../content/speech/techShop';
 import type { TireShopSpeechKey } from '../content/speech/tireShop';
 import type { ConstructionSpeechKey } from '../content/speech/construction';
+import type { StationSpeechKey } from '../content/speech/station';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -100,7 +101,15 @@ export type ConceptId =
   | 'measure'
   | 'tall'
   | 'strong'
-  | 'careful';
+  | 'careful'
+  | 'ticket'
+  | 'platform'
+  | 'departure'
+  | 'arrival'
+  | 'train'
+  | 'on_time'
+  | 'late'
+  | 'next_train';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -532,6 +541,7 @@ export type SpeechKey =
   | TechShopSpeechKey
   | TireShopSpeechKey
   | ConstructionSpeechKey
+  | StationSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey
