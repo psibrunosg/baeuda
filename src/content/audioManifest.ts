@@ -6,6 +6,7 @@ import { PET_SHOP_AUDIO_LINES } from './speech/petShop';
 import { POST_BANK_AUDIO_LINES } from './speech/postBank';
 import { BOUTIQUE_AUDIO_LINES } from './speech/boutique';
 import { TECH_SHOP_AUDIO_LINES } from './speech/techShop';
+import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1177,6 +1178,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...POST_BANK_AUDIO_LINES,
   ...BOUTIQUE_AUDIO_LINES,
   ...TECH_SHOP_AUDIO_LINES,
+  ...TIRE_SHOP_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1258,4 +1260,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   fix: 'techshop_word_fix',
   turn_on: 'techshop_word_turn_on',
   turn_off: 'techshop_word_turn_off',
+  wheel: 'tireshop_word_wheel',
+  tire: 'tireshop_word_tire',
+  air: 'tireshop_word_air',
+  pump: 'tireshop_word_pump',
+  wrench: 'tireshop_word_wrench',
+  tight: 'tireshop_word_tight',
+  flat: 'tireshop_word_flat',
+  ready: 'tireshop_word_ready',
 };
