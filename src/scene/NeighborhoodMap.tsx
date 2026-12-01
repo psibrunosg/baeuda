@@ -15,6 +15,7 @@ import { POST_BANK_TOWN_DOOR } from './postBankLayout';
 import { BOUTIQUE_TOWN_DOOR } from './boutiqueLayout';
 import { TECH_SHOP_TOWN_DOOR } from './techShopLayout';
 import { TIRE_SHOP_TOWN_DOOR } from './tireShopLayout';
+import { CONSTRUCTION_TOWN_DOOR } from './constructionLayout';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -969,6 +970,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('interior_tire_shop')}
+        />
+      )}
+      {/* Door portal into the Work Site 2.5D Interior */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...CONSTRUCTION_TOWN_DOOR}
+          color="#facc15"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('interior_construction')}
         />
       )}
       <InteractiveConstructionSite

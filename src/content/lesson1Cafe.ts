@@ -209,6 +209,16 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   tight: { id: 'tight', color: '#f59e0b', position3D: [0.3, -3.6, 0.2], iconSymbol: '🔩' },
   flat: { id: 'flat', color: '#a16207', position3D: [0.6, -3.6, 0.2], iconSymbol: '📉' },
   ready: { id: 'ready', color: '#22c55e', position3D: [0.9, -3.6, 0.2], iconSymbol: '✅' },
+  // Work site task (eighth bottom row)
+  wood: { id: 'wood', color: '#b47b4e', position3D: [-1.2, -3.95, 0.2], iconSymbol: '🌳' },
+  brick: { id: 'brick', color: '#c2410c', position3D: [-0.9, -3.95, 0.2], iconSymbol: '🧱' },
+  stone: { id: 'stone', color: '#9ca3af', position3D: [-0.6, -3.95, 0.2], iconSymbol: '🗿' },
+  hammer: { id: 'hammer', color: '#a16207', position3D: [-0.3, -3.95, 0.2], iconSymbol: '🔨' },
+  build: { id: 'build', color: '#f97316', position3D: [0.0, -3.95, 0.2], iconSymbol: '🏗️' },
+  measure: { id: 'measure', color: '#fde047', position3D: [0.3, -3.95, 0.2], iconSymbol: '📏' },
+  tall: { id: 'tall', color: '#38bdf8', position3D: [0.6, -3.95, 0.2], iconSymbol: '🦒' },
+  strong: { id: 'strong', color: '#dc2626', position3D: [0.9, -3.95, 0.2], iconSymbol: '💪' },
+  careful: { id: 'careful', color: '#facc15', position3D: [1.2, -3.95, 0.2], iconSymbol: '⚠️' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

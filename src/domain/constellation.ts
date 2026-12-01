@@ -103,6 +103,15 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'tight',
   'flat',
   'ready',
+  'wood',
+  'brick',
+  'stone',
+  'hammer',
+  'build',
+  'measure',
+  'tall',
+  'strong',
+  'careful',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

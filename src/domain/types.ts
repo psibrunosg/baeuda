@@ -8,6 +8,7 @@ import type { PostBankSpeechKey } from '../content/speech/postBank';
 import type { BoutiqueSpeechKey } from '../content/speech/boutique';
 import type { TechShopSpeechKey } from '../content/speech/techShop';
 import type { TireShopSpeechKey } from '../content/speech/tireShop';
+import type { ConstructionSpeechKey } from '../content/speech/construction';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -90,7 +91,16 @@ export type ConceptId =
   | 'wrench'
   | 'tight'
   | 'flat'
-  | 'ready';
+  | 'ready'
+  | 'wood'
+  | 'brick'
+  | 'stone'
+  | 'hammer'
+  | 'build'
+  | 'measure'
+  | 'tall'
+  | 'strong'
+  | 'careful';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -225,7 +235,7 @@ export type BiomeMapId =
   | 'station'
   | 'festival';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -521,6 +531,7 @@ export type SpeechKey =
   | BoutiqueSpeechKey
   | TechShopSpeechKey
   | TireShopSpeechKey
+  | ConstructionSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey

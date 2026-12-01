@@ -86,6 +86,15 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   tight: { icon: '🔩', label: 'Tight', hint: 'It does not move' },
   flat: { icon: '📉', label: 'Flat', hint: 'No air inside' },
   ready: { icon: '✅', label: 'Ready', hint: 'You can go now' },
+  wood: { icon: '🌳', label: 'Wood', hint: 'It comes from trees' },
+  brick: { icon: '🧱', label: 'Brick', hint: 'A red block for walls' },
+  stone: { icon: '🗿', label: 'Stone', hint: 'A hard grey rock' },
+  hammer: { icon: '🔨', label: 'Hammer', hint: 'It hits things' },
+  build: { icon: '🏗️', label: 'Build', hint: 'Make a wall or a house' },
+  measure: { icon: '📏', label: 'Measure', hint: 'Find how long it is' },
+  tall: { icon: '🦒', label: 'Tall', hint: 'It goes up high' },
+  strong: { icon: '💪', label: 'Strong', hint: 'It does not break' },
+  careful: { icon: '⚠️', label: 'Careful', hint: 'Watch out' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

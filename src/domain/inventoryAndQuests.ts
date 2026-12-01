@@ -29,6 +29,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   cookie: { id: 'cookie', icon: '🍪', label: 'Cookie', speechKey: 'family_cookie' },
   scarf: { id: 'scarf', icon: '🧣', label: 'Scarf', speechKey: 'boutique_word_scarf' },
   wrench: { id: 'wrench', icon: '🔧', label: 'Wrench', speechKey: 'tireshop_word_wrench' },
+  hammer: { id: 'hammer', icon: '🔨', label: 'Hammer', speechKey: 'buildsite_word_hammer' },
 };
 
 export interface NpcQuest {
