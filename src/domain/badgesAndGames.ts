@@ -123,7 +123,7 @@ export function evaluateNeighborhoodBadges(profile: LearnerProfile): Neighborhoo
 
   const cafeProgress = Math.min(3, cycles.length + (concepts.includes('coffee') ? 1 : 0));
   const bakeryProgress = withInterior('interior_bakery', countPrefix(discoveries, 'world_bakery_'));
-  const tireProgress = Math.min(2, countPrefix(discoveries, 'world_tire_'));
+  const tireProgress = withInterior('interior_tire_shop', countPrefix(discoveries, 'world_tire_'));
   const clothesProgress = withInterior('interior_boutique', countPrefix(discoveries, 'world_clothes_'));
   const techProgress = withInterior('interior_tech_shop', countPrefix(discoveries, 'world_tech_'));
   const constructionProgress = Math.min(2, countPrefix(discoveries, 'world_construction_'));

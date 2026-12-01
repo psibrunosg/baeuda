@@ -665,6 +665,7 @@ export default function App() {
         post_bank_done: { id: 'package', toast: '🎒 +1 📦 Package in backpack!' },
         boutique_done: { id: 'scarf', toast: '🎒 +1 🧣 Red scarf in backpack!' },
         techshop_done: { id: 'headphones', toast: '🎒 +1 🎧 Headphones in backpack!' },
+        tireshop_done: { id: 'wrench', toast: '🎒 +1 🔧 Wrench in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -980,6 +981,8 @@ export default function App() {
                   ? 'boutique_task'
                 : activeView === 'map' && currentMapId === 'interior_tech_shop'
                   ? 'tech_shop_task'
+                : activeView === 'map' && currentMapId === 'interior_tire_shop'
+                  ? 'tire_shop_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'

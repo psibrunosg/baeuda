@@ -95,6 +95,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'fix',
   'turn_on',
   'turn_off',
+  'wheel',
+  'tire',
+  'air',
+  'pump',
+  'wrench',
+  'tight',
+  'flat',
+  'ready',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

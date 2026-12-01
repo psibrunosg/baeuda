@@ -40,6 +40,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['laptop', 'phone', 'screen', 'fix', 'charge', 'turn_on', 'turn_off'],
     heard: ['battery', 'broken'],
   },
+  tireshop_done: {
+    activityId: 'interior_tire_shop',
+    concepts: ['wheel', 'tire', 'air', 'pump', 'wrench', 'tight'],
+    heard: ['flat', 'ready'],
+  },
 };
 
 /**

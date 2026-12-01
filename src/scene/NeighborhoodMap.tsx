@@ -14,6 +14,7 @@ import { PET_SHOP_TOWN_DOOR } from './petShopLayout';
 import { POST_BANK_TOWN_DOOR } from './postBankLayout';
 import { BOUTIQUE_TOWN_DOOR } from './boutiqueLayout';
 import { TECH_SHOP_TOWN_DOOR } from './techShopLayout';
+import { TIRE_SHOP_TOWN_DOOR } from './tireShopLayout';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -960,6 +961,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onInspectCuriosity={onInspectCuriosity}
         onTriggerAudio={makeFlippedShopAudio([13.5, 0.06, 3.4])}
       />
+      {/* Door portal into the Tire Shop 2.5D Interior */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...TIRE_SHOP_TOWN_DOOR}
+          color="#f59e0b"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('interior_tire_shop')}
+        />
+      )}
       <InteractiveConstructionSite
         position={[16.6, 0.06, 3.4]}
         rotationY={Math.PI}
