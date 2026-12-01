@@ -57,18 +57,23 @@ export const STATION_EXIT = {
   proximityRadius: 0.42,
 };
 
-/** North-east corner of the town, in front of the station entrance, facing south. */
+/**
+ * South of Avenida Sul, east of the river: open ground on three sides. The ring sits at the south mouth of the
+ * gatehouse's passage, so a straight walk from the avenue goes through the passage (or round it) and never stalls.
+ */
 export const STATION_TOWN_DOOR = {
-  position: [16.6, 0.04, -7.0] as [number, number, number],
+  position: [14.6, 0.04, 10.1] as [number, number, number],
   radius: 0.3,
   proximityRadius: 0.3,
 };
 
 /** South of the door, out of its reach. */
-export const STATION_TOWN_RETURN: AvatarPose = { x: 16.6, y: 0.06, z: -6.0, yaw: 0 };
+export const STATION_TOWN_RETURN: AvatarPose = { x: 14.6, y: 0.06, z: 11.1, yaw: Math.PI };
 
-/** The entrance building, behind its door. */
-export const STATION_TOWN_BUILDING: [number, number] = [16.6, -8.5];
+/** The gatehouse: centre of its footprint, front on +z, with a 1 m passage down the middle. */
+export const STATION_TOWN_BUILDING: [number, number] = [14.6, 8.75];
+/** The two wings; the passage between them (x 14.1 to 15.1) is open. */
 export const STATION_TOWN_OBSTACLES: readonly Aabb[] = [
-  lotBox(STATION_TOWN_BUILDING[0], STATION_TOWN_BUILDING[1], 1.3, 0.95),
+  lotBox(STATION_TOWN_BUILDING[0] - 0.9, STATION_TOWN_BUILDING[1], 0.4, 0.95),
+  lotBox(STATION_TOWN_BUILDING[0] + 0.9, STATION_TOWN_BUILDING[1], 0.4, 0.95),
 ];

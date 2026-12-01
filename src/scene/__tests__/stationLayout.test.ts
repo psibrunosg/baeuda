@@ -36,6 +36,19 @@ const distance = (p: { x: number; z: number }, portal: { position: [number, numb
 const inside = (x: number, z: number, o: { minX: number; maxX: number; minZ: number; maxZ: number }) =>
   x > o.minX && x < o.maxX && z > o.minZ && z < o.maxZ;
 
+/** The east of the town (NeighborhoodMap OBSTACLE_AABBS) and the gatehouse wings. */
+const TOWN_LOTS = [
+  lotBox(13.5, -3.5, 1.4, 1.05), // barber
+  lotBox(16.6, -3.5, 1.4, 1.05), // tech
+  lotBox(13.5, 3.4, 1.4, 1.05), // tire shop
+  lotBox(16.6, 3.4, 1.4, 1.05), // construction
+  lotBox(4.2, -8.2, 2.9, 1.9), // park lake
+];
+const TOWN_OBSTACLES = [...TOWN_LOTS, ...STATION_TOWN_OBSTACLES];
+/** East River (open on the two bridges) and the south sea, as NeighborhoodMap isWaterBlocked has them. */
+const isTownWater = (x: number, z: number) =>
+  (x > 9.45 && x < 11.75 && z > -8.5 && !(z >= -1.4 && z <= 0.4) && !(z >= 5.6 && z <= 7.4)) || z > 12.2;
+
 /** Every place a tap can land: the train has two. */
 const spots: ReadonlyArray<readonly [string, StationSpot]> = [
   ...Object.entries(STATION_TARGETS),
@@ -48,7 +61,13 @@ const hitBox = ({ at, hit }: StationSpot) =>
   );
 
 /** Walks as WorldMapBase does (3.2 m/s, 60 fps, slide along obstacles) and returns where it ends. */
-function walk(from: readonly [number, number], to: readonly [number, number], obstacles = STATION_OBSTACLES, bounds = config.bounds) {
+function walk(
+  from: readonly [number, number],
+  to: readonly [number, number],
+  obstacles = STATION_OBSTACLES,
+  bounds = config.bounds,
+  blocker?: (x: number, z: number) => boolean,
+) {
   const { minX, maxX, minZ, maxZ } = bounds;
   let [x, z] = from;
   const step = 3.2 / 60;
@@ -63,6 +82,7 @@ function walk(from: readonly [number, number], to: readonly [number, number], ob
       x,
       z,
       obstacles,
+      blocker,
     );
     if (Math.hypot(nx - x, nz - z) < s * 0.15) break;
     [x, z] = [nx, nz];
@@ -175,50 +195,84 @@ describe('station town gate', () => {
     }
   });
 
-  it('puts the door in the north-east corner, off the streets, the river and the neighbours', () => {
+  it('puts the door south of Avenida Sul, east of the river, clear of the streets and the neighbours', () => {
     const [x, , z] = STATION_TOWN_DOOR.position;
     const r = STATION_TOWN_DOOR.radius;
-    const [building] = STATION_TOWN_OBSTACLES;
-    expect(x + r).toBeLessThan(townBounds.maxX);
-    expect(z - r).toBeGreaterThan(townBounds.minZ);
-    expect(z + r).toBeLessThan(-1.5); // Main Avenue (z -0.5, 2 wide) and its sidewalk
-    expect(STATION_TOWN_RETURN.z).toBeLessThan(-1.5);
-    expect(building.minX).toBeGreaterThan(11.75); // East River
-    // the lots of the barber and the tech shop (NeighborhoodMap OBSTACLE_AABBS), the park lake, the forest trees
-    for (const lot of [lotBox(13.5, -3.5, 1.4, 1.05), lotBox(16.6, -3.5, 1.4, 1.05), lotBox(4.2, -8.2, 2.9, 1.9)]) {
-      expect(building.maxX <= lot.minX || building.minX >= lot.maxX || building.maxZ <= lot.minZ || building.minZ >= lot.maxZ).toBe(true);
+    const [west, east] = STATION_TOWN_OBSTACLES;
+    expect(x - r).toBeGreaterThan(11.75); // East River
+    expect(west.minX).toBeGreaterThan(11.75);
+    expect(east.maxX).toBeLessThan(townBounds.maxX);
+    expect(west.minZ).toBeGreaterThan(7.5); // Avenida Sul (z 6.5, 2 wide)
+    expect(STATION_TOWN_RETURN.z).toBeLessThan(12.2); // the sea
+    expect(z + r).toBeLessThan(12.2);
+    for (const lot of TOWN_LOTS) {
+      for (const wing of STATION_TOWN_OBSTACLES) {
+        expect(wing.maxX <= lot.minX || wing.minX >= lot.maxX || wing.maxZ <= lot.minZ || wing.minZ >= lot.maxZ).toBe(true);
+      }
       expect(inside(x, z, lot) || inside(STATION_TOWN_RETURN.x, STATION_TOWN_RETURN.z, lot)).toBe(false);
     }
-    expect(building.minZ - -11.2).toBeGreaterThan(1.5); // trees at z -12.6 and -11.2
-    // the door ring and the return stay in front of the building, outside it
-    expect(z - r).toBeGreaterThan(building.maxZ);
-    expect(inside(STATION_TOWN_RETURN.x, STATION_TOWN_RETURN.z, building)).toBe(false);
-    expect(STATION_TOWN_DOOR.position[0]).toBeGreaterThan(building.minX);
-    expect(STATION_TOWN_DOOR.position[0]).toBeLessThan(building.maxX);
+    // the ring and the return stay in front of the building, out of both wings
+    expect(z - r).toBeGreaterThan(west.maxZ);
+    for (const wing of STATION_TOWN_OBSTACLES) {
+      expect(inside(STATION_TOWN_RETURN.x, STATION_TOWN_RETURN.z, wing)).toBe(false);
+      expect(inside(x, z, wing)).toBe(false);
+    }
   });
 
-  it('draws the building inside its lot, with its steps short of the door ring', () => {
-    const [building] = STATION_TOWN_OBSTACLES;
+  it('draws the gatehouse inside its footprint, short of the door ring, with a passage 1 m wide', () => {
+    const [west, east] = STATION_TOWN_OBSTACLES;
     const [cx, cz] = STATION_TOWN_BUILDING;
+    expect(east.minX - west.maxX).toBeGreaterThanOrEqual(1);
+    expect(STATION_TOWN_DOOR.position[0]).toBeGreaterThan(west.maxX);
+    expect(STATION_TOWN_DOOR.position[0]).toBeLessThan(east.minX);
     for (const part of Object.values(stationGateGeometry())) {
       part.computeBoundingBox();
       const { min, max } = part.boundingBox!;
-      expect(cx + min.x).toBeGreaterThanOrEqual(building.minX - 1e-6);
-      expect(cx + max.x).toBeLessThanOrEqual(building.maxX + 1e-6);
-      expect(cz + min.z).toBeGreaterThanOrEqual(building.minZ - 1e-6);
+      expect(cx + min.x).toBeGreaterThanOrEqual(west.minX - 1e-6);
+      expect(cx + max.x).toBeLessThanOrEqual(east.maxX + 1e-6);
+      expect(cz + min.z).toBeGreaterThanOrEqual(west.minZ - 1e-6);
       expect(cz + max.z).toBeLessThan(STATION_TOWN_DOOR.position[2] - STATION_TOWN_DOOR.radius);
     }
   });
 
-  it('can be reached on foot from the barber, through the gap between the two shops', () => {
-    const lots = [lotBox(13.5, -3.5, 1.4, 1.05), lotBox(16.6, -3.5, 1.4, 1.05), ...STATION_TOWN_OBSTACLES];
-    expect(lotBox(16.6, -3.5, 1.4, 1.05).minX - lotBox(13.5, -3.5, 1.4, 1.05).maxX).toBeGreaterThan(0.2);
-    // two straight walks: up the gap, then to the door (one straight line would slide away along the tech shop)
-    const gap = lotBox(13.5, -3.5, 1.4, 1.05).maxX + 0.15;
-    const up = walk([BARBER_TOWN_RETURN.x, BARBER_TOWN_RETURN.z], [gap, -5.2], lots, townBounds);
-    const door = walk(up.end, [STATION_TOWN_DOOR.position[0], STATION_TOWN_DOOR.position[2]], lots, townBounds);
-    expect(Math.hypot(up.end[0] - gap, up.end[1] + 5.2)).toBeLessThan(0.1);
-    expect(Math.hypot(door.end[0] - STATION_TOWN_DOOR.position[0], door.end[1] - STATION_TOWN_DOOR.position[2])).toBeLessThan(0.1);
+  const [doorX, , doorZ] = STATION_TOWN_DOOR.position;
+  const arrived = (end: readonly [number, number]) => Math.hypot(end[0] - doorX, end[1] - doorZ) < STATION_TOWN_DOOR.proximityRadius;
+
+  it('is one straight tap away from the common starting points of the east side', () => {
+    const starts: Record<string, readonly [number, number]> = {
+      'east end of bridge 2': [11.9, 6.5],
+      'tire shop return': [TIRE_SHOP_TOWN_RETURN.x, TIRE_SHOP_TOWN_RETURN.z],
+      'construction return': [CONSTRUCTION_TOWN_RETURN.x, CONSTRUCTION_TOWN_RETURN.z],
+      'Avenida Sul, west': [12.5, 6.5],
+      'Avenida Sul, above the passage': [14.6, 6.5],
+      'Avenida Sul, above the east wing': [15.6, 6.5],
+      'Avenida Sul, east end': [17.5, 6.5],
+    };
+    for (const [name, from] of Object.entries(starts)) {
+      expect(arrived(walk(from, [doorX, doorZ], TOWN_OBSTACLES, townBounds, isTownWater).end), name).toBe(true);
+    }
+  });
+
+  it('is reached from the town spawn along the streets: avenue, riverside street, bridge 2, then the door', () => {
+    // The east district north of Avenida Sul is a dead end (0.3 m gaps between the shops), so the way is round by bridge 2.
+    const spawn = WORLD_MAP_REGISTRY.town.defaultSpawn;
+    let at: readonly [number, number] = [spawn.x, spawn.z];
+    for (const stop of [[7.4, -0.5], [7.4, 6.5], [12.0, 6.5], [doorX, doorZ]] as const) {
+      at = walk(at, stop, TOWN_OBSTACLES, townBounds, isTownWater).end;
+      expect(Math.hypot(at[0] - stop[0], at[1] - stop[1])).toBeLessThan(0.1);
+    }
+  });
+
+  it('can be walked to with the keys: straight down the passage, or round either wing', () => {
+    // straight south from above the passage
+    expect(walk([doorX, 6.5], [doorX, 12.0], TOWN_OBSTACLES, townBounds, isTownWater).end[1]).toBeGreaterThan(doorZ);
+    // west of the building: south, then east to the ring
+    const [west, east] = STATION_TOWN_OBSTACLES;
+    const down = walk([west.minX - 0.5, 6.5], [west.minX - 0.5, doorZ], TOWN_OBSTACLES, townBounds, isTownWater);
+    expect(arrived(walk(down.end, [doorX, doorZ], TOWN_OBSTACLES, townBounds, isTownWater).end)).toBe(true);
+    // east of the building
+    const downEast = walk([east.maxX + 0.5, 6.5], [east.maxX + 0.5, doorZ], TOWN_OBSTACLES, townBounds, isTownWater);
+    expect(arrived(walk(downEast.end, [doorX, doorZ], TOWN_OBSTACLES, townBounds, isTownWater).end)).toBe(true);
   });
 });
 
