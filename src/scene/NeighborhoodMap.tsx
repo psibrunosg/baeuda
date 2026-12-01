@@ -61,6 +61,7 @@ import {
   ResidentialHouse,
   SouthBeachAndPier,
 } from './TownBuildings';
+import { walkDirection } from './walkInput';
 
 export type { AvatarPose } from './worldNavigation';
 
@@ -442,12 +443,7 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
     if (!avatar) return;
 
     const keys = keysRef.current;
-    let dx = 0;
-    let dz = 0;
-    if (keys.KeyA || keys.ArrowLeft) dx -= 1;
-    if (keys.KeyD || keys.ArrowRight) dx += 1;
-    if (keys.KeyW || keys.ArrowUp) dz -= 1;
-    if (keys.KeyS || keys.ArrowDown) dz += 1;
+    let [dx, dz] = walkDirection(keys);
 
     if (dx !== 0 || dz !== 0) {
       const len = Math.hypot(dx, dz);
