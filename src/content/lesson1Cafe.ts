@@ -200,6 +200,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   fix: { id: 'fix', color: '#f97316', position3D: [0.6, -3.25, 0.2], iconSymbol: '🪛' },
   turn_on: { id: 'turn_on', color: '#fde047', position3D: [0.9, -3.25, 0.2], iconSymbol: '💡' },
   turn_off: { id: 'turn_off', color: '#64748b', position3D: [1.2, -3.25, 0.2], iconSymbol: '📴' },
+  // Tire shop task (seventh bottom row)
+  wheel: { id: 'wheel', color: '#94a3b8', position3D: [-1.2, -3.6, 0.2], iconSymbol: '🎡' },
+  tire: { id: 'tire', color: '#334155', position3D: [-0.9, -3.6, 0.2], iconSymbol: '🔘' },
+  air: { id: 'air', color: '#bae6fd', position3D: [-0.6, -3.6, 0.2], iconSymbol: '💨' },
+  pump: { id: 'pump', color: '#dc2626', position3D: [-0.3, -3.6, 0.2], iconSymbol: '🎈' },
+  wrench: { id: 'wrench', color: '#cbd5e1', position3D: [0.0, -3.6, 0.2], iconSymbol: '🔧' },
+  tight: { id: 'tight', color: '#f59e0b', position3D: [0.3, -3.6, 0.2], iconSymbol: '🔩' },
+  flat: { id: 'flat', color: '#a16207', position3D: [0.6, -3.6, 0.2], iconSymbol: '📉' },
+  ready: { id: 'ready', color: '#22c55e', position3D: [0.9, -3.6, 0.2], iconSymbol: '✅' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

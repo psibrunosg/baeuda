@@ -78,6 +78,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   fix: { icon: '🪛', label: 'Fix', hint: 'Make it work again' },
   turn_on: { icon: '💡', label: 'Turn on', hint: 'Make it start' },
   turn_off: { icon: '📴', label: 'Turn off', hint: 'Make it stop' },
+  wheel: { icon: '🎡', label: 'Wheel', hint: 'It turns under the car' },
+  tire: { icon: '🔘', label: 'Tire', hint: 'The rubber on the wheel' },
+  air: { icon: '💨', label: 'Air', hint: 'It goes in the tire' },
+  pump: { icon: '🎈', label: 'Pump', hint: 'It pushes air in' },
+  wrench: { icon: '🔧', label: 'Wrench', hint: 'A tool for nuts' },
+  tight: { icon: '🔩', label: 'Tight', hint: 'It does not move' },
+  flat: { icon: '📉', label: 'Flat', hint: 'No air inside' },
+  ready: { icon: '✅', label: 'Ready', hint: 'You can go now' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;
