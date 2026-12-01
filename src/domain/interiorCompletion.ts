@@ -50,6 +50,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['stone', 'brick', 'build', 'measure', 'wood', 'hammer'],
     heard: ['careful', 'tall', 'strong'],
   },
+  station_done: {
+    activityId: 'map_station',
+    concepts: ['ticket', 'platform', 'departure', 'arrival', 'train'],
+    heard: ['on_time', 'late', 'next_train'],
+  },
 };
 
 /**

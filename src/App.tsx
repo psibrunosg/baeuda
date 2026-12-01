@@ -667,6 +667,7 @@ export default function App() {
         techshop_done: { id: 'headphones', toast: '🎒 +1 🎧 Headphones in backpack!' },
         tireshop_done: { id: 'wrench', toast: '🎒 +1 🔧 Wrench in backpack!' },
         buildsite_done: { id: 'hammer', toast: '🎒 +1 🔨 Hammer in backpack!' },
+        station_done: { id: 'train_ticket', toast: '🎒 +1 🎫 Train ticket in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -986,6 +987,8 @@ export default function App() {
                   ? 'tire_shop_task'
                 : activeView === 'map' && currentMapId === 'interior_construction'
                   ? 'construction_task'
+                : activeView === 'map' && currentMapId === 'station'
+                  ? 'station_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'

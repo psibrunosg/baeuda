@@ -31,6 +31,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'tech_shop_task',
   'tire_shop_task',
   'construction_task',
+  'station_task',
   'home_task',
   'constellation',
 ];

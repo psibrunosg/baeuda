@@ -95,6 +95,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   tall: { icon: '🦒', label: 'Tall', hint: 'It goes up high' },
   strong: { icon: '💪', label: 'Strong', hint: 'It does not break' },
   careful: { icon: '⚠️', label: 'Careful', hint: 'Watch out' },
+  ticket: { icon: '🎫', label: 'Ticket', hint: 'You need it for the train' },
+  platform: { icon: '🚏', label: 'Platform', hint: 'Where you wait for the train' },
+  departure: { icon: '🛫', label: 'Departure', hint: 'The train leaves' },
+  arrival: { icon: '🛬', label: 'Arrival', hint: 'The train comes in' },
+  train: { icon: '🚆', label: 'Train', hint: 'It runs on rails' },
+  on_time: { icon: '⏱️', label: 'On time', hint: 'Not early, not late' },
+  late: { icon: '⏰', label: 'Late', hint: 'After the right time' },
+  next_train: { icon: '🚄', label: 'Next train', hint: 'The one that comes after' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

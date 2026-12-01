@@ -16,6 +16,8 @@ import { BOUTIQUE_TOWN_DOOR } from './boutiqueLayout';
 import { TECH_SHOP_TOWN_DOOR } from './techShopLayout';
 import { TIRE_SHOP_TOWN_DOOR } from './tireShopLayout';
 import { CONSTRUCTION_TOWN_DOOR } from './constructionLayout';
+import { STATION_TOWN_BUILDING, STATION_TOWN_DOOR, STATION_TOWN_OBSTACLES } from './stationLayout';
+import { StationTownGate } from './StationTownGate';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -123,6 +125,7 @@ const OBSTACLE_AABBS: readonly Aabb[] = [
   lotBox(16.6, -3.5, 1.4, 1.05),  // Tech & Phone
   lotBox(13.5, 3.4, 1.4, 1.05),   // Tire Shop
   lotBox(16.6, 3.4, 1.4, 1.05),   // Construction Site
+  ...STATION_TOWN_OBSTACLES,      // Grand Station entrance
   // Z5: Street Furniture along South Promenade
   lotBox(-4.0, 9.2, 0.95, 0.55),  // Bus Stop Shelter
   lotBox(4.2, 9.3, 0.7, 0.4),     // Seaside Bench
@@ -989,6 +992,18 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onInspectCuriosity={onInspectCuriosity}
         onTriggerAudio={makeFlippedShopAudio([16.6, 0.06, 3.4])}
       />
+
+      <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {/* Portal into Grand Station, at the south mouth of the gatehouse passage */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...STATION_TOWN_DOOR}
+          color="#38bdf8"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('station')}
+        />
+      )}
 
       {/* Walk target destination ring */}
       <mesh ref={walkRingRef} visible={false} rotation={[-Math.PI / 2, 0, 0]}>

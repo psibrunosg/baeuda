@@ -8,6 +8,7 @@ import { BOUTIQUE_AUDIO_LINES } from './speech/boutique';
 import { TECH_SHOP_AUDIO_LINES } from './speech/techShop';
 import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
+import { STATION_AUDIO_LINES } from './speech/station';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1181,6 +1182,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...TECH_SHOP_AUDIO_LINES,
   ...TIRE_SHOP_AUDIO_LINES,
   ...CONSTRUCTION_AUDIO_LINES,
+  ...STATION_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1279,4 +1281,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   tall: 'buildsite_word_tall',
   strong: 'buildsite_word_strong',
   careful: 'buildsite_word_careful',
+  ticket: 'station_word_ticket',
+  platform: 'station_word_platform',
+  departure: 'station_word_departure',
+  arrival: 'station_word_arrival',
+  train: 'station_word_train',
+  on_time: 'station_word_on_time',
+  late: 'station_word_late',
+  next_train: 'station_word_next_train',
 };
