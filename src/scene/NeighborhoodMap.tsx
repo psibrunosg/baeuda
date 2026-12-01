@@ -994,7 +994,7 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
       />
 
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
-      {/* Door portal into Grand Station (north-east corner) */}
+      {/* Portal into Grand Station, at the south mouth of the gatehouse passage */}
       {onTravelToMap && (
         <PortalTrigger
           {...STATION_TOWN_DOOR}
