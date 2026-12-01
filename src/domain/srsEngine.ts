@@ -69,6 +69,15 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   scarf: { icon: '🧣', label: 'Scarf', hint: 'Goes around your neck' },
   mirror: { icon: '🪞', label: 'Mirror', hint: 'You see yourself' },
   try: { icon: '👕', label: 'Try on', hint: 'Wear it to check' },
+  phone: { icon: '📱', label: 'Phone', hint: 'You call with it' },
+  laptop: { icon: '💻', label: 'Laptop', hint: 'A computer you carry' },
+  battery: { icon: '🔋', label: 'Battery', hint: 'Keeps it working' },
+  charge: { icon: '🔌', label: 'Charge', hint: 'Fill the battery' },
+  screen: { icon: '🖥️', label: 'Screen', hint: 'You look at it' },
+  broken: { icon: '💔', label: 'Broken', hint: 'It does not work' },
+  fix: { icon: '🪛', label: 'Fix', hint: 'Make it work again' },
+  turn_on: { icon: '💡', label: 'Turn on', hint: 'Make it start' },
+  turn_off: { icon: '📴', label: 'Turn off', hint: 'Make it stop' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

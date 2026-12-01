@@ -29,6 +29,7 @@ VOICES = [
     (r"petshop_(?!word_)|pet_shop_done", "am_puck"),
     (r"postbank_(?!word_)|post_bank_done", "am_fenrir"),
     (r"boutique_(?!word_)", "af_nova"),
+    (r"techshop_(?!word_)", "am_eric"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
     (r"family_(grandma|cookie)", "af_kore"),

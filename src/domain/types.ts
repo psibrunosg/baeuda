@@ -6,6 +6,7 @@ import type { BookshopSpeechKey } from '../content/speech/bookshop';
 import type { PetShopSpeechKey } from '../content/speech/petShop';
 import type { PostBankSpeechKey } from '../content/speech/postBank';
 import type { BoutiqueSpeechKey } from '../content/speech/boutique';
+import type { TechShopSpeechKey } from '../content/speech/techShop';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -71,7 +72,16 @@ export type ConceptId =
   | 'hat'
   | 'scarf'
   | 'mirror'
-  | 'try';
+  | 'try'
+  | 'phone'
+  | 'laptop'
+  | 'battery'
+  | 'charge'
+  | 'screen'
+  | 'broken'
+  | 'fix'
+  | 'turn_on'
+  | 'turn_off';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -206,7 +216,7 @@ export type BiomeMapId =
   | 'station'
   | 'festival';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -500,6 +510,7 @@ export type SpeechKey =
   | PetShopSpeechKey
   | PostBankSpeechKey
   | BoutiqueSpeechKey
+  | TechShopSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey

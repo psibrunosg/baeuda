@@ -190,6 +190,16 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   scarf: { id: 'scarf', color: '#e11d48', position3D: [0.0, -2.9, 0.2], iconSymbol: '🧣' },
   mirror: { id: 'mirror', color: '#bae6fd', position3D: [0.3, -2.9, 0.2], iconSymbol: '🪞' },
   try: { id: 'try', color: '#a78bfa', position3D: [0.6, -2.9, 0.2], iconSymbol: '👕' },
+  // Tech shop task (sixth bottom row)
+  phone: { id: 'phone', color: '#0ea5e9', position3D: [-1.2, -3.25, 0.2], iconSymbol: '📱' },
+  laptop: { id: 'laptop', color: '#94a3b8', position3D: [-0.9, -3.25, 0.2], iconSymbol: '💻' },
+  battery: { id: 'battery', color: '#22c55e', position3D: [-0.6, -3.25, 0.2], iconSymbol: '🔋' },
+  charge: { id: 'charge', color: '#f59e0b', position3D: [-0.3, -3.25, 0.2], iconSymbol: '🔌' },
+  screen: { id: 'screen', color: '#38bdf8', position3D: [0.0, -3.25, 0.2], iconSymbol: '🖥️' },
+  broken: { id: 'broken', color: '#ef4444', position3D: [0.3, -3.25, 0.2], iconSymbol: '💔' },
+  fix: { id: 'fix', color: '#f97316', position3D: [0.6, -3.25, 0.2], iconSymbol: '🪛' },
+  turn_on: { id: 'turn_on', color: '#fde047', position3D: [0.9, -3.25, 0.2], iconSymbol: '💡' },
+  turn_off: { id: 'turn_off', color: '#64748b', position3D: [1.2, -3.25, 0.2], iconSymbol: '📴' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

@@ -86,6 +86,15 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'scarf',
   'mirror',
   'try',
+  'phone',
+  'laptop',
+  'battery',
+  'charge',
+  'screen',
+  'broken',
+  'fix',
+  'turn_on',
+  'turn_off',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [
