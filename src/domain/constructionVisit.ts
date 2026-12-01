@@ -70,9 +70,10 @@ export function tap(state: ConstructionState, target: ConstructionTarget): Const
   }
   // The wood is on the wall by then ("Hit the wood"), so a tap on it lands on the wall.
   const woodOnWall = target === 'wall' && current?.target === 'hammer';
-  // The helmet and the tape leave their place: naming an empty spot would only confuse.
-  const { helmetTaken, measured } = workshop(state);
-  const empty = current !== undefined && ((target === 'helmet' && helmetTaken) || (target === 'tape' && measured));
+  // Helmet, tape and hammer leave their place: naming an empty spot would only confuse.
+  const { helmetTaken, measured, hammering } = workshop(state);
+  const empty =
+    (target === 'helmet' && helmetTaken) || (target === 'tape' && measured) || (target === 'hammer' && hammering);
   if (target === 'foreman' || target === current?.also || woodOnWall || empty) {
     return { state, say: promptKey(state), wrong: false };
   }

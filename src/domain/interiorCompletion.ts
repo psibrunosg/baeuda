@@ -47,8 +47,8 @@ export const INTERIOR_TASKS: Partial<
   },
   buildsite_done: {
     activityId: 'interior_construction',
-    concepts: ['careful', 'stone', 'brick', 'build', 'measure', 'wood', 'hammer'],
-    heard: ['tall', 'strong'],
+    concepts: ['stone', 'brick', 'build', 'measure', 'wood', 'hammer'],
+    heard: ['careful', 'tall', 'strong'],
   },
 };
 

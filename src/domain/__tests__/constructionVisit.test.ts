@@ -21,10 +21,9 @@ const STEPS = VISIT_STEPS.map((_, step) => ({ step }));
 /** The wood lies on the wall while the hammer is asked for. */
 const woodOnWall = (target: ConstructionItem, expected?: ConstructionItem) =>
   target === 'wall' && expected === 'hammer';
-/** The helmet and the tape are gone from their place after their own step. */
+/** Helmet and tape are gone after their own step; the hammer once the job is done. */
 const emptySpot = (target: ConstructionItem, step: number) =>
-  step < VISIT_STEPS.length &&
-  (target === 'helmet' || target === 'tape') &&
+  (target === 'helmet' || target === 'tape' || target === 'hammer') &&
   step > VISIT_STEPS.findIndex((s) => s.target === target);
 
 describe('constructionVisit', () => {
@@ -83,12 +82,12 @@ describe('constructionVisit', () => {
   });
 
   it('does not name an empty spot', () => {
-    for (const state of STEPS) {
+    for (const state of [...STEPS, DONE]) {
       for (const target of ITEMS.filter((t) => emptySpot(t, state.step))) {
         expect(tap(state, target), `${state.step} ${target}`).toEqual({ state, say: promptKey(state), wrong: false });
       }
     }
-    expect(emptySpot('helmet', 1) && emptySpot('tape', 5)).toBe(true);
+    expect(emptySpot('helmet', 1) && emptySpot('tape', 5) && emptySpot('hammer', DONE.step)).toBe(true);
   });
 
   it('repeats the current line for the foreman', () => {
