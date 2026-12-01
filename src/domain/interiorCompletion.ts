@@ -30,6 +30,11 @@ export const INTERIOR_TASKS: Partial<
     activityId: 'interior_post_bank',
     concepts: ['send', 'letter', 'package', 'stamp', 'weight', 'coin', 'pay', 'change'],
   },
+  boutique_done: {
+    activityId: 'interior_boutique',
+    concepts: ['coat', 'mirror', 'small', 'hat', 'scarf', 'pay'],
+    heard: ['big', 'try'],
+  },
 };
 
 /**
@@ -55,11 +60,14 @@ export function recordInteriorCompletion(
   // Words only heard in the task lines are a first contact (seed), not recall (PEDAGOGY §3.2).
   const constellation = (task.heard ?? []).reduce(
     (nodes, id) =>
-      upsertConceptNode(nodes, id, 'seed', false, 'cafe', nowIso, {
-        contextId: task.activityId,
-        mode: 'interior_3d',
-        intervalHours: 4,
-      }),
+      // hearing a word again proves nothing: it must not promote it or shorten its review interval
+      nodes[id]
+        ? nodes
+        : upsertConceptNode(nodes, id, 'seed', false, 'cafe', nowIso, {
+            contextId: task.activityId,
+            mode: 'interior_3d',
+            intervalHours: 4,
+          }),
     recorded.constellation,
   );
   return updateDailyStreak(

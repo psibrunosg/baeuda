@@ -12,6 +12,7 @@ import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
 import { PET_SHOP_TOWN_DOOR } from './petShopLayout';
 import { POST_BANK_TOWN_DOOR } from './postBankLayout';
+import { BOUTIQUE_TOWN_DOOR } from './boutiqueLayout';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -909,6 +910,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onInspectCuriosity={onInspectCuriosity}
         onTriggerAudio={makeFlippedShopAudio([-9.8, 0.06, -3.5])}
       />
+      {/* Door portal into the Boutique 2.5D Interior */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...BOUTIQUE_TOWN_DOOR}
+          color="#fb7185"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('interior_boutique')}
+        />
+      )}
 
       {/* Z4 Serviços (East of River, across Bridge 1 & Bridge 2) */}
       <InteractiveBarberShop

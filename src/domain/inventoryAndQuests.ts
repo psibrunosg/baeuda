@@ -27,6 +27,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   grapes: { id: 'grapes', icon: '🍇', label: 'Grapes', speechKey: 'fruit_grapes' },
   watermelon: { id: 'watermelon', icon: '🍉', label: 'Watermelon', speechKey: 'fruit_watermelon' },
   cookie: { id: 'cookie', icon: '🍪', label: 'Cookie', speechKey: 'family_cookie' },
+  scarf: { id: 'scarf', icon: '🧣', label: 'Scarf', speechKey: 'boutique_word_scarf' },
 };
 
 export interface NpcQuest {

@@ -64,6 +64,11 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   weight: { icon: '⚖️', label: 'Weight', hint: 'How heavy it is' },
   pay: { icon: '💳', label: 'Pay', hint: 'Give money' },
   change: { icon: '💵', label: 'Change', hint: 'Money you get back' },
+  coat: { icon: '🧥', label: 'Coat', hint: 'Keeps you warm' },
+  hat: { icon: '👒', label: 'Hat', hint: 'Goes on your head' },
+  scarf: { icon: '🧣', label: 'Scarf', hint: 'Goes around your neck' },
+  mirror: { icon: '🪞', label: 'Mirror', hint: 'You see yourself' },
+  try: { icon: '👕', label: 'Try on', hint: 'Wear it to check' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;
