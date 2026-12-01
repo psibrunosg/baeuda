@@ -13,6 +13,7 @@ import type { AvatarStyle, SpeechKey } from '../domain/types';
 import { MapVisibleRefContext } from './mapVisibility';
 import { LearnerAvatar } from './StylizedCharacters';
 import { CityRainParticles } from './TownBuildings';
+import { walkDirection } from './walkInput';
 import {
   resolveObstacleCollision,
   type Aabb,
@@ -155,12 +156,7 @@ export function WorldMapBase({
 
     const { minX, maxX, minZ, maxZ } = config.bounds;
     const keys = keysRef.current;
-    let dx = 0;
-    let dz = 0;
-    if (keys.KeyA || keys.ArrowLeft) dx -= 1;
-    if (keys.KeyD || keys.ArrowRight) dx += 1;
-    if (keys.KeyW || keys.ArrowUp) dz -= 1;
-    if (keys.KeyS || keys.ArrowDown) dz += 1;
+    let [dx, dz] = walkDirection(keys);
 
     if (dx !== 0 || dz !== 0) {
       const len = Math.hypot(dx, dz);
