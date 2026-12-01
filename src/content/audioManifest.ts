@@ -5,6 +5,7 @@ import { BOOKSHOP_AUDIO_LINES } from './speech/bookshop';
 import { PET_SHOP_AUDIO_LINES } from './speech/petShop';
 import { POST_BANK_AUDIO_LINES } from './speech/postBank';
 import { BOUTIQUE_AUDIO_LINES } from './speech/boutique';
+import { TECH_SHOP_AUDIO_LINES } from './speech/techShop';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1175,6 +1176,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...PET_SHOP_AUDIO_LINES,
   ...POST_BANK_AUDIO_LINES,
   ...BOUTIQUE_AUDIO_LINES,
+  ...TECH_SHOP_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1247,4 +1249,13 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   scarf: 'boutique_word_scarf',
   mirror: 'boutique_word_mirror',
   try: 'boutique_word_try',
+  phone: 'techshop_word_phone',
+  laptop: 'techshop_word_laptop',
+  battery: 'techshop_word_battery',
+  charge: 'techshop_word_charge',
+  screen: 'techshop_word_screen',
+  broken: 'techshop_word_broken',
+  fix: 'techshop_word_fix',
+  turn_on: 'techshop_word_turn_on',
+  turn_off: 'techshop_word_turn_off',
 };

@@ -50,6 +50,7 @@ export type GuidanceContext =
   | 'pet_shop_task'
   | 'post_bank_task'
   | 'boutique_task'
+  | 'tech_shop_task'
   | 'home_task'
   | 'constellation';
 
@@ -451,6 +452,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'owner', highlight: true },
       { text: ' asks for · tap the owner to listen again' },
+    ],
+  },
+  tech_shop_task: {
+    onboarding: [{ text: 'Toque no que o técnico pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'technician', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'technician', highlight: true },
+      { text: ' asks for · tap the technician to listen again' },
     ],
   },
   home_task: {
