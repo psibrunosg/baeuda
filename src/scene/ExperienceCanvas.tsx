@@ -46,6 +46,7 @@ const InteriorPostBank = lazy(() => import('./maps/InteriorPostBank'));
 const InteriorBoutique = lazy(() => import('./maps/InteriorBoutique'));
 const InteriorTechShop = lazy(() => import('./maps/InteriorTechShop'));
 const InteriorTireShop = lazy(() => import('./maps/InteriorTireShop'));
+const InteriorConstruction = lazy(() => import('./maps/InteriorConstruction'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
 export type CameraMode = 'fixed_2_5d' | 'overview';
@@ -656,6 +657,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'interior_tire_shop' && (
         <Suspense fallback={null}>
           <InteriorTireShop
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'interior_construction' && (
+        <Suspense fallback={null}>
+          <InteriorConstruction
             visible={isMap}
             avatarStyle={props.avatarStyle}
             avatarPoseRef={avatarPoseRef}
