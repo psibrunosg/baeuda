@@ -35,6 +35,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['coat', 'mirror', 'small', 'hat', 'scarf', 'pay'],
     heard: ['big', 'try'],
   },
+  techshop_done: {
+    activityId: 'interior_tech_shop',
+    concepts: ['laptop', 'phone', 'screen', 'fix', 'charge', 'turn_on', 'turn_off'],
+    heard: ['battery', 'broken'],
+  },
 };
 
 /**
