@@ -58,6 +58,19 @@ export const STATION_EXIT = {
 };
 
 /**
+ * East end of the platform, to the Baeuda International Airport. Open ground on the walking row: the straight tap from
+ * the spawn passes 0.6 m or more from the suitcase and the bench (a spot to the south-east cannot, they lie in the way).
+ */
+export const STATION_AIRPORT_DOOR = {
+  position: [8.4, 0.04, -0.2] as [number, number, number],
+  radius: 0.42,
+  proximityRadius: 0.42,
+};
+
+/** Arrival from the airport: a metre west of the portal, out of its reach, facing west. */
+export const STATION_AIRPORT_RETURN: AvatarPose = { x: 7.4, y: 0.06, z: -0.2, yaw: -Math.PI / 2 };
+
+/**
  * South of Avenida Sul, east of the river: open ground on three sides. The ring sits at the south mouth of the
  * gatehouse's passage, so a straight walk from the avenue goes through the passage (or round it) and never stalls.
  */

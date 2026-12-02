@@ -9,6 +9,7 @@ import { TECH_SHOP_AUDIO_LINES } from './speech/techShop';
 import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
+import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1183,6 +1184,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...TIRE_SHOP_AUDIO_LINES,
   ...CONSTRUCTION_AUDIO_LINES,
   ...STATION_AUDIO_LINES,
+  ...AIRPORT_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1289,4 +1291,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   on_time: 'station_word_on_time',
   late: 'station_word_late',
   next_train: 'station_word_next_train',
+  passport: 'airport_word_passport',
+  boarding_pass: 'airport_word_boarding_pass',
+  luggage: 'airport_word_luggage',
+  window_seat: 'airport_word_window_seat',
+  aisle_seat: 'airport_word_aisle_seat',
+  gate: 'airport_word_gate',
+  delayed: 'airport_word_delayed',
+  customs: 'airport_word_customs',
 };

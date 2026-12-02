@@ -89,6 +89,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'interior_tire_shop',
   'interior_construction',
   'station',
+  'airport',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -328,6 +329,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     id: 'station',
     icon: '🚉',
     label: 'Grand Station',
+    kind: 'exterior',
+    defaultSpawn: { x: -8, y: 0.06, z: 0, yaw: Math.PI / 2 },
+    bounds: { minX: -10, maxX: 10, minZ: -7, maxZ: 7 },
+    cameraOffset: [0, 11.0, 9.0],
+    cameraTargetOffset: [0, 0.35, -0.35],
+    shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
+    contactShadowScale: 26,
+    portraitPullback: 0.9,
+  },
+  airport: {
+    id: 'airport',
+    icon: '🛫',
+    label: 'Baeuda International Airport',
     kind: 'exterior',
     defaultSpawn: { x: -8, y: 0.06, z: 0, yaw: Math.PI / 2 },
     bounds: { minX: -10, maxX: 10, minZ: -7, maxZ: 7 },

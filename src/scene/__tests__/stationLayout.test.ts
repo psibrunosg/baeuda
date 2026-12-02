@@ -15,6 +15,8 @@ import { TECH_SHOP_TOWN_DOOR, TECH_SHOP_TOWN_RETURN } from '../techShopLayout';
 import { TIRE_SHOP_TOWN_DOOR, TIRE_SHOP_TOWN_RETURN } from '../tireShopLayout';
 import { CLOCK_TIME, STATION_BOARDS, STATION_GEOMETRY } from '../maps/stationProps';
 import {
+  STATION_AIRPORT_DOOR,
+  STATION_AIRPORT_RETURN,
   STATION_EXIT,
   STATION_OBSTACLES,
   STATION_TARGETS,
@@ -441,5 +443,84 @@ describe('station map', () => {
       expect(p.y, `${target} after step ${i}`).toBeLessThan(height - bottom);
     });
     expect(expectedTarget({ step: VISIT_STEPS.length })).toBeNull();
+  });
+});
+
+describe('station airport portal', () => {
+  const door = STATION_AIRPORT_DOOR;
+  const to = [door.position[0], door.position[2]] as const;
+  const spawn = [config.defaultSpawn.x, config.defaultSpawn.z] as const;
+  const gap = (x: number, z: number, o: { minX: number; maxX: number; minZ: number; maxZ: number }) =>
+    Math.hypot(Math.max(o.minX - x, 0, x - o.maxX), Math.max(o.minZ - z, 0, z - o.maxZ));
+  const clearance = (path: readonly (readonly [number, number])[]) =>
+    Math.min(...path.flatMap(([x, z]) => STATION_OBSTACLES.map((o) => gap(x, z, o))));
+  const arrived = (end: readonly [number, number]) => Math.hypot(end[0] - to[0], end[1] - to[1]) < door.proximityRadius;
+  const ret = [STATION_AIRPORT_RETURN.x, STATION_AIRPORT_RETURN.z] as const;
+
+  it('is open ground inside the bounds, clear of every stand and of the way out', () => {
+    expect(door.position[0] + door.radius).toBeLessThan(config.bounds.maxX);
+    expect(door.position[2] + door.radius).toBeLessThan(config.bounds.maxZ);
+    expect(door.proximityRadius).toBeLessThanOrEqual(0.5);
+    for (const o of STATION_OBSTACLES) expect(gap(to[0], to[1], o)).toBeGreaterThanOrEqual(0.6);
+    for (const [id, { stand }] of spots) {
+      expect(Math.hypot(stand[0] - to[0], stand[1] - to[1]), id).toBeGreaterThan(1.5);
+    }
+    expect(Math.hypot(spawn[0] - to[0], spawn[1] - to[1])).toBeGreaterThan(door.proximityRadius);
+  });
+
+  it('is one straight tap or a few keys from the spawn, 0.6 m clear of the furniture', () => {
+    const tapped = walk(spawn, to);
+    expect(arrived(tapped.end)).toBe(true);
+    expect(clearance(tapped.path), 'tap').toBeGreaterThanOrEqual(0.6);
+    const along = walk(spawn, [to[0], spawn[1]]);
+    const keyed = walk(along.end, to);
+    expect(arrived(keyed.end)).toBe(true);
+    expect(clearance([...along.path, ...keyed.path]), 'keys').toBeGreaterThanOrEqual(0.6);
+  });
+
+  it('is not crossed on the way between stands, nor on the way out', () => {
+    const places = [...spots.map(([, s]) => s.stand), [...spawn] as [number, number]];
+    for (const a of places) {
+      for (const b of places) {
+        for (const [x, z] of walk(a, b).path) expect(Math.hypot(x - to[0], z - to[1])).toBeGreaterThan(door.proximityRadius);
+      }
+      expect(arrived(walk(a, [STATION_EXIT.position[0], STATION_EXIT.position[2]]).end)).toBe(false);
+    }
+  });
+
+  it('has a free arrival point out of reach of the portal, walkable to the stands', () => {
+    expect(Math.hypot(ret[0] - to[0], ret[1] - to[1])).toBeGreaterThan(door.proximityRadius);
+    for (const o of STATION_OBSTACLES) expect(gap(ret[0], ret[1], o)).toBeGreaterThanOrEqual(0.6);
+    expect(distance(STATION_AIRPORT_RETURN, STATION_EXIT)).toBeGreaterThan(STATION_EXIT.proximityRadius);
+    for (const [id, { stand }] of spots) {
+      const { end, path } = walk(ret, stand);
+      expect(Math.hypot(end[0] - stand[0], end[1] - stand[1]), id).toBeLessThan(0.1);
+      // the plate stands (z -1.15) were already 0.5 m from the boards: only the way there is checked
+      if (!id.startsWith('platform')) expect(clearance(path), id).toBeGreaterThanOrEqual(0.6);
+    }
+  });
+
+  it.each([
+    [375, 812, 200, 190],
+    [1366, 768, 100, 130],
+  ])('shows the portal on screen from the arrival point, away from the targets, at %ix%i', (width, height, top, bottom) => {
+    const camera = cameraAt(ret[0], ret[1], width, height);
+    const [px, py, pz] = door.position;
+    const ring = [[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dz]) =>
+      toScreen(camera, width, height, new THREE.Vector3(px + dx * door.radius, py, pz + dz * door.radius)),
+    );
+    for (const p of ring) {
+      expect(p.x).toBeGreaterThan(0);
+      expect(p.x).toBeLessThan(width);
+      expect(p.y).toBeGreaterThan(top);
+      expect(p.y).toBeLessThan(height - bottom);
+    }
+    const ringBox = new THREE.Box3(
+      new THREE.Vector3(px - door.radius, py, pz - door.radius),
+      new THREE.Vector3(px + door.radius, py + 0.1, pz + door.radius),
+    );
+    for (const [id, spot] of spots) {
+      expect(overlapOnScreen(screenCorners(camera, width, height, ringBox), screenCorners(camera, width, height, hitBox(spot))), id).toBe(false);
+    }
   });
 });

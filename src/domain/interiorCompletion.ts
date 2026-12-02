@@ -55,6 +55,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['ticket', 'platform', 'departure', 'arrival', 'train'],
     heard: ['on_time', 'late', 'next_train'],
   },
+  airport_done: {
+    activityId: 'map_airport',
+    concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
+    heard: ['aisle_seat', 'delayed', 'customs'],
+  },
 };
 
 /**

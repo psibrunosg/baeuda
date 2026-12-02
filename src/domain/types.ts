@@ -10,6 +10,7 @@ import type { TechShopSpeechKey } from '../content/speech/techShop';
 import type { TireShopSpeechKey } from '../content/speech/tireShop';
 import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
+import type { AirportSpeechKey } from '../content/speech/airport';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -109,7 +110,15 @@ export type ConceptId =
   | 'train'
   | 'on_time'
   | 'late'
-  | 'next_train';
+  | 'next_train'
+  | 'passport'
+  | 'boarding_pass'
+  | 'luggage'
+  | 'window_seat'
+  | 'aisle_seat'
+  | 'gate'
+  | 'delayed'
+  | 'customs';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -242,6 +251,7 @@ export type BiomeMapId =
   | 'cavern'
   | 'beach_island'
   | 'station'
+  | 'airport'
   | 'festival';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction';
@@ -542,6 +552,7 @@ export type SpeechKey =
   | TireShopSpeechKey
   | ConstructionSpeechKey
   | StationSpeechKey
+  | AirportSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey

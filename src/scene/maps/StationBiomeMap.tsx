@@ -14,6 +14,7 @@ import { playRewardFanfare } from '../../services/soundEngine';
 import { getCafeTextures } from '../cafeTextures';
 import { PortalTrigger } from '../PortalTrigger';
 import {
+  STATION_AIRPORT_DOOR,
   STATION_EXIT,
   STATION_OBSTACLES,
   STATION_TARGETS,
@@ -235,6 +236,13 @@ export const StationBiomeMap = memo(function StationBiomeMap({
               avatarPoseRef={avatarPoseRef}
               enableProximity
               onEnter={() => onTravelToMap('town', { ...STATION_TOWN_RETURN })}
+            />
+            <PortalTrigger
+              {...STATION_AIRPORT_DOOR}
+              color="#f59e0b"
+              avatarPoseRef={avatarPoseRef}
+              enableProximity
+              onEnter={() => onTravelToMap('airport')}
             />
           </group>
         );
