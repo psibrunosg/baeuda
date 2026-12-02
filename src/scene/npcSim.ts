@@ -1,6 +1,6 @@
 import type { Net } from './brain';
-import { critterStep, mayCross, type CritterState } from './cityBrains';
-import { CROSSWALK_XS, canStartCrossing, type Car } from './cityLifeLogic';
+import { critterStep, type CritterState } from './cityBrains';
+import { canStartCrossing, type Car } from './cityLifeLogic';
 import { NPC_SPECS, POIS, isNightHour, isOpen, KIND, type NpcSpec, type Town } from './npcTown';
 import { ROAD, ZEBRA, findPath, kindAt, moveSafe, sense, snapToFree, type Vec2 } from './npcNav';
 import { PLAN_TEMP, planScore, steerStep, type NpcBrains } from './npcBrains';
@@ -146,8 +146,9 @@ function plan(n: Npc, w: World, goal: number): boolean {
 function gateOpen(w: World, nx: number, nz: number): boolean {
   const k = kindAt(w.town.grid, nx, nz);
   if (k === ZEBRA) {
-    const cx = CROSSWALK_XS.reduce((b, c) => (Math.abs(c - nx) < Math.abs(b - nx) ? c : b));
-    return cx === 0 ? canStartCrossing(w.t) : mayCross(w.crosser, w.cars, cx);
+    // every zebra has a light now: step out only on the pedestrian (red-for-cars) phase
+    void nx;
+    return canStartCrossing(w.t);
   }
   for (const c of w.cars) {
     if (!c.active || c.speed < 0.3) continue;

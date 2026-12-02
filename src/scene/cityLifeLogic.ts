@@ -323,7 +323,7 @@ export function stepCars(cars: Car[], dt: number, ctx: TrafficCtx): void {
           if (ahead < 2.6) target = 0;
         }
         // red light for cars (pedestrian phase)
-        if (cx === LIGHT_X && !ctx.green) {
+        if (!ctx.green) {
           const toLine = (-STOP_LINE * c.hx - c.x) * c.hx;
           if (toLine > -0.05) {
             gap = Math.min(gap, toLine - 0.9);

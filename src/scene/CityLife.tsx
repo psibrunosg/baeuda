@@ -1,9 +1,10 @@
-import { memo, useLayoutEffect, useMemo, useRef, type MutableRefObject } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 import { useMapFrame as useFrame } from './mapVisibility';
 import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacters';
 import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
+import { AISLE_X, BAYS, makeSpots, stepParking } from './parkingLogic';
 import { buildTown } from './npcTown';
 import { SECS_PER_HOUR, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
 import { BlobShadow, toyMaterial } from './toyKit';
@@ -93,9 +94,15 @@ function CarMesh({ color, style }: { color: string; style: CarStyle }) {
 
 function Traffic({ cars, people, avatarPoseRef }: { cars: Car[]; people: Vec[]; avatarPoseRef?: MutableRefObject<AvatarPose> }) {
   const refs = useRef<Array<THREE.Group | null>>([]);
-  const redRef = useRef<THREE.MeshStandardMaterial>(null);
-  const greenRef = useRef<THREE.MeshStandardMaterial>(null);
-  const pedRef = useRef<THREE.MeshStandardMaterial>(null);
+  // one material per lamp colour, shared by every light so they switch together
+  const lamps = useMemo(
+    () => ({
+      red: new THREE.MeshStandardMaterial({ color: '#7f1d1d', emissive: '#ef4444', emissiveIntensity: 0.05 }),
+      green: new THREE.MeshStandardMaterial({ color: '#14532d', emissive: '#22c55e', emissiveIntensity: 1.6 }),
+      walk: new THREE.MeshStandardMaterial({ color: '#0c4a6e', emissive: '#38bdf8', emissiveIntensity: 0.05 }),
+    }),
+    [],
+  );
   const rand = useMemo(() => mulberry32(77), []);
   const brains = useMemo(cityBrains, []);
 
@@ -117,9 +124,9 @@ function Traffic({ cars, people, avatarPoseRef }: { cars: Car[]; people: Vec[]; 
       g.position.set(c.x, 0.07, c.z);
       g.rotation.y = c.yaw;
     }
-    if (redRef.current) redRef.current.emissiveIntensity = green ? 0.05 : 1.6;
-    if (greenRef.current) greenRef.current.emissiveIntensity = green ? 1.6 : 0.05;
-    if (pedRef.current) pedRef.current.emissiveIntensity = green ? 0.05 : 1.4;
+    lamps.red.emissiveIntensity = green ? 0.05 : 1.6;
+    lamps.green.emissiveIntensity = green ? 1.6 : 0.05;
+    lamps.walk.emissiveIntensity = green ? 0.05 : 1.4;
   });
 
   return (
@@ -134,7 +141,7 @@ function Traffic({ cars, people, avatarPoseRef }: { cars: Car[]; people: Vec[]; 
           <CarMesh color={CAR_COLORS[i % CAR_COLORS.length]} style={(i % 3) as CarStyle} />
         </group>
       ))}
-      {/* Two extra zebras (x=0 already exists); x=0 is the signalled one */}
+      {/* Two extra zebras (x=0 already exists) */}
       {CROSSWALK_XS.filter((x) => x !== 0).flatMap((cx) =>
         [-0.45, -0.15, 0.15, 0.45].map((dx) => (
           <mesh key={`${cx}${dx}`} position={[cx + dx, 0.042, -0.5]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -143,26 +150,66 @@ function Traffic({ cars, people, avatarPoseRef }: { cars: Car[]; people: Vec[]; 
           </mesh>
         )),
       )}
-      {/* Traffic light on the north kerb, pedestrian lamp faces the sidewalk */}
-      {[
-        [-1.35, -1.72, 0],
-        [1.35, 0.78, Math.PI],
-      ].map(([x, z, ry], i) => (
-        <group key={i} position={[x, 0.05, z]} rotation={[0, ry, 0]}>
-          <mesh geometry={trafficPoleGeometry()} material={toyMaterial()} castShadow />
-          <mesh position={[0, 1.17, 0.075]}>
-            <sphereGeometry args={[0.045, 10, 8]} />
-            <meshStandardMaterial ref={i === 0 ? redRef : undefined} color="#7f1d1d" emissive="#ef4444" emissiveIntensity={0.05} />
-          </mesh>
-          <mesh position={[0, 1.0, 0.075]}>
-            <sphereGeometry args={[0.045, 10, 8]} />
-            <meshStandardMaterial ref={i === 0 ? greenRef : undefined} color="#14532d" emissive="#22c55e" emissiveIntensity={1.6} />
-          </mesh>
-          {/* Pedestrian "walk" lamp, lit while cars wait */}
-          <mesh position={[0.1, 0.78, 0]}>
-            <boxGeometry args={[0.07, 0.07, 0.05]} />
-            <meshStandardMaterial ref={i === 0 ? pedRef : undefined} color="#0c4a6e" emissive="#38bdf8" emissiveIntensity={0.05} />
-          </mesh>
+      {/* A traffic light pair at every zebra, all on the same cycle; the pedestrian lamp faces the sidewalk */}
+      {CROSSWALK_XS.flatMap((cx) =>
+        [
+          [cx - 1.35, -1.72, 0],
+          [cx + 1.35, 0.78, Math.PI],
+        ].map(([x, z, ry], i) => (
+          <group key={`${cx}-${i}`} position={[x, 0.05, z]} rotation={[0, ry, 0]}>
+            <mesh geometry={trafficPoleGeometry()} material={toyMaterial()} castShadow />
+            <mesh position={[0, 1.17, 0.075]} material={lamps.red}>
+              <sphereGeometry args={[0.045, 10, 8]} />
+            </mesh>
+            <mesh position={[0, 1.0, 0.075]} material={lamps.green}>
+              <sphereGeometry args={[0.045, 10, 8]} />
+            </mesh>
+            <mesh position={[0.1, 0.78, 0]} material={lamps.walk}>
+              <boxGeometry args={[0.07, 0.07, 0.05]} />
+            </mesh>
+          </group>
+        )),
+      )}
+    </group>
+  );
+}
+
+// ------------------------------------------------------------------ car park
+
+function ParkingLot() {
+  const rand = useMemo(() => mulberry32(515), []);
+  const spots = useMemo(() => makeSpots(rand), [rand]);
+  const refs = useRef<Array<THREE.Group | null>>([]);
+  useFrame((_, delta) => {
+    stepParking(spots, Math.min(delta, 0.05), rand);
+    spots.forEach((sp, i) => {
+      const g = refs.current[i];
+      if (!g) return;
+      g.visible = sp.state !== 'empty';
+      g.position.set(sp.x, 0.07, sp.z);
+      g.rotation.y = sp.yaw;
+    });
+  });
+  return (
+    <group name="Car_Park">
+      <mesh position={[AISLE_X, 0.03, 9.9]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[3.7, 3.6]} />
+        <meshStandardMaterial color="#5b6068" roughness={0.95} />
+      </mesh>
+      {BAYS.map((b, i) => (
+        <mesh key={`l${i}`} position={[b.x, 0.036, b.z - 0.62]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[1.3, 0.05]} />
+          <meshStandardMaterial color="#f5ebd8" roughness={0.9} />
+        </mesh>
+      ))}
+      {BAYS.map((_, i) => (
+        <group
+          key={i}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+        >
+          <CarMesh color={CAR_COLORS[(i * 3 + 2) % CAR_COLORS.length]} style={(i % 3) as CarStyle} />
         </group>
       ))}
     </group>
@@ -308,6 +355,12 @@ function Pedestrians({
     return { world, npcs, dog: makePet(npcs[0].x - 0.5, npcs[0].z), cat: makePet(-3.4, -1.95), mind: { goal: { x: -3.4, z: -1.95 }, until: 0 } as CatMind };
   }, [cars]);
 
+  // ?dev=1: lets a tester read the NPCs and move the player from the console (window.__city)
+  useEffect(() => {
+    if (!new URLSearchParams(location.search).has('dev')) return;
+    (window as unknown as { __city: unknown }).__city = { npcs: sim.npcs, cars, player: avatarPoseRef, pois: sim.world.town.pois };
+  }, [sim, cars, avatarPoseRef]);
+
   useFrame((fs, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = fs.clock.elapsedTime;
@@ -324,7 +377,10 @@ function Pedestrians({
       people[i].z = inside ? 99 : n.z;
       const g = refs.current[i];
       if (!g) continue;
-      g.visible = !inside;
+      // they shrink into the shop door and grow back out of it
+      const vis = (g.userData.vis = Math.max(0, Math.min(1, ((g.userData.vis as number | undefined) ?? 1) + (inside ? -dt * 2.5 : dt * 2.5))));
+      g.visible = vis > 0.02;
+      g.scale.setScalar(Math.max(vis, 0.01));
       g.position.set(n.x, 0.06 + (n.state === 'walk' && !n.waiting ? Math.abs(Math.sin(t * 7 + i)) * 0.025 : 0), n.z);
       g.rotation.y = Math.atan2(Math.cos(n.th), Math.sin(n.th));
     }
@@ -389,6 +445,7 @@ export const CityLife = memo(function CityLife({
       <PlantBatch plants={flowers} kind="flower" />
       <PlantBatch plants={bushes} kind="bush" />
       <Traffic cars={cars} people={people} avatarPoseRef={avatarPoseRef} />
+      <ParkingLot />
       <Pedestrians cars={cars} people={people} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} />
     </group>
   );

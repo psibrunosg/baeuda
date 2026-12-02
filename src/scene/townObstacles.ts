@@ -33,6 +33,7 @@ export const TOWN_OBSTACLES: readonly Aabb[] = [
   ...STATION_TOWN_OBSTACLES,
   ...SUPERMARKET_TOWN_OBSTACLES,
   ...HOSPITAL_TOWN_OBSTACLES,
+  lotBox(-15.3, 9.9, 1.85, 1.75), // Car park south-west of the school (see parkingLogic.ts)
   // Z5: Street Furniture along South Promenade
   lotBox(-4.0, 9.2, 0.95, 0.55), // Bus Stop Shelter
   lotBox(4.2, 9.3, 0.7, 0.4), // Seaside Bench
