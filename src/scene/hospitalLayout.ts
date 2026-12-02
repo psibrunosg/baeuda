@@ -63,5 +63,5 @@ export const HOSPITAL_TOWN_DOOR = {
   proximityRadius: 0.26,
 };
 
-/** East of the door, off the plaza, out of its reach. */
-export const HOSPITAL_TOWN_RETURN: AvatarPose = { x: -3.5, y: 0.06, z: -6.1, yaw: 0 };
+/** East of the door on the same row (walking west reaches it), off the plaza, out of its reach. */
+export const HOSPITAL_TOWN_RETURN: AvatarPose = { x: -3.5, y: 0.06, z: -6.4, yaw: 0 };
