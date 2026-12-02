@@ -1,7 +1,7 @@
 import type { Net } from './brain';
 import { critterStep, type CritterState } from './cityBrains';
 import { canStartCrossing, type Car } from './cityLifeLogic';
-import { NPC_SPECS, POIS, isNightHour, isOpen, KIND, type NpcSpec, type Town } from './npcTown';
+import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, KIND, type NpcSpec, type Town } from './npcTown';
 import { ROAD, ZEBRA, findPath, kindAt, moveSafe, sense, snapToFree, type Vec2 } from './npcNav';
 import { PLAN_TEMP, planScore, steerStep, type NpcBrains } from './npcBrains';
 
@@ -40,7 +40,7 @@ export interface Npc {
   x: number;
   z: number;
   th: number;
-  state: 'idle' | 'walk' | 'inside' | 'chat';
+  state: 'idle' | 'walk' | 'inside' | 'chat' | 'gone';
   waiting: boolean;
   /** Index into POIS of the current goal, or of the place the NPC is at/in. */
   goal: number;
@@ -50,6 +50,10 @@ export interface Npc {
   timer: number;
   last: number[];
   chatCd: number;
+  /** Drives in from the car park: a few stops, then back to the car and gone. */
+  visitor: boolean;
+  trips: number;
+  maxTrips: number;
   refX: number;
   refZ: number;
   refT: number;
@@ -62,10 +66,9 @@ export interface Npc {
 }
 
 export const intentOf = (n: Npc): Intent =>
-  n.state === 'inside' ? 'inside' : n.state === 'chat' ? 'chat' : n.state === 'idle' ? 'idle' : n.waiting ? 'wait' : 'move';
+  n.state === 'inside' || n.state === 'gone' ? 'inside' : n.state === 'chat' ? 'chat' : n.state === 'idle' ? 'idle' : n.waiting ? 'wait' : 'move';
 
-export function makeNpc(i: number, town: Town): Npc {
-  const spec = NPC_SPECS[i % NPC_SPECS.length];
+export function makeNpc(i: number, town: Town, spec: NpcSpec = NPC_SPECS[i % NPC_SPECS.length]): Npc {
   const home = town.pois[spec.home];
   return {
     id: i,
@@ -82,6 +85,9 @@ export function makeNpc(i: number, town: Town): Npc {
     timer: i * 2.5,
     last: POIS.map(() => -1e9),
     chatCd: 0,
+    visitor: false,
+    trips: 0,
+    maxTrips: 0,
     refX: home.sx,
     refZ: home.sz,
     refT: 0,
@@ -112,7 +118,7 @@ function chooseGoal(n: Npc, w: World): number {
       isHome: k === n.spec.home,
     };
     // nobody walks into a stranger's house
-    if (p.kind === KIND.home && k !== n.spec.home) continue;
+    if (p.kind === KIND.home && (k !== n.spec.home || n.visitor)) continue;
     idx.push(k);
     scores.push(planScore(w.brains.planner, c));
   }
@@ -167,6 +173,13 @@ const buf: number[] = [];
 function arrive(n: Npc, w: World): void {
   const p = w.town.pois[n.goal];
   n.stats.arrivals++;
+  if (n.visitor && n.goal === n.spec.home) {
+    n.state = 'gone'; // back in the car
+    n.at = n.goal;
+    n.path = [];
+    return;
+  }
+  if (n.visitor) n.trips++;
   n.at = n.goal;
   n.last[n.goal] = w.t;
   n.path = [];
@@ -183,7 +196,7 @@ function arrive(n: Npc, w: World): void {
 /** Gentle push away from anyone standing too close (loiterers, people queueing at a zebra). */
 function separate(n: Npc, others: readonly Npc[], w: World, dt: number): void {
   for (const o of others) {
-    if (o === n || o.state === 'inside') continue;
+    if (o === n || o.state === 'inside' || o.state === 'gone') continue;
     const dx = n.x - o.x;
     const dz = n.z - o.z;
     const d = Math.hypot(dx, dz);
@@ -196,7 +209,28 @@ function separate(n: Npc, others: readonly Npc[], w: World, dt: number): void {
   }
 }
 
+/** A visitor for car park bay `i`, parked out of sight until `emerge`. */
+export function makeVisitor(i: number, town: Town): Npc {
+  const n = makeNpc(i, town, visitorSpec(i));
+  n.visitor = true;
+  n.state = 'gone';
+  return n;
+}
+
+/** The driver steps out of the car at (x,z) and heads for 1-2 places. */
+export function emerge(n: Npc, x: number, z: number, w: World): void {
+  n.x = x;
+  n.z = z;
+  n.state = 'idle';
+  n.timer = 0.8;
+  n.trips = 0;
+  n.maxTrips = 1 + Math.floor(w.rand() * 2);
+  n.at = n.spec.home;
+  n.last.fill(-1e9);
+}
+
 export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): void {
+  if (n.state === 'gone') return;
   n.timer -= dt;
   n.chatCd -= dt;
   n.trailT += dt;
@@ -247,8 +281,8 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
     n.waiting = false;
     separate(n, others, w, dt);
     if (n.timer > 0) return;
-    const g = chooseGoal(n, w);
-    if (g < 0 || !plan(n, w, g)) n.timer = 2;
+    const g = n.visitor && n.trips >= n.maxTrips ? n.spec.home : chooseGoal(n, w);
+    if (n.visitor && g < 0 ? !plan(n, w, n.spec.home) : g < 0 || !plan(n, w, g)) n.timer = 2;
     else n.stats.goals++;
     return;
   }
@@ -278,7 +312,7 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
     return;
   }
   near.length = 0;
-  for (const o of others) if (o !== n && o.state !== 'inside' && Math.abs(o.x - n.x) < 3 && Math.abs(o.z - n.z) < 3) near.push(o);
+  for (const o of others) if (o !== n && o.state !== 'inside' && o.state !== 'gone' && Math.abs(o.x - n.x) < 3 && Math.abs(o.z - n.z) < 3) near.push(o);
   if (toPlayer < 3 && w.player) near.push(w.player);
   // a stopped car is yielding to us: whiskers ignore it, or the pair would stare at each other forever
   for (const c of w.cars) if (c.active && c.speed > 0.3 && Math.abs(c.x - n.x) < 3 && Math.abs(c.z - n.z) < 3) near.push(c);
@@ -300,10 +334,11 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   const r = steerStep(w.brains.steer, w.town.grid, n, wp.x, wp.z, whisk, vmax, dt, buf);
   if (r.bumped) n.stats.bumps++;
   // stuck watchdog: no progress for 3 s while meant to move -> replan, then hop to the next waypoint
-  if (w.t - n.refT >= 3) {
+  if (w.t - n.refT >= 2) {
     if (Math.hypot(n.x - n.refX, n.z - n.refZ) < 0.3) {
-      n.stats.stuckSeconds += 3;
+      n.stats.stuckSeconds += 2;
       n.stuckRuns++;
+      n.th += (w.rand() - 0.5) * 2.4; // shake loose from a head-on stand-off
       n.stats.replans++;
       if (n.stuckRuns >= 2) {
         const s = snapToFree(w.town.grid, wp.x, wp.z, 1.5);

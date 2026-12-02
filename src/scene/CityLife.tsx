@@ -4,9 +4,9 @@ import { useMapFrame as useFrame } from './mapVisibility';
 import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacters';
 import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
-import { AISLE_X, BAYS, makeSpots, stepParking } from './parkingLogic';
+import { AISLE_X, BAYS, makeSpots, stepParking, type Spot } from './parkingLogic';
 import { buildTown } from './npcTown';
-import { SECS_PER_HOUR, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
+import { SECS_PER_HOUR, emerge, makeVisitor, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
 import { BlobShadow, toyMaterial } from './toyKit';
 import {
   PET_TAIL_PIVOT,
@@ -176,9 +176,7 @@ function Traffic({ cars, people, avatarPoseRef }: { cars: Car[]; people: Vec[]; 
 
 // ------------------------------------------------------------------ car park
 
-function ParkingLot() {
-  const rand = useMemo(() => mulberry32(515), []);
-  const spots = useMemo(() => makeSpots(rand), [rand]);
+function ParkingLot({ spots, rand }: { spots: Spot[]; rand: () => number }) {
   const refs = useRef<Array<THREE.Group | null>>([]);
   useFrame((_, delta) => {
     stepParking(spots, Math.min(delta, 0.05), rand);
@@ -312,9 +310,20 @@ const LOOKS: StylizedHumanoidProps[] = [
   { shirtColor: '#6d28d9', hat: 'sunhat', hatColor: '#fecaca' },
   { shirtColor: '#0f766e', hairColor: '#374151', skinColor: '#c68642' },
 ];
-const N_NPCS = LOOKS.length;
+const N_RESIDENTS = LOOKS.length;
+const N_NPCS = N_RESIDENTS + BAYS.length; // + one driver per car park bay
 
 /** Game hour from the scene's day/night flag: the day runs 7-20h, the night 21-6h, an hour every SECS_PER_HOUR seconds. */
+const VISITOR_LOOKS: StylizedHumanoidProps[] = [
+  { shirtColor: '#f59e0b', hat: 'cap', hatColor: '#1d4ed8' },
+  { shirtColor: '#10b981', glasses: true },
+  { shirtColor: '#ef4444', hat: 'beret', hatColor: '#111827', skinColor: '#8d5524' },
+  { shirtColor: '#3b82f6', hairColor: '#a16207' },
+  { shirtColor: '#d946ef', hat: 'sunhat', hatColor: '#fde68a', skinColor: '#c68642' },
+  { shirtColor: '#14b8a6', hairColor: '#1f2937' },
+];
+const ALL_LOOKS = [...LOOKS, ...VISITOR_LOOKS];
+
 const gameHour = (t: number, night: boolean) => {
   const h = (t / SECS_PER_HOUR) % (night ? 9 : 13);
   return night ? (21 + h) % 24 : 7 + h;
@@ -326,7 +335,9 @@ function Pedestrians({
   avatarPoseRef,
   weather,
   timeOfDay,
+  spots,
 }: {
+  spots: Spot[];
   cars: Car[];
   people: Vec[];
   avatarPoseRef?: MutableRefObject<AvatarPose>;
@@ -351,20 +362,34 @@ function Pedestrians({
       rain: false,
       rand: mulberry32(2024),
     };
-    const npcs = Array.from({ length: N_NPCS }, (_, i) => makeNpc(i, town));
-    return { world, npcs, dog: makePet(npcs[0].x - 0.5, npcs[0].z), cat: makePet(-3.4, -1.95), mind: { goal: { x: -3.4, z: -1.95 }, until: 0 } as CatMind };
-  }, [cars]);
+    const npcs = [...Array.from({ length: N_RESIDENTS }, (_, i) => makeNpc(i, town)), ...BAYS.map((_, i) => makeVisitor(i, town))];
+    const prev = spots.map((sp) => sp.state);
+    return { world, npcs, prev, dog: makePet(npcs[0].x - 0.5, npcs[0].z), cat: makePet(-3.4, -1.95), mind: { goal: { x: -3.4, z: -1.95 }, until: 0 } as CatMind };
+  }, [cars, spots]);
 
   // ?dev=1: lets a tester read the NPCs and move the player from the console (window.__city)
   useEffect(() => {
     if (!new URLSearchParams(location.search).has('dev')) return;
-    (window as unknown as { __city: unknown }).__city = { npcs: sim.npcs, cars, player: avatarPoseRef, pois: sim.world.town.pois };
-  }, [sim, cars, avatarPoseRef]);
+    (window as unknown as { __city: unknown }).__city = { npcs: sim.npcs, spots, cars, player: avatarPoseRef, pois: sim.world.town.pois };
+  }, [sim, cars, spots, avatarPoseRef]);
 
   useFrame((fs, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = fs.clock.elapsedTime;
-    const { world, npcs, dog, cat, mind } = sim;
+    const { world, npcs, dog, cat, mind, prev } = sim;
+    // a car that just parked lets its driver out; when the driver is back in, the car may leave
+    spots.forEach((sp, i) => {
+      const v = npcs[N_RESIDENTS + i];
+      if (sp.state === 'parked' && prev[i] === 'arriving') {
+        sp.hold = true;
+        emerge(v, AISLE_X, BAYS[i].z, world);
+      }
+      if (sp.hold && v.state === 'gone') {
+        sp.hold = false;
+        sp.wait = 0.5;
+      }
+      prev[i] = sp.state;
+    });
     world.t = t;
     world.hour = gameHour(t, timeOfDay === 'night');
     world.rain = weather === 'rainy';
@@ -372,7 +397,7 @@ function Pedestrians({
     for (let i = 0; i < npcs.length; i++) {
       const n = npcs[i];
       stepNpc(n, npcs, world, dt);
-      const inside = n.state === 'inside';
+      const inside = n.state === 'inside' || n.state === 'gone';
       people[i].x = inside ? 99 : n.x;
       people[i].z = inside ? 99 : n.z;
       const g = refs.current[i];
@@ -400,7 +425,7 @@ function Pedestrians({
 
   return (
     <group name="Pedestrians_And_Pets">
-      {LOOKS.map((look, i) => (
+      {ALL_LOOKS.map((look, i) => (
         <group
           key={i}
           ref={(el) => {
@@ -438,6 +463,8 @@ export const CityLife = memo(function CityLife({
   const flowers = useMemo(() => scatterPlants('flower', 160, 11, obstacles), [obstacles]);
   const bushes = useMemo(() => scatterPlants('bush', 46, 23, obstacles), [obstacles]);
   const cars = useMemo(() => makeCars(N_CARS), []);
+  const parkRand = useMemo(() => mulberry32(515), []);
+  const spots = useMemo(() => makeSpots(parkRand), [parkRand]);
   // one entry per walker + the player (last), shared so cars can yield to everyone
   const people = useMemo<Vec[]>(() => Array.from({ length: N_NPCS + 1 }, () => ({ x: 99, z: 99 })), []);
   return (
@@ -445,8 +472,8 @@ export const CityLife = memo(function CityLife({
       <PlantBatch plants={flowers} kind="flower" />
       <PlantBatch plants={bushes} kind="bush" />
       <Traffic cars={cars} people={people} avatarPoseRef={avatarPoseRef} />
-      <ParkingLot />
-      <Pedestrians cars={cars} people={people} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} />
+      <ParkingLot spots={spots} rand={parkRand} />
+      <Pedestrians spots={spots} cars={cars} people={people} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} />
     </group>
   );
 });

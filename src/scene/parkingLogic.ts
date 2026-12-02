@@ -1,5 +1,5 @@
 /** A small car park south-west of the school: cars pull in one at a time, stay a while, then leave. Pure logic, seeded. */
-export const AISLE_X = -15.3;
+export const AISLE_X = -15.6;
 export const ENTRY_Z = 7.9;
 const SPEED = 1.5;
 
@@ -8,7 +8,7 @@ export interface Bay {
   z: number;
 }
 
-export const BAYS: readonly Bay[] = [-1, 1].flatMap((side) => [8.7, 9.9, 11.1].map((z) => ({ x: AISLE_X + side * 1.2, z })));
+export const BAYS: readonly Bay[] = [-1, 1].flatMap((side) => [8.7, 9.9, 11.1].map((z) => ({ x: AISLE_X + side * 1.5, z })));
 
 export type SpotState = 'empty' | 'arriving' | 'parked' | 'leaving';
 
@@ -16,6 +16,8 @@ export interface Spot {
   state: SpotState;
   /** Seconds left before an empty bay gets a car, or a parked car leaves. */
   wait: number;
+  /** A driver is out shopping: the car stays until released. */
+  hold: boolean;
   /** Distance driven along the bay's path. */
   d: number;
   x: number;
@@ -32,7 +34,7 @@ const pathLen = (b: Bay) => Math.abs(b.z - ENTRY_Z) + Math.abs(b.x - AISLE_X);
 
 export function makeSpots(rand: () => number): Spot[] {
   // start with a few cars already parked so the lot is never empty on arrival
-  return BAYS.map((b, i) => ({ state: i % 2 ? 'empty' : 'parked', wait: 5 + rand() * 40, d: pathLen(b), x: b.x, z: b.z, yaw: 0 })) as Spot[];
+  return BAYS.map((b, i) => ({ state: i % 2 ? 'empty' : 'parked', wait: 5 + rand() * 40, hold: false, d: pathLen(b), x: b.x, z: b.z, yaw: 0 })) as Spot[];
 }
 
 function place(s: Spot, b: Bay, d: number, outward: boolean): void {
@@ -69,10 +71,11 @@ export function stepParking(spots: Spot[], dt: number, rand: () => number): bool
       place(s, b, s.d, true);
       if (s.d <= 0) {
         s.state = 'empty';
+        s.hold = false;
         s.wait = 10 + rand() * 30;
         busy = false;
       }
-    } else if ((s.wait -= dt) <= 0 && !busy) {
+    } else if ((s.wait -= dt) <= 0 && !busy && !(s.state === 'parked' && s.hold)) {
       busy = true;
       if (s.state === 'empty') {
         s.state = 'arriving';

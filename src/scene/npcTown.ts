@@ -17,6 +17,12 @@ import { TOWN_OBSTACLES, isWaterBlocked } from './townObstacles';
 
 /** What a place is for: shapes who likes it and when it is open. */
 export const KIND = { food: 0, shop: 1, service: 2, outdoor: 3, home: 4 } as const;
+/** Visitors who drive in: their "home" is the car park. */
+export function visitorSpec(i: number): NpcSpec {
+  const t = [0.9, 0.3, 0.6, 0.5, 0.2, 0.7][i % 6];
+  return { home: POIS.findIndex((p) => p.id === 'carpark'), taste: [t, 1 - t, 0.5, 0.4, 0.5], speed: 0.85 + (i % 3) * 0.1 };
+}
+
 export const N_KINDS = 5;
 export type PoiKind = (typeof KIND)[keyof typeof KIND];
 
@@ -55,6 +61,7 @@ export const POIS: readonly Poi[] = [
   { id: 'lakeside', kind: KIND.outdoor, x: 4.2, z: -5.3, open: ALWAYS },
   { id: 'busstop', kind: KIND.outdoor, x: -4.0, z: 8.3, open: ALWAYS },
   { id: 'promenade', kind: KIND.outdoor, x: 4.2, z: 10.4, open: ALWAYS },
+  { id: 'carpark', kind: KIND.home, x: -15.6, z: 8.0, open: ALWAYS },
   { id: 'home-leo', kind: KIND.home, ...door(HOUSE_TOWN_DOOR), open: ALWAYS },
   { id: 'home-ana', kind: KIND.home, x: -12.2, z: -6.7, open: ALWAYS },
   { id: 'home-baker', kind: KIND.home, x: -9.2, z: -6.7, open: ALWAYS },
