@@ -33,6 +33,7 @@ VOICES = [
     (r"tireshop_(?!word_)", "am_puck"),
     (r"buildsite_(?!word_)", "am_onyx"),
     (r"station_(?!word_)", "am_echo"),
+    (r"airport_(?!word_)", "af_nicole"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
     (r"family_(grandma|cookie)", "af_kore"),
