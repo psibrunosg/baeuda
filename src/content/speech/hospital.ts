@@ -48,7 +48,7 @@ function cuesFor(phrase: string, ms: number): VisemeCue[] {
   return cues.sort((a, b) => a.at - b.at);
 }
 
-// The shared `line` only takes keys of SpeechKey; these join it when the hospital is wired in.
+// Own `line`, as the supermarket's: it derives the mouth cues from the phrase instead of hand-written ones.
 const line = (key: HospitalSpeechKey, phrase: string, ms: number): SpeechLine => ({
   src: `/audio/lesson1/${key}.mp3`,
   phrase,
@@ -58,8 +58,8 @@ const line = (key: HospitalSpeechKey, phrase: string, ms: number): SpeechLine =>
 
 export const HOSPITAL_AUDIO_LINES: Record<HospitalSpeechKey, SpeechLine> = {
   hospital_welcome: line('hospital_welcome', 'Welcome to the clinic! Do you have a fever? Check the thermometer.', 4400),
-  hospital_ask_head: line('hospital_ask_head', 'Yes, you have a fever. Do you have a headache? Show me your head.', 4100),
-  hospital_ask_cough: line('hospital_ask_cough', 'Do you cough? Let me listen to your chest.', 3000),
+  hospital_ask_head: line('hospital_ask_head', 'You have a fever. Do you have a headache? Show me your head.', 4100),
+  hospital_ask_cough: line('hospital_ask_cough', 'Do you have a cough? Let me listen to your chest.', 3400),
   hospital_ask_stomach: line('hospital_ask_stomach', 'Does your stomach hurt? Show me your stomach.', 3100),
   hospital_ask_arm: line('hospital_ask_arm', 'Now give me your arm, please.', 2900),
   hospital_ask_water: line('hospital_ask_water', 'You are not very sick. You should drink water.', 3500),

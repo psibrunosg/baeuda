@@ -38,6 +38,9 @@ export const HOSPITAL_OBSTACLES: readonly Aabb[] = [
   lotBox(1.2, -1.8, 0.85, 0.35), // water table
   lotBox(3.6, -1.8, 0.85, 0.35), // couch
   lotBox(4.9, 1.6, 0.6, 0.9), // doctor and her desk
+  lotBox(-5.0, 1.7, 0.4, 1.1), // waiting chairs
+  lotBox(4.75, -1.8, 0.25, 0.25), // stool by the couch
+  lotBox(5.0, -2.5, 0.5, 0.5), // curtain screen
 ];
 
 /** Doormat inside the clinic. */
