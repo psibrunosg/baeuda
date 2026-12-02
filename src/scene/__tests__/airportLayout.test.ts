@@ -3,16 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { expectedTarget, VISIT_STEPS } from '../../domain/airportVisit';
 import {
   AIRPORT_EXIT,
-  AIRPORT_MAP_CONFIG,
   AIRPORT_OBSTACLES,
   AIRPORT_TARGETS,
   type AirportSpot,
 } from '../airportLayout';
 import { AIRPORT_GEOMETRY, BELT, CHAIRS, SCALE_BAG } from '../maps/airportProps';
 import { merge } from '../toyKit';
-import { resolveObstacleCollision, type Aabb } from '../worldNavigation';
+import { resolveObstacleCollision, WORLD_MAP_REGISTRY, type Aabb } from '../worldNavigation';
 
-const config = AIRPORT_MAP_CONFIG;
+const config = WORLD_MAP_REGISTRY.airport;
 const spawn = config.defaultSpawn;
 const spots = Object.entries(AIRPORT_TARGETS);
 const inside = (x: number, z: number, o: Aabb) => x > o.minX && x < o.maxX && z > o.minZ && z < o.maxZ;

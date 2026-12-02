@@ -120,6 +120,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'on_time',
   'late',
   'next_train',
+  'passport',
+  'boarding_pass',
+  'luggage',
+  'window_seat',
+  'aisle_seat',
+  'gate',
+  'delayed',
+  'customs',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

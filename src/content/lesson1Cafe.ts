@@ -228,6 +228,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   on_time: { id: 'on_time', color: '#4ade80', position3D: [0.3, -4.3, 0.2], iconSymbol: '⏱️' },
   late: { id: 'late', color: '#ef4444', position3D: [0.6, -4.3, 0.2], iconSymbol: '⏰' },
   next_train: { id: 'next_train', color: '#a78bfa', position3D: [0.9, -4.3, 0.2], iconSymbol: '🚄' },
+  // Airport task (tenth bottom row)
+  passport: { id: 'passport', color: '#1e3a8a', position3D: [-1.2, -4.65, 0.2], iconSymbol: '🛂' },
+  boarding_pass: { id: 'boarding_pass', color: '#38bdf8', position3D: [-0.9, -4.65, 0.2], iconSymbol: '🎟️' },
+  luggage: { id: 'luggage', color: '#9a5b32', position3D: [-0.6, -4.65, 0.2], iconSymbol: '🧳' },
+  window_seat: { id: 'window_seat', color: '#7dd3fc', position3D: [-0.3, -4.65, 0.2], iconSymbol: '🪟' },
+  aisle_seat: { id: 'aisle_seat', color: '#a78bfa', position3D: [0.0, -4.65, 0.2], iconSymbol: '💺' },
+  gate: { id: 'gate', color: '#f59e0b', position3D: [0.3, -4.65, 0.2], iconSymbol: '🚪' },
+  delayed: { id: 'delayed', color: '#ef4444', position3D: [0.6, -4.65, 0.2], iconSymbol: '⏳' },
+  customs: { id: 'customs', color: '#16a34a', position3D: [0.9, -4.65, 0.2], iconSymbol: '🛃' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

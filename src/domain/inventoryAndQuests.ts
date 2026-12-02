@@ -31,6 +31,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   wrench: { id: 'wrench', icon: '🔧', label: 'Wrench', speechKey: 'tireshop_word_wrench' },
   hammer: { id: 'hammer', icon: '🔨', label: 'Hammer', speechKey: 'buildsite_word_hammer' },
   train_ticket: { id: 'train_ticket', icon: '🎫', label: 'Train ticket', speechKey: 'station_word_ticket' },
+  boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
 };
 
 export interface NpcQuest {

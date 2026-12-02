@@ -1,6 +1,6 @@
 import type { AirportTarget } from '../domain/airportVisit';
 import type { TapSpot } from './familyHomeLayout';
-import { lotBox, type Aabb, type WorldMapConfig } from './worldNavigation';
+import { lotBox, type Aabb } from './worldNavigation';
 
 export interface AirportSpot extends TapSpot {
   /**
@@ -9,20 +9,6 @@ export interface AirportSpot extends TapSpot {
    */
   stand: [number, number];
 }
-
-/** The map as WORLD_MAP_REGISTRY.airport will hold it (the wiring adds `id: 'airport'`). */
-export const AIRPORT_MAP_CONFIG: Omit<WorldMapConfig, 'id'> = {
-  icon: '✈️',
-  label: 'Baeuda International Airport',
-  kind: 'exterior',
-  defaultSpawn: { x: -8, y: 0.06, z: 0, yaw: Math.PI / 2 },
-  bounds: { minX: -10, maxX: 10, minZ: -7, maxZ: 7 },
-  cameraOffset: [0, 11.0, 9.0],
-  cameraTargetOffset: [0, 0.35, -0.35],
-  shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
-  contactShadowScale: 26,
-  portraitPullback: 0.9,
-};
 
 /** West to east in the order of the visit, so each next target is near the last one. */
 export const AIRPORT_TARGETS: Record<AirportTarget, AirportSpot> = {

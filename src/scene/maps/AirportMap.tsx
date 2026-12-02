@@ -12,6 +12,7 @@ import {
 import type { AvatarStyle, SpeechKey, WorldMapId } from '../../domain/types';
 import { playRewardFanfare } from '../../services/soundEngine';
 import { AIRPORT_EXIT, AIRPORT_OBSTACLES, AIRPORT_TARGETS } from '../airportLayout';
+import { STATION_AIRPORT_RETURN } from '../stationLayout';
 import { getCafeTextures } from '../cafeTextures';
 import { PortalTrigger } from '../PortalTrigger';
 import { StylizedHumanoid } from '../StylizedCharacters';
@@ -49,14 +50,9 @@ export interface AirportMapProps {
   avatarStyle?: AvatarStyle;
   avatarPoseRef?: MutableRefObject<AvatarPose>;
   teleportRequest?: { x: number; z: number; yaw: number; seq: number } | null;
-  /** The wiring passes its own `speak`: airport keys join SpeechKey there. */
-  onExploreObject?: (key: SpeechKey) => void;
-  /** Where the exit goes: back to the station (spawn pose of the wiring's choosing). */
-  onTravelToMap: (target: WorldMapId, spawn?: AvatarPose) => void;
+    onExploreObject?: (key: SpeechKey) => void;
+    onTravelToMap: (target: WorldMapId, spawn?: AvatarPose) => void;
 }
-
-/** Airport keys join SpeechKey when the wiring lands; until then the cast keeps this file compiling. */
-const asKey = (key: string) => key as SpeechKey;
 
 export const AirportMap = memo(function AirportMap({
   visible,
@@ -83,7 +79,7 @@ export const AirportMap = memo(function AirportMap({
   useEffect(() => {
     welcomeRef.current = window.setTimeout(() => {
       waveRef.current = 1.6;
-      exploreRef.current?.(asKey('airport_welcome'));
+      exploreRef.current?.('airport_welcome');
     }, WELCOME_MS);
     return () => window.clearTimeout(welcomeRef.current);
     // Once per visit; only refs are read.
@@ -118,7 +114,7 @@ export const AirportMap = memo(function AirportMap({
     }
     const finished = !wasDone && expectedTarget(result.state) === null;
     waveRef.current = finished ? 2.8 : 1.6;
-    api.onTriggerExplore(asKey(result.say), [at[0], 0.08, at[2]]);
+    api.onTriggerExplore(result.say, [at[0], 0.08, at[2]]);
     if (finished) playRewardFanfare();
   };
 
@@ -230,7 +226,7 @@ export const AirportMap = memo(function AirportMap({
               color="#38bdf8"
               avatarPoseRef={avatarPoseRef}
               enableProximity
-              onEnter={() => onTravelToMap('station')}
+              onEnter={() => onTravelToMap('station', { ...STATION_AIRPORT_RETURN })}
             />
           </group>
         );

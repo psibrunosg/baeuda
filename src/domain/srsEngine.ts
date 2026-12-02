@@ -103,6 +103,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   on_time: { icon: '⏱️', label: 'On time', hint: 'Not early, not late' },
   late: { icon: '⏰', label: 'Late', hint: 'After the right time' },
   next_train: { icon: '🚄', label: 'Next train', hint: 'The one that comes after' },
+  passport: { icon: '🛂', label: 'Passport', hint: 'You show it to travel' },
+  boarding_pass: { icon: '🎟️', label: 'Boarding pass', hint: 'It lets you get on the plane' },
+  luggage: { icon: '🧳', label: 'Luggage', hint: 'Your bags for the trip' },
+  window_seat: { icon: '🪟', label: 'Window seat', hint: 'You see the sky' },
+  aisle_seat: { icon: '💺', label: 'Aisle seat', hint: 'Next to the path' },
+  gate: { icon: '🚪', label: 'Gate', hint: 'Where you board the plane' },
+  delayed: { icon: '⏳', label: 'Delayed', hint: 'It leaves later' },
+  customs: { icon: '🛃', label: 'Customs', hint: 'They check your bags' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;
