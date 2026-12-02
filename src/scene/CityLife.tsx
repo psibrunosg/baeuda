@@ -2,27 +2,10 @@ import { memo, useLayoutEffect, useMemo, useRef, type MutableRefObject } from 'r
 import * as THREE from 'three';
 import { useMapFrame as useFrame } from './mapVisibility';
 import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacters';
-import {
-  CROSSWALK_XS,
-  NODE_X,
-  NODE_Z,
-  SIGNALLED_CROSSING,
-  canStartCrossing,
-  carsHaveGreen,
-  chooseNext,
-  crossingIndex,
-  learn,
-  makeCars,
-  makeWalker,
-  mulberry32,
-  punishWaiting,
-  scatterPlants,
-  stepCars,
-  type Car,
-  type Plant,
-  type Vec,
-  type Walker,
-} from './cityLifeLogic';
+import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
+import { npcBrains } from './npcBrains';
+import { buildTown } from './npcTown';
+import { SECS_PER_HOUR, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
 import { BlobShadow, toyMaterial } from './toyKit';
 import {
   PET_TAIL_PIVOT,
@@ -38,25 +21,10 @@ import {
   type CarStyle,
   type PetKind,
 } from './toyProps';
-import { cityBrains, critterStep, driveShare, mayCross, type CritterState } from './cityBrains';
+import { cityBrains, critterStep, driveShare, type CritterState } from './cityBrains';
 import type { Aabb, AvatarPose } from './worldNavigation';
 
 const N_CARS = 14;
-
-/** Nearest moving car within the street band, as a hazard for animals. */
-function nearestCar(cars: readonly Car[], x: number, z: number): Vec | null {
-  let best: Vec | null = null;
-  let bd = 3;
-  for (const c of cars) {
-    if (!c.active) continue;
-    const d = Math.hypot(c.x - x, c.z - z);
-    if (d < bd) {
-      bd = d;
-      best = c;
-    }
-  }
-  return best;
-}
 
 // ------------------------------------------------------------------ flora
 
@@ -284,129 +252,99 @@ function Birds() {
 
 // ------------------------------------------------------------------ walkers
 
-interface WalkerSpec {
-  start: number;
-  taste: number[];
-  look: StylizedHumanoidProps;
-  speed: number;
-}
-
-const taste = (loved: number[]) => NODE_X.map((_, i) => (loved.includes(i) ? 1 : 0.1));
-const WALKERS: WalkerSpec[] = [
-  { start: 1, taste: taste([3, 8]), speed: 0.9, look: { shirtColor: '#2563eb', hat: 'cap', hatColor: '#facc15' } },
-  { start: 6, taste: taste([0, 5]), speed: 0.75, look: { shirtColor: '#db2777', hat: 'sunhat', hatColor: '#fde68a', skinColor: '#c68642' } },
-  { start: 3, taste: taste([2, 7]), speed: 1.0, look: { shirtColor: '#16a34a', glasses: true, hairColor: '#78350f' } },
-  { start: 8, taste: taste([4, 9]), speed: 0.85, look: { shirtColor: '#7c3aed', hat: 'beret', hatColor: '#be123c', skinColor: '#8d5524' } },
+/** Looks of the ten residents; their homes and tastes live in npcTown.ts. */
+const LOOKS: StylizedHumanoidProps[] = [
+  { shirtColor: '#2563eb', hat: 'cap', hatColor: '#facc15' },
+  { shirtColor: '#db2777', hat: 'sunhat', hatColor: '#fde68a', skinColor: '#c68642' },
+  { shirtColor: '#16a34a', glasses: true, hairColor: '#78350f' },
+  { shirtColor: '#7c3aed', hat: 'beret', hatColor: '#be123c', skinColor: '#8d5524' },
+  { shirtColor: '#ea580c', hairColor: '#1f2937' },
+  { shirtColor: '#0891b2', hat: 'cap', hatColor: '#e5e7eb', skinColor: '#c68642' },
+  { shirtColor: '#be123c', glasses: true, skinColor: '#8d5524' },
+  { shirtColor: '#4d7c0f', hairColor: '#a16207' },
+  { shirtColor: '#6d28d9', hat: 'sunhat', hatColor: '#fecaca' },
+  { shirtColor: '#0f766e', hairColor: '#374151', skinColor: '#c68642' },
 ];
+const N_NPCS = LOOKS.length;
 
-interface Motion {
-  w: Walker;
-  rand: () => number;
-  target: number;
-  fx: number;
-  fz: number;
-  tx: number;
-  tz: number;
-  p: number;
-  moving: boolean;
-}
+/** Game hour from the scene's day/night flag: the day runs 7-20h, the night 21-6h, an hour every SECS_PER_HOUR seconds. */
+const gameHour = (t: number, night: boolean) => {
+  const h = (t / SECS_PER_HOUR) % (night ? 9 : 13);
+  return night ? (21 + h) % 24 : 7 + h;
+};
 
-function Pedestrians({ cars, people }: { cars: Car[]; people: Vec[] }) {
+function Pedestrians({
+  cars,
+  people,
+  avatarPoseRef,
+  weather,
+  timeOfDay,
+}: {
+  cars: Car[];
+  people: Vec[];
+  avatarPoseRef?: MutableRefObject<AvatarPose>;
+  weather: 'sunny' | 'rainy';
+  timeOfDay: 'day' | 'night';
+}) {
   const refs = useRef<Array<THREE.Group | null>>([]);
   const dogRef = useRef<THREE.Group>(null);
   const catRef = useRef<THREE.Group>(null);
-  const brains = useMemo(cityBrains, []);
-  const pets = useMemo(
-    () => ({
-      dog: { x: -4, z: -2, th: 0 } as CritterState,
-      cat: { x: -3.4, z: -1.85, th: 0 } as CritterState,
-      catGoal: { x: -3.4, z: -1.85, until: 0 },
-      rand: mulberry32(404),
-    }),
-    [],
-  );
-  const state = useMemo<Motion[]>(
-    () =>
-      WALKERS.map((s, i) => ({
-        w: makeWalker(s.start, s.taste),
-        rand: mulberry32(100 + i),
-        target: s.start,
-        fx: NODE_X[s.start],
-        fz: NODE_Z[s.start],
-        tx: NODE_X[s.start],
-        tz: NODE_Z[s.start],
-        p: 1,
-        moving: false,
-      })),
-    [],
-  );
+  const sim = useMemo(() => {
+    const town = buildTown();
+    const b = cityBrains();
+    const world: World = {
+      town,
+      brains: npcBrains(),
+      crosser: b.crosser,
+      critter: b.critter,
+      cars,
+      player: null,
+      t: 0,
+      hour: 8,
+      rain: false,
+      rand: mulberry32(2024),
+    };
+    const npcs = Array.from({ length: N_NPCS }, (_, i) => makeNpc(i, town));
+    return { world, npcs, dog: makePet(npcs[0].x - 0.5, npcs[0].z), cat: makePet(-3.4, -1.95), mind: { goal: { x: -3.4, z: -1.95 }, until: 0 } as CatMind };
+  }, [cars]);
 
   useFrame((fs, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = fs.clock.elapsedTime;
-    for (let i = 0; i < state.length; i++) {
-      const m = state[i];
+    const { world, npcs, dog, cat, mind } = sim;
+    world.t = t;
+    world.hour = gameHour(t, timeOfDay === 'night');
+    world.rain = weather === 'rainy';
+    world.player = avatarPoseRef ? avatarPoseRef.current : null;
+    for (let i = 0; i < npcs.length; i++) {
+      const n = npcs[i];
+      stepNpc(n, npcs, world, dt);
+      const inside = n.state === 'inside';
+      people[i].x = inside ? 99 : n.x;
+      people[i].z = inside ? 99 : n.z;
       const g = refs.current[i];
       if (!g) continue;
-      if (!m.moving) {
-        const next = chooseNext(m.w, m.rand);
-        const ci = crossingIndex(m.w.node, next);
-        // signalled zebra: wait for the red phase; plain zebras: wait for a gap in traffic
-        const mayGo = ci < 0 || (ci === SIGNALLED_CROSSING ? canStartCrossing(t) : mayCross(brains.crosser, cars, CROSSWALK_XS[ci]));
-        if (!mayGo) {
-          punishWaiting(m.w, next, dt);
-        } else {
-          m.target = next;
-          m.fx = NODE_X[m.w.node];
-          m.fz = NODE_Z[m.w.node];
-          m.tx = NODE_X[next];
-          m.tz = NODE_Z[next];
-          m.p = 0;
-          m.moving = true;
-        }
-      } else {
-        const len = Math.hypot(m.tx - m.fx, m.tz - m.fz);
-        m.p = Math.min(1, m.p + (WALKERS[i].speed * dt) / len);
-        if (m.p >= 1) {
-          learn(m.w, m.target, m.rand);
-          m.moving = false;
-        }
-      }
-      const x = m.fx + (m.tx - m.fx) * m.p;
-      const z = m.fz + (m.tz - m.fz) * m.p;
-      people[i].x = x;
-      people[i].z = z;
-      g.position.set(x, 0.06 + (m.moving ? Math.abs(Math.sin(t * 7 + i)) * 0.025 : 0), z);
-      if (m.moving) g.rotation.y = Math.atan2(m.tx - m.fx, m.tz - m.fz);
+      g.visible = !inside;
+      g.position.set(n.x, 0.06 + (n.state === 'walk' && !n.waiting ? Math.abs(Math.sin(t * 7 + i)) * 0.025 : 0), n.z);
+      g.rotation.y = Math.atan2(Math.cos(n.th), Math.sin(n.th));
     }
-    // Dog: a learned steering net follows a spot behind its owner and shies away from cars
-    const dog = dogRef.current;
-    const owner = refs.current[0];
-    if (dog && owner) {
-      const ang = owner.rotation.y;
-      const goal = { x: owner.position.x - Math.sin(ang) * 0.55 + Math.cos(ang) * 0.2, z: owner.position.z - Math.cos(ang) * 0.55 - Math.sin(ang) * 0.2 };
-      const sp = critterStep(brains.critter, pets.dog, goal, nearestCar(cars, pets.dog.x, pets.dog.z), 1.6, dt);
-      dog.position.set(pets.dog.x, 0.06 + Math.abs(Math.sin(t * 9)) * 0.02 * Math.min(1, sp), pets.dog.z);
-      dog.rotation.y = -pets.dog.th;
+    // dog trails its owner's breadcrumbs, cat naps on kerb spots; both stay out of walls and water
+    const sd = stepDog(dog, npcs[0], world, dt);
+    if (dogRef.current) {
+      dogRef.current.visible = npcs[0].state !== 'inside';
+      dogRef.current.position.set(dog.x, 0.06 + Math.abs(Math.sin(t * 9)) * 0.02 * Math.min(1, sd), dog.z);
+      dogRef.current.rotation.y = -dog.th;
     }
-    // Cat: same net, wanders between kerb spots, and keeps clear of traffic
-    const cat = catRef.current;
-    if (cat) {
-      const g = pets.catGoal;
-      if (t > g.until) {
-        g.x = -5 + pets.rand() * 3.4;
-        g.z = -1.95 + pets.rand() * 0.25;
-        g.until = t + 3 + pets.rand() * 5;
-      }
-      const sp = critterStep(brains.critter, pets.cat, g, nearestCar(cars, pets.cat.x, pets.cat.z), 0.9, dt);
-      cat.position.set(pets.cat.x, 0.06 + Math.abs(Math.sin(t * 8)) * 0.01 * Math.min(1, sp), pets.cat.z);
-      cat.rotation.y = -pets.cat.th;
+    const sc = stepCat(cat, mind, world, dt);
+    if (catRef.current) {
+      catRef.current.position.set(cat.x, 0.06 + Math.abs(Math.sin(t * 8)) * 0.01 * Math.min(1, sc), cat.z);
+      catRef.current.rotation.y = -cat.th;
     }
   });
 
   return (
     <group name="Pedestrians_And_Pets">
-      {WALKERS.map((s, i) => (
+      {LOOKS.map((look, i) => (
         <group
           key={i}
           ref={(el) => {
@@ -414,7 +352,7 @@ function Pedestrians({ cars, people }: { cars: Car[]; people: Vec[] }) {
           }}
         >
           <BlobShadow size={[0.55, 0.46]} />
-          <StylizedHumanoid {...s.look} blinkOffset={i * 1.3} scale={0.85} />
+          <StylizedHumanoid {...look} blinkOffset={i * 1.3} scale={0.85} />
         </group>
       ))}
       <group ref={dogRef} position={[-4, 0.06, -2]}>
@@ -433,21 +371,25 @@ function Pedestrians({ cars, people }: { cars: Car[]; people: Vec[] }) {
 export const CityLife = memo(function CityLife({
   obstacles,
   avatarPoseRef,
+  weather = 'sunny',
+  timeOfDay = 'day',
 }: {
   obstacles: readonly Aabb[];
   avatarPoseRef?: MutableRefObject<AvatarPose>;
+  weather?: 'sunny' | 'rainy';
+  timeOfDay?: 'day' | 'night';
 }) {
   const flowers = useMemo(() => scatterPlants('flower', 160, 11, obstacles), [obstacles]);
   const bushes = useMemo(() => scatterPlants('bush', 46, 23, obstacles), [obstacles]);
   const cars = useMemo(() => makeCars(N_CARS), []);
   // one entry per walker + the player (last), shared so cars can yield to everyone
-  const people = useMemo<Vec[]>(() => Array.from({ length: WALKERS.length + 1 }, () => ({ x: 99, z: 99 })), []);
+  const people = useMemo<Vec[]>(() => Array.from({ length: N_NPCS + 1 }, () => ({ x: 99, z: 99 })), []);
   return (
     <group name="City_Life">
       <PlantBatch plants={flowers} kind="flower" />
       <PlantBatch plants={bushes} kind="bush" />
       <Traffic cars={cars} people={people} avatarPoseRef={avatarPoseRef} />
-      <Pedestrians cars={cars} people={people} />
+      <Pedestrians cars={cars} people={people} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} />
     </group>
   );
 });
