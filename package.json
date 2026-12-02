@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "train:brains": "vite-node scripts/train-brains.ts --"
+    "train:brains": "vite-node scripts/train-brains.ts --",
+    "train:npc": "vite-node scripts/train-npc.ts --",
+    "sim:npc": "vite-node scripts/npc-sim.ts --"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.0",
