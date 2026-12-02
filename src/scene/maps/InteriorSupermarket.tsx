@@ -32,6 +32,7 @@ import {
   Checkout,
   FloorTiles,
   Fridge,
+  Rack,
   SupermarketProp,
 } from './supermarketProps';
 
@@ -159,6 +160,7 @@ export const InteriorSupermarket = memo(function InteriorSupermarket({
             <Aisle id="dairy" />
             <Aisle id="grocery" />
             <Fridge position={[1.2, 0, -2.95]} />
+            <Rack position={[3.6, 0, -2.95]} />
             <group position={[-4.9, 0, 1.4]}>
               <Cart shown={shown} />
             </group>

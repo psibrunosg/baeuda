@@ -18,13 +18,14 @@ export const SUPERMARKET_SPAWN = { x: 0, y: 0.06, z: 2.4, yaw: Math.PI };
 /** Aisles west to east in the order of the list: produce, bakery, dairy and drinks, grocery. The cashier is last. */
 const LANE_Z = -0.6;
 export const SUPERMARKET_TARGETS: Record<SupermarketTarget, SupermarketSpot> = {
-  apple: { at: [-3.6, 0.4, -1.8], hit: [1.4, 1.0, 0.8], stand: [-3.6, LANE_Z] },
-  bread: { at: [-1.2, 0.4, -1.8], hit: [1.4, 1.0, 0.8], stand: [-1.2, LANE_Z] },
-  // two products share one shelf, each with its own box
-  milk: { at: [0.78, 0.4, -1.8], hit: [0.8, 1.0, 0.8], stand: [0.78, LANE_Z] },
-  water: { at: [1.62, 0.4, -1.8], hit: [0.8, 1.0, 0.8], stand: [1.62, LANE_Z] },
-  cereal: { at: [3.18, 0.4, -1.8], hit: [0.8, 1.0, 0.8], stand: [3.18, LANE_Z] },
-  rice: { at: [4.02, 0.4, -1.8], hit: [0.8, 1.0, 0.8], stand: [3.3, LANE_Z] },
+  apple: { at: [-3.6, 0.4, -1.8], hit: [1.6, 1.0, 0.8], stand: [-3.6, LANE_Z] },
+  bread: { at: [-1.2, 0.4, -1.8], hit: [1.6, 1.0, 0.8], stand: [-1.2, LANE_Z] },
+  // dairy and grocery have two products each, in two rows: milk and cereal on the gondola,
+  // water in the lit fridge and rice on the rack, both against the back wall above the gondola
+  milk: { at: [1.2, 0.4, -1.8], hit: [1.6, 1.0, 0.8], stand: [1.2, LANE_Z] },
+  water: { at: [1.2, 1.1, -2.84], hit: [1.6, 0.85, 0.68], stand: [1.2, LANE_Z] },
+  cereal: { at: [3.6, 0.4, -1.8], hit: [1.6, 1.0, 0.8], stand: [3.6, LANE_Z] },
+  rice: { at: [3.6, 1.1, -2.84], hit: [1.6, 0.85, 0.68], stand: [3.6, LANE_Z] },
   // the till and the operator behind it, on the east wall; the learner pays from the west side
   cashier: { at: [4.9, 0, 1.6], hit: [1.2, 1.5, 1.8], stand: [3.3, 1.6] },
 };
@@ -39,7 +40,7 @@ export const SUPERMARKET_OBSTACLES: readonly Aabb[] = [
 
 /** Doormat inside the shop. */
 export const SUPERMARKET_EXIT = {
-  position: [0, 0.04, 3.6] as [number, number, number],
+  position: [0, 0.04, 3.0] as [number, number, number],
   radius: 0.5,
   proximityRadius: 0.55,
 };

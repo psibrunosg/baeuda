@@ -134,6 +134,83 @@ describe('supermarket interior', () => {
   });
 });
 
+/** Mirrors CameraRig (ExperienceCanvas) with the avatar at the spawn and the interior view offset that frames the HUD. */
+function spawnCamera(width: number, height: number) {
+  const config = WORLD_MAP_REGISTRY.interior_supermarket;
+  const aspect = width / height;
+  const fov = aspect < 1 ? Math.min(42, Math.round(27 / Math.pow(aspect, 0.45))) : 27;
+  const k = aspect < 1 ? 1 + (1 - aspect) * (config.portraitPullback ?? 0) : 1;
+  const camera = new THREE.PerspectiveCamera(fov, aspect, 0.1, 200);
+  camera.setViewOffset(width, height, (width - width * 1.2) / 2, height * -0.02, width * 1.2, height * 1.2);
+  const { defaultSpawn: p, cameraOffset: o, cameraTargetOffset: t } = config;
+  camera.position.set(p.x + o[0] * k, o[1] * k, p.z + o[2] * k);
+  camera.lookAt(p.x + t[0], t[1], p.z + t[2]);
+  camera.updateMatrixWorld();
+  return camera;
+}
+
+describe('supermarket on screen', () => {
+  const ids = Object.keys(SUPERMARKET_TARGETS) as (keyof typeof SUPERMARKET_TARGETS)[];
+  const box = (id: (typeof ids)[number]) => hitBox(SUPERMARKET_TARGETS[id]);
+
+  it.each([
+    // width, height, top bars, bottom guidance pill and buttons
+    [375, 812, 200, 190],
+    [1366, 768, 100, 130],
+  ])('keeps every target, the way out and the spawn big, on screen and unobstructed at %ix%i', (width, height, top, bottom) => {
+    const camera = spawnCamera(width, height);
+    const toScreen = (v: THREE.Vector3) => {
+      const n = v.clone().project(camera);
+      return { x: ((n.x + 1) / 2) * width, y: ((1 - n.y) / 2) * height };
+    };
+    const onScreen = (p: { x: number; y: number }, what: string) => {
+      expect(p.x, what).toBeGreaterThan(0);
+      expect(p.x, what).toBeLessThan(width);
+      expect(p.y, what).toBeGreaterThan(top);
+      expect(p.y, what).toBeLessThan(height - bottom);
+    };
+
+    for (const id of ids) {
+      const b = box(id);
+      const corners = [b.min.x, b.max.x].flatMap((x) =>
+        [b.min.y, b.max.y].flatMap((y) => [b.min.z, b.max.z].map((z) => toScreen(new THREE.Vector3(x, y, z)))),
+      );
+      const xs = corners.map((c) => c.x);
+      const ys = corners.map((c) => c.y);
+      expect(Math.min(...xs), id).toBeGreaterThan(0);
+      expect(Math.max(...xs), id).toBeLessThan(width);
+      expect(Math.min(...ys), id).toBeGreaterThan(top);
+      expect(Math.max(...ys), id).toBeLessThan(height - bottom);
+      expect(Math.max(...xs) - Math.min(...xs), id).toBeGreaterThanOrEqual(44);
+      expect(Math.max(...ys) - Math.min(...ys), id).toBeGreaterThanOrEqual(30);
+
+      // No other hit box covers the inner part of this one, seen from the camera.
+      const centre = b.getCenter(new THREE.Vector3());
+      const size = b.getSize(new THREE.Vector3());
+      for (const dx of [-0.45, 0, 0.45]) {
+        for (const dy of [-0.45, 0, 0.45]) {
+          const point = centre.clone().add(new THREE.Vector3(dx * size.x, dy * size.y, size.z / 2));
+          const ray = new THREE.Ray(camera.position, point.clone().sub(camera.position).normalize());
+          const first = ids
+            .map((other) => ({ other, p: ray.intersectBox(box(other), new THREE.Vector3()) }))
+            .filter((hit) => hit.p)
+            .sort((a, c) => camera.position.distanceTo(a.p!) - camera.position.distanceTo(c.p!))[0];
+          expect(first.other, `${id} at ${dx},${dy}`).toBe(id);
+        }
+      }
+
+      // The hint arrow stays below the top bars (HintMarker: base at hit + 0.22, bob 0.06, half height 0.12).
+      const { at, hit } = SUPERMARKET_TARGETS[id];
+      expect(toScreen(new THREE.Vector3(at[0], at[1] + hit[1] + 0.4, at[2])).y, id).toBeGreaterThan(top);
+    }
+
+    const [x, y, z] = SUPERMARKET_EXIT.position;
+    const r = SUPERMARKET_EXIT.radius;
+    for (const [dx, dz] of [[-r, 0], [r, 0], [0, -r], [0, r]]) onScreen(toScreen(new THREE.Vector3(x + dx, y, z + dz)), 'exit');
+    onScreen(toScreen(new THREE.Vector3(SUPERMARKET_SPAWN.x, SUPERMARKET_SPAWN.y, SUPERMARKET_SPAWN.z)), 'spawn');
+  });
+});
+
 describe('supermarket in the town', () => {
   const [bx, bz] = SUPERMARKET_TOWN_BUILDING;
   const door = SUPERMARKET_TOWN_DOOR;

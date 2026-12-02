@@ -85,8 +85,10 @@ describe('supermarket props', () => {
   });
 
   it('keeps all loose stock above every target prop, so no target is hidden behind it', () => {
-    const topOfTargets = Math.max(...items.map((i) => world(at(bounds(i), ITEM_AT[i]), SUPERMARKET_TARGETS[i].at).max.y));
+    const topOfTargets = Math.max(...items.filter((i) => i !== 'water' && i !== 'rice').map((i) => world(at(bounds(i), ITEM_AT[i]), SUPERMARKET_TARGETS[i].at).max.y));
     expect(topOfTargets).toBeLessThan(BOARDS[0]);
+    // water and rice stand on the wall units, behind the stock of the gondola
+    for (const i of ['water', 'rice'] as const) expect(SUPERMARKET_TARGETS[i].at[1]).toBeGreaterThan(BOARDS[0]);
     for (const aisle of AISLES) {
       for (const stock of AISLE_STOCK[aisle.id]) {
         expect(stock.at[1], `${aisle.id} ${JSON.stringify(stock.at)}`).toBeGreaterThanOrEqual(BOARDS[0]);
@@ -105,7 +107,10 @@ describe('supermarket props', () => {
     for (const item of items) {
       const x = SUPERMARKET_TARGETS[item].at[0];
       expect(AISLES.some((a) => Math.abs(x - a.x) < 0.85), item).toBe(true);
-      expect(SUPERMARKET_TARGETS[item].at[2]).toBeCloseTo(AISLE_Z);
+      // milk and cereal stand on the gondola; water and rice on the wall units behind it
+      const onWall = item === 'water' || item === 'rice';
+      expect(SUPERMARKET_TARGETS[item].at[2]).toBeCloseTo(onWall ? -2.84 : AISLE_Z);
+      expect(SUPERMARKET_TARGETS[item].at[1]).toBeGreaterThan(onWall ? BOARDS[0] : 0);
     }
   });
 

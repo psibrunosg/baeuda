@@ -38,9 +38,9 @@ export const ITEM_AT: Record<SupermarketItem, Vec3> = {
   apple: [0.42, 0.03, 0.12],
   bread: [0.38, 0.03, 0.12],
   milk: [0, 0.03, 0.12],
-  water: [0, 0.03, 0.12],
+  water: [0, 0.03, 0],
   cereal: [0, 0.03, 0.12],
-  rice: [0, 0.03, 0.12],
+  rice: [0, 0.03, 0],
 };
 export const APPLE_CRATE = { at: [-0.3, 0.17, 0.08] as Vec3, scale: 1.5 };
 export const BREAD_BASKET_AT: Vec3 = [-0.32, 0, 0.05];
@@ -199,11 +199,28 @@ const fridgeGlowParts = () => [
   paint(box(1.46, 1.5, 0.01), '#e6f6ff', { at: [0, 0.975, -0.255], shade: 0 }),
   paint(box(1.46, 0.03, 0.05), '#ffffff', { at: [0, 1.72, 0.22], shade: 0 }),
 ];
-/** Dairy shelves, in the fridge's coordinates. */
+/** Dairy shelves, in the fridge's coordinates. The top shelf keeps its middle free for the water bottle. */
 export const FRIDGE_STOCK: StockItem[] = [
   ...row('box', 7, [-0.62, 0.62], FRIDGE.shelves[0], -0.12, [0.1, 0.2, 0.1], [WHITE, '#bfdbfe', '#fbcfe8']),
   ...row('can', 7, [-0.62, 0.62], FRIDGE.shelves[1], -0.12, [0.07, 0.22, 0.07], ['#e0f2fe', '#7dd3fc', '#fde68a']),
-  ...row('box', 6, [-0.55, 0.55], FRIDGE.shelves[2], -0.12, [0.14, 0.12, 0.14], ['#fef3c7', '#fbcfe8', '#a7f3d0']),
+  ...row('box', 2, [-0.6, -0.4], FRIDGE.shelves[2], -0.12, [0.14, 0.12, 0.14], ['#fef3c7', '#fbcfe8']),
+  ...row('box', 2, [0.4, 0.6], FRIDGE.shelves[2], -0.12, [0.14, 0.12, 0.14], ['#a7f3d0', '#fef3c7']),
+];
+
+/** Grocery rack against the back wall, same footprint and shelves as the fridge; the rice sits on the top one. */
+const rackParts = () => [
+  paint(box(1.5, 1.55, 0.04), '#d6c3a0', { at: [0, 0.975, -0.28] }),
+  ...[-0.775, 0.775].map((x) => paint(box(0.05, FRIDGE.height, FRIDGE.depth), '#a16207', { at: [x, FRIDGE.height / 2, 0] })),
+  paint(box(1.6, 0.2, FRIDGE.depth), '#78350f', { at: [0, 0.1, 0] }),
+  paint(box(1.64, 0.2, 0.64), RED, { at: [0, FRIDGE.height + 0.1, 0] }),
+  ...FRIDGE.shelves.map((y) => paint(box(1.5, 0.02, 0.5), '#b45309', { at: [0, y - 0.01, 0.02], shade: 0.1 })),
+];
+/** Grocery stock on the two lower shelves and beside the rice, in the rack's coordinates. */
+export const RACK_STOCK: StockItem[] = [
+  ...row('can', 7, [-0.62, 0.62], FRIDGE.shelves[0], -0.12, [0.09, 0.14, 0.09], ['#ef4444', '#f59e0b', '#22c55e', '#e5e7eb']),
+  ...row('box', 6, [-0.55, 0.55], FRIDGE.shelves[1], -0.12, [0.13, 0.2, 0.07], ['#facc15', '#fb923c', '#fde68a', '#f8f1dc']),
+  ...row('can', 2, [-0.6, -0.4], FRIDGE.shelves[2], -0.12, [0.09, 0.12, 0.09], ['#ef4444', '#22c55e']),
+  ...row('can', 2, [0.4, 0.6], FRIDGE.shelves[2], -0.12, [0.09, 0.12, 0.09], ['#f59e0b', '#e5e7eb']),
 ];
 
 // ------------------------------------------------------------------ checkout (local coordinates of the cashier target)
@@ -287,6 +304,7 @@ export const SUPERMARKET_GEOMETRY = {
   gondolaGrocery: () => gondolaParts(AISLES[3].color),
   fridge: fridgeParts,
   fridgeGlow: fridgeGlowParts,
+  rack: rackParts,
   checkout: checkoutParts,
   checkoutGlow: checkoutGlowParts,
   bag: bagParts,
@@ -382,6 +400,16 @@ export function Fridge({ position }: { position: Vec3 }) {
         <planeGeometry args={[1.5, 1.52]} />
         <meshPhysicalMaterial color="#dff6ff" transparent opacity={0.2} roughness={0.04} clearcoat={1} clearcoatRoughness={0.05} depthWrite={false} />
       </mesh>
+    </group>
+  );
+}
+
+/** Wooden grocery rack against the back wall behind the grocery gondola. */
+export function Rack({ position }: { position: Vec3 }) {
+  return (
+    <group position={position as [number, number, number]}>
+      <SupermarketProp kind="rack" />
+      <Stock items={RACK_STOCK} />
     </group>
   );
 }
