@@ -55,6 +55,10 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['ticket', 'platform', 'departure', 'arrival', 'train'],
     heard: ['on_time', 'late', 'next_train'],
   },
+  supermarket_done: {
+    activityId: 'interior_supermarket',
+    concepts: ['apple', 'bread', 'milk', 'water', 'pay'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],

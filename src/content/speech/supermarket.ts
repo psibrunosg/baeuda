@@ -27,7 +27,8 @@ export type SupermarketSpeechKey =
   | 'supermarket_word_some'
   | 'supermarket_word_a_lot_of'
   | 'supermarket_word_how_much'
-  | 'supermarket_word_how_many';
+  | 'supermarket_word_how_many'
+  | 'supermarket_word_bag';
 
 /** Mouth shapes from the vowels of each word, spread over the line; a pause between words. */
 function cuesFor(phrase: string, ms: number): VisemeCue[] {
@@ -82,5 +83,6 @@ export const SUPERMARKET_AUDIO_LINES: Record<SupermarketSpeechKey, SpeechLine> =
   supermarket_word_some: line('supermarket_word_some', 'Some.', 700),
   supermarket_word_a_lot_of: line('supermarket_word_a_lot_of', 'A lot of apples.', 1300),
   supermarket_word_how_much: line('supermarket_word_how_much', 'How much milk?', 1200),
+  supermarket_word_bag: line('supermarket_word_bag', 'A shopping bag.', 1200),
   supermarket_word_how_many: line('supermarket_word_how_many', 'How many apples?', 1300),
 };

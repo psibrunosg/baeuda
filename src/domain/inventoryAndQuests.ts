@@ -31,7 +31,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   wrench: { id: 'wrench', icon: '🔧', label: 'Wrench', speechKey: 'tireshop_word_wrench' },
   hammer: { id: 'hammer', icon: '🔨', label: 'Hammer', speechKey: 'buildsite_word_hammer' },
   train_ticket: { id: 'train_ticket', icon: '🎫', label: 'Train ticket', speechKey: 'station_word_ticket' },
-  shopping_bag: { id: 'shopping_bag', icon: '🛍️', label: 'Shopping bag', speechKey: 'supermarket_word_rice' },
+  shopping_bag: { id: 'shopping_bag', icon: '🛍️', label: 'Shopping bag', speechKey: 'supermarket_word_bag' },
   boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
 };
 
