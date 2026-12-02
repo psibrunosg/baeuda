@@ -290,6 +290,8 @@ export function stepCars(cars: Car[], dt: number, ctx: TrafficCtx): void {
     // car ahead in the same corridor
     for (const o of cars) {
       if (o === c || !o.active) continue;
+      // oncoming traffic has its own lane: counting it as "ahead" gridlocked head-on pairs on the bridges for good
+      if (o.hx * c.hx + o.hz * c.hz < 0) continue;
       const dx = o.x - c.x;
       const dz = o.z - c.z;
       const a = dx * c.hx + dz * c.hz;
