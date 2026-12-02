@@ -18,6 +18,12 @@ import { TIRE_SHOP_TOWN_DOOR } from './tireShopLayout';
 import { CONSTRUCTION_TOWN_DOOR } from './constructionLayout';
 import { STATION_TOWN_BUILDING, STATION_TOWN_DOOR, STATION_TOWN_OBSTACLES } from './stationLayout';
 import { StationTownGate } from './StationTownGate';
+import {
+  SUPERMARKET_TOWN_BUILDING,
+  SUPERMARKET_TOWN_DOOR,
+  SUPERMARKET_TOWN_OBSTACLES,
+} from './supermarketLayout';
+import { SupermarketTownGate } from './SupermarketFacade';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -126,6 +132,7 @@ const OBSTACLE_AABBS: readonly Aabb[] = [
   lotBox(13.5, 3.4, 1.4, 1.05),   // Tire Shop
   lotBox(16.6, 3.4, 1.4, 1.05),   // Construction Site
   ...STATION_TOWN_OBSTACLES,      // Grand Station entrance
+  ...SUPERMARKET_TOWN_OBSTACLES,  // Supermarket (north-east, behind the lake)
   // Z5: Street Furniture along South Promenade
   lotBox(-4.0, 9.2, 0.95, 0.55),  // Bus Stop Shelter
   lotBox(4.2, 9.3, 0.7, 0.4),     // Seaside Bench
@@ -993,6 +1000,28 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onTriggerAudio={makeFlippedShopAudio([16.6, 0.06, 3.4])}
       />
 
+      <SupermarketTownGate position={[SUPERMARKET_TOWN_BUILDING[0], 0.06, SUPERMARKET_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {/* Cobblestone lane round the lake to the supermarket: same path the layout test walks */}
+      {[
+        [8.3, -7.3, 1.4, 4.6],
+        [10.45, -9.3, 4.9, 1.4],
+        [12.6, -7.85, 1.4, 3.1],
+        [13.8, -6.4, 2.4, 1.4],
+      ].map(([x, z, w, d]) => (
+        <mesh key={`${x}:${z}`} position={[x, 0.017, z]} receiveShadow onClick={handleGroundWalkClick}>
+          <boxGeometry args={[w, 0.04, d]} />
+          <meshStandardMaterial color="#d6cab6" roughness={0.9} />
+        </mesh>
+      ))}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...SUPERMARKET_TOWN_DOOR}
+          color="#22c55e"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('interior_supermarket')}
+        />
+      )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
       {/* Portal into Grand Station, at the south mouth of the gatehouse passage */}
       {onTravelToMap && (
