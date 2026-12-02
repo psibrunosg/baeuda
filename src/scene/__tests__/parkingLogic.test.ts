@@ -34,6 +34,50 @@ import { emerge, makeVisitor, stepNpc, type World } from '../npcSim';
 import { solidAt } from '../npcNav';
 import { AISLE_X } from '../parkingLogic';
 
+describe('car park randomness', () => {
+  const run = (seed: number) => {
+    const rand = mulberry32(seed);
+    const spots = makeSpots(rand);
+    let prev = spots.map((s) => s.state);
+    const starts: number[] = [];
+    const seq: number[] = [];
+    for (let t = 0; t < 1800; t += 0.05) {
+      stepParking(spots, 0.05, rand);
+      spots.forEach((s, i) => {
+        if (s.state !== prev[i] && (s.state === 'arriving' || s.state === 'leaving')) {
+          starts.push(t);
+          if (s.state === 'arriving') seq.push(i);
+        }
+      });
+      prev = spots.map((s) => s.state);
+    }
+    return { gaps: starts.slice(1).map((v, i) => v - starts[i]), seq };
+  };
+
+  it('never moves two cars close together: a random pause separates every manoeuvre', () => {
+    for (const seed of [1, 2, 3, 515]) {
+      const { gaps } = run(seed);
+      expect(gaps.length).toBeGreaterThan(50);
+      expect(Math.min(...gaps)).toBeGreaterThan(6.5); // a manoeuvre takes ~6 s, then at least 6 s of calm... minus overlap
+      const mean = gaps.reduce((a, v) => a + v, 0) / gaps.length;
+      const sd = Math.sqrt(gaps.reduce((a, v) => a + (v - mean) ** 2, 0) / gaps.length);
+      expect(sd / mean).toBeGreaterThan(0.2); // irregular, not a metronome
+    }
+  });
+
+  it('picks bays unpredictably and differs by seed', () => {
+    const a = run(1).seq;
+    const b = run(2).seq;
+    expect(a.slice(0, 20)).not.toEqual(b.slice(0, 20));
+    // not a round-robin: some bay is used clearly more than another
+    const use = new Array(6).fill(0);
+    a.forEach((i) => use[i]++);
+    expect(Math.max(...use)).toBeGreaterThan(Math.min(...use) + 1);
+    // no bay repeats forever
+    expect(new Set(a.slice(0, 12)).size).toBeGreaterThan(3);
+  });
+});
+
 describe('car park visitors', () => {
   it('step out of the car, visit a place that is open, and walk back to the car', () => {
     const town = buildTown();

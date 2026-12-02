@@ -4,7 +4,7 @@ import { useMapFrame as useFrame } from './mapVisibility';
 import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacters';
 import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
-import { AISLE_X, BAYS, makeSpots, stepParking, type Spot } from './parkingLogic';
+import { AISLE_X, BAYS, makeSpots, stepParking, type Lot } from './parkingLogic';
 import { buildTown } from './npcTown';
 import { SECS_PER_HOUR, emerge, makeVisitor, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
 import { BlobShadow, toyMaterial } from './toyKit';
@@ -176,7 +176,7 @@ function Traffic({ cars, people, avatarPoseRef }: { cars: Car[]; people: Vec[]; 
 
 // ------------------------------------------------------------------ car park
 
-function ParkingLot({ spots, rand }: { spots: Spot[]; rand: () => number }) {
+function ParkingLot({ spots, rand }: { spots: Lot; rand: () => number }) {
   const refs = useRef<Array<THREE.Group | null>>([]);
   useFrame((_, delta) => {
     stepParking(spots, Math.min(delta, 0.05), rand);
@@ -337,7 +337,7 @@ function Pedestrians({
   timeOfDay,
   spots,
 }: {
-  spots: Spot[];
+  spots: Lot;
   cars: Car[];
   people: Vec[];
   avatarPoseRef?: MutableRefObject<AvatarPose>;

@@ -32,9 +32,13 @@ const path = (b: Bay) => [
 ];
 const pathLen = (b: Bay) => Math.abs(b.z - ENTRY_Z) + Math.abs(b.x - AISLE_X);
 
-export function makeSpots(rand: () => number): Spot[] {
+/** The bays plus the lot-wide pause between two manoeuvres (so cars never come and go in bursts). */
+export type Lot = Spot[] & { cool: number };
+
+export function makeSpots(rand: () => number): Lot {
   // start with a few cars already parked so the lot is never empty on arrival
-  return BAYS.map((b, i) => ({ state: i % 2 ? 'empty' : 'parked', wait: 5 + rand() * 40, hold: false, d: pathLen(b), x: b.x, z: b.z, yaw: 0 })) as Spot[];
+  const spots = BAYS.map((b, i) => ({ state: i % 2 ? 'empty' : 'parked', wait: 5 + rand() * 40, hold: false, d: pathLen(b), x: b.x, z: b.z, yaw: 0 })) as Spot[];
+  return Object.assign(spots, { cool: 3 + rand() * 8 });
 }
 
 function place(s: Spot, b: Bay, d: number, outward: boolean): void {
@@ -52,9 +56,12 @@ function place(s: Spot, b: Bay, d: number, outward: boolean): void {
   s.yaw = Math.atan2(-hz, hx);
 }
 
-/** Advances every bay; at most one car moves through the aisle at a time. Returns true if any car is moving. */
-export function stepParking(spots: Spot[], dt: number, rand: () => number): boolean {
-  let busy = spots.some((s) => s.state === 'arriving' || s.state === 'leaving');
+/**
+ * Advances the lot. Only one car moves through the aisle at a time, a random pause follows every manoeuvre, and
+ * the next one is picked at random among the bays that are due (not in index order).
+ */
+export function stepParking(spots: Lot, dt: number, rand: () => number): boolean {
+  let busy = false;
   spots.forEach((s, i) => {
     const b = BAYS[i];
     const len = pathLen(b);
@@ -64,7 +71,7 @@ export function stepParking(spots: Spot[], dt: number, rand: () => number): bool
       if (s.d >= len) {
         s.state = 'parked';
         s.wait = 25 + rand() * 45;
-        busy = false;
+        spots.cool = 6 + rand() * 24;
       }
     } else if (s.state === 'leaving') {
       s.d = Math.max(0, s.d - SPEED * dt);
@@ -73,19 +80,30 @@ export function stepParking(spots: Spot[], dt: number, rand: () => number): bool
         s.state = 'empty';
         s.hold = false;
         s.wait = 10 + rand() * 30;
-        busy = false;
+        spots.cool = 6 + rand() * 24;
       }
-    } else if ((s.wait -= dt) <= 0 && !busy && !(s.state === 'parked' && s.hold)) {
+    } else {
+      s.wait -= dt;
+      if (s.state === 'parked') place(s, b, len, false);
+    }
+    if (s.state === 'arriving' || s.state === 'leaving') busy = true;
+  });
+  spots.cool -= dt;
+  if (!busy && spots.cool <= 0) {
+    const due = spots.map((_, i) => i).filter((i) => spots[i].wait <= 0 && !(spots[i].state === 'parked' && spots[i].hold));
+    if (due.length) {
+      const i = due[Math.floor(rand() * due.length)];
+      const s = spots[i];
       busy = true;
       if (s.state === 'empty') {
         s.state = 'arriving';
         s.d = 0;
-        place(s, b, 0, false);
+        place(s, BAYS[i], 0, false);
       } else {
         s.state = 'leaving';
-        place(s, b, s.d, true);
+        place(s, BAYS[i], s.d, true);
       }
-    } else if (s.state === 'parked') place(s, b, len, false);
-  });
+    }
+  }
   return busy;
 }
