@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HOSPITAL_AUDIO_LINES } from '../../content/speech/hospital';
 import {
@@ -90,8 +88,14 @@ describe('hospitalVisit', () => {
       expect(key.startsWith('hospital_')).toBe(true);
       expect(line.src).toBe(`/audio/lesson1/${key}.mp3`);
       expect(line.cues.length).toBeGreaterThan(0);
-      expect(existsSync(resolve(__dirname, '../../../public', line.src.slice(1))), key).toBe(true);
     }
+  });
+
+  it('has a recorded mp3 for every hospital_ line', () => {
+    const recorded = Object.keys(import.meta.glob('/public/audio/lesson1/hospital_*.mp3'))
+      .map((path) => path.split('/').pop()!.replace('.mp3', ''))
+      .sort();
+    expect(recorded).toEqual(Object.keys(HOSPITAL_AUDIO_LINES).sort());
   });
 
   it('speaks the clinic vocabulary: symptoms, body parts and the advice', () => {
