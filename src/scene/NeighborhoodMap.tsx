@@ -24,6 +24,8 @@ import {
   SUPERMARKET_TOWN_OBSTACLES,
 } from './supermarketLayout';
 import { SupermarketTownGate } from './SupermarketFacade';
+import { HOSPITAL_TOWN_BUILDING, HOSPITAL_TOWN_DOOR, HOSPITAL_TOWN_OBSTACLES } from './hospitalLayout';
+import { HospitalTownGate } from './HospitalFacade';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -133,6 +135,7 @@ const OBSTACLE_AABBS: readonly Aabb[] = [
   lotBox(16.6, 3.4, 1.4, 1.05),   // Construction Site
   ...STATION_TOWN_OBSTACLES,      // Grand Station entrance
   ...SUPERMARKET_TOWN_OBSTACLES,  // Supermarket (north-east, behind the lake)
+  ...HOSPITAL_TOWN_OBSTACLES,     // Clinic (north park, west of the fountain)
   // Z5: Street Furniture along South Promenade
   lotBox(-4.0, 9.2, 0.95, 0.55),  // Bus Stop Shelter
   lotBox(4.2, 9.3, 0.7, 0.4),     // Seaside Bench
@@ -216,7 +219,7 @@ const FOREST_TREES: readonly (readonly [number, number, number])[] = [
   [15.4, -12.6, 1.15], [18.2, -11.2, 1.0],
   // Residential & Park accents
   [-17.5, -5.6, 0.95], [-17.5, 1.8, 1.0], [-17.2, 8.8, 1.05],
-  [-4.2, -6.2, 0.92], [7.8, -7.2, 0.98], [18.2, 1.5, 1.05], [18.0, 8.8, 0.95],
+  [-3.4, -10.4, 0.92], [7.8, -7.2, 0.98], [18.2, 1.5, 1.05], [18.0, 8.8, 0.95],
 ];
 
 /**
@@ -1020,6 +1023,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('interior_supermarket')}
+        />
+      )}
+      <HospitalTownGate position={[HOSPITAL_TOWN_BUILDING[0], 0.06, HOSPITAL_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...HOSPITAL_TOWN_DOOR}
+          color="#2dd4bf"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('interior_hospital')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />

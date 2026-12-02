@@ -237,6 +237,16 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   gate: { id: 'gate', color: '#f59e0b', position3D: [0.3, -4.65, 0.2], iconSymbol: '🚪' },
   delayed: { id: 'delayed', color: '#ef4444', position3D: [0.6, -4.65, 0.2], iconSymbol: '⏳' },
   customs: { id: 'customs', color: '#16a34a', position3D: [0.9, -4.65, 0.2], iconSymbol: '🛃' },
+  // Clinic task (twelfth bottom row)
+  fever: { id: 'fever', color: '#ef4444', position3D: [-1.2, -5.0, 0.2], iconSymbol: '🤒' },
+  head: { id: 'head', color: '#fbbf24', position3D: [-0.9, -5.0, 0.2], iconSymbol: '👤' },
+  cough: { id: 'cough', color: '#a3a3a3', position3D: [-0.6, -5.0, 0.2], iconSymbol: '😷' },
+  stomach: { id: 'stomach', color: '#84cc16', position3D: [-0.3, -5.0, 0.2], iconSymbol: '🤢' },
+  arm: { id: 'arm', color: '#fb923c', position3D: [0.0, -5.0, 0.2], iconSymbol: '🙌' },
+  rest: { id: 'rest', color: '#a78bfa', position3D: [0.3, -5.0, 0.2], iconSymbol: '🛏️' },
+  headache: { id: 'headache', color: '#f97316', position3D: [0.6, -5.0, 0.2], iconSymbol: '🤕' },
+  hurt: { id: 'hurt', color: '#dc2626', position3D: [0.9, -5.0, 0.2], iconSymbol: '😣' },
+  should: { id: 'should', color: '#38bdf8', position3D: [1.2, -5.0, 0.2], iconSymbol: '👉' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

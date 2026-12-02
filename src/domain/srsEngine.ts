@@ -111,6 +111,15 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   gate: { icon: '🚪', label: 'Gate', hint: 'Where you board the plane' },
   delayed: { icon: '⏳', label: 'Delayed', hint: 'It leaves later' },
   customs: { icon: '🛃', label: 'Customs', hint: 'They check your bags' },
+  fever: { icon: '🤒', label: 'Fever', hint: 'Your body is too hot' },
+  head: { icon: '👤', label: 'Head', hint: 'The top of your body' },
+  cough: { icon: '😷', label: 'Cough', hint: 'You make a noise in your throat' },
+  stomach: { icon: '🤢', label: 'Stomach', hint: 'Your tummy' },
+  arm: { icon: '🙌', label: 'Arm', hint: 'You lift it up' },
+  rest: { icon: '🛏️', label: 'Rest', hint: 'Lie down and sleep' },
+  headache: { icon: '🤕', label: 'Headache', hint: 'Your head hurts' },
+  hurt: { icon: '😣', label: 'Hurt', hint: 'It gives you pain' },
+  should: { icon: '👉', label: 'Should', hint: 'A piece of advice' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

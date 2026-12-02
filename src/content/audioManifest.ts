@@ -11,6 +11,7 @@ import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
+import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1187,6 +1188,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...STATION_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
+  ...HOSPITAL_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1301,4 +1303,13 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   gate: 'airport_word_gate',
   delayed: 'airport_word_delayed',
   customs: 'airport_word_customs',
+  fever: 'hospital_word_fever',
+  head: 'hospital_word_head',
+  cough: 'hospital_word_cough',
+  stomach: 'hospital_word_stomach',
+  arm: 'hospital_word_arm',
+  rest: 'hospital_word_rest',
+  headache: 'hospital_word_headache',
+  hurt: 'hospital_word_hurt',
+  should: 'hospital_word_should',
 };
