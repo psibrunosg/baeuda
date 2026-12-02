@@ -128,6 +128,15 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'gate',
   'delayed',
   'customs',
+  'fever',
+  'head',
+  'cough',
+  'stomach',
+  'arm',
+  'rest',
+  'headache',
+  'hurt',
+  'should',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

@@ -56,6 +56,7 @@ export type GuidanceContext =
   | 'station_task'
   | 'airport_task'
   | 'supermarket_task'
+  | 'hospital_task'
   | 'home_task'
   | 'constellation';
 
@@ -527,6 +528,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'cashier', highlight: true },
       { text: ' asks for · tap the cashier to listen again' },
+    ],
+  },
+  hospital_task: {
+    onboarding: [{ text: 'Toque no que a médica pedir · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'doctor', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'doctor', highlight: true },
+      { text: ' asks for · tap her to listen again' },
     ],
   },
   airport_task: {

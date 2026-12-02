@@ -59,6 +59,11 @@ export const INTERIOR_TASKS: Partial<
     activityId: 'interior_supermarket',
     concepts: ['apple', 'bread', 'milk', 'water', 'pay'],
   },
+  hospital_done: {
+    activityId: 'interior_hospital',
+    concepts: ['fever', 'head', 'cough', 'stomach', 'arm', 'rest', 'water'],
+    heard: ['headache', 'hurt', 'should'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
