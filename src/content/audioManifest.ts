@@ -10,6 +10,7 @@ import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
+import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1185,6 +1186,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CONSTRUCTION_AUDIO_LINES,
   ...STATION_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
+  ...SUPERMARKET_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
