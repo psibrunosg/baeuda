@@ -4,6 +4,7 @@ import { useMapFrame as useFrame } from './mapVisibility';
 import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacters';
 import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
+import { NpcDebugHud } from './NpcDebugHud';
 import { AISLE_X, BAYS, makeSpots, stepParking, type Lot } from './parkingLogic';
 import { buildTown, gameHour } from './npcTown';
 import { emerge, makeVisitor, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
@@ -341,13 +342,13 @@ function Pedestrians({
   const refs = useRef<Array<THREE.Group | null>>([]);
   const dogRef = useRef<THREE.Group>(null);
   const catRef = useRef<THREE.Group>(null);
+  const dev = useMemo(() => new URLSearchParams(location.search).get('dev') === '1', []);
   const sim = useMemo(() => {
     const town = buildTown();
     const b = cityBrains();
     const world: World = {
       town,
       brains: npcBrains(),
-      crosser: b.crosser,
       critter: b.critter,
       cars,
       player: null,
@@ -419,6 +420,7 @@ function Pedestrians({
 
   return (
     <group name="Pedestrians_And_Pets">
+      {dev && <NpcDebugHud npcs={sim.npcs} world={sim.world} />}
       {ALL_LOOKS.map((look, i) => (
         <group
           key={i}

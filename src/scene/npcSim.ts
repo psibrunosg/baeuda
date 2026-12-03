@@ -12,7 +12,6 @@ export type Intent = 'move' | 'wait' | 'inside' | 'chat' | 'idle';
 export interface World {
   town: Town;
   brains: NpcBrains;
-  crosser: Net;
   critter: Net;
   cars: readonly Car[];
   player: Vec2 | null;
@@ -107,9 +106,9 @@ export function makeNpc(i: number, town: Town, spec: NpcSpec = NPC_SPECS[i % NPC
 /** How adventurous the pick is: higher spreads choices over less wanted places. */
 const PLAN_TEMP = 0.3;
 
-function chooseGoal(n: Npc, w: World): number {
-  const scores: number[] = [];
-  const idx: number[] = [];
+/** Every place this resident could head for now, with its utility. */
+export function scorePlaces(n: Npc, w: World): Array<{ k: number; score: number }> {
+  const out: Array<{ k: number; score: number }> = [];
   for (let k = 0; k < POIS.length; k++) {
     const p = w.town.pois[k];
     const dist = Math.hypot(p.sx - n.x, p.sz - n.z);
@@ -125,15 +124,20 @@ function chooseGoal(n: Npc, w: World): number {
     };
     // nobody walks into a stranger's house
     if (p.kind === KIND.home && (k !== n.spec.home || n.visitor)) continue;
-    idx.push(k);
-    scores.push(placeUtility(c));
+    out.push({ k, score: placeUtility(c) });
   }
-  if (!idx.length) return -1;
+  return out;
+}
+
+function chooseGoal(n: Npc, w: World): number {
+  const places = scorePlaces(n, w);
+  if (!places.length) return -1;
+  const scores = places.map((p) => p.score);
   const m = Math.max(...scores);
   let tot = 0;
   const ps = scores.map((s) => (tot += Math.exp((s - m) / PLAN_TEMP)));
   const r = w.rand() * tot;
-  return idx[ps.findIndex((p) => r <= p)] ?? idx[0];
+  return (places[ps.findIndex((p) => r <= p)] ?? places[0]).k;
 }
 
 function plan(n: Npc, w: World, goal: number): boolean {
@@ -161,7 +165,6 @@ function gateOpen(w: World, nx: number, nz: number): boolean {
   const k = kindAt(w.town.grid, nx, nz);
   if (k === ZEBRA) {
     // every zebra has a light now: step out only on the pedestrian (red-for-cars) phase
-    void nx;
     return canStartCrossing(w.t);
   }
   for (const c of w.cars) {
