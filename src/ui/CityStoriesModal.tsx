@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CITY_STORIES, type CityStoryEpisode, type StoryChoice } from '../domain/cityStories';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
 import { CoinIcon } from './CoinIcon';
+import { trapModal } from './modalFocus';
 
 function speakStoryLine(text: string, rate = 0.94) {
   if (
@@ -80,6 +81,7 @@ export function CityStoriesModal({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"

@@ -4,8 +4,9 @@ import { useMapFrame as useFrame } from './mapVisibility';
 import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacters';
 import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
+import { npcChatKey, type NpcChatSpeechKey } from '../content/speech/npcChat';
 import { AISLE_X, BAYS, makeSpots, stepParking, type Lot } from './parkingLogic';
-import { buildTown, gameHour } from './npcTown';
+import { POIS, buildTown, gameHour } from './npcTown';
 import { emerge, makeVisitor, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
 import { BlobShadow, toyMaterial } from './toyKit';
 import {
@@ -330,8 +331,10 @@ function Pedestrians({
   weather,
   timeOfDay,
   spots,
+  onNpcSay,
 }: {
   spots: Lot;
+  onNpcSay?: (key: NpcChatSpeechKey) => boolean | void;
   cars: Car[];
   people: Vec[];
   avatarPoseRef?: MutableRefObject<AvatarPose>;
@@ -341,6 +344,7 @@ function Pedestrians({
   const refs = useRef<Array<THREE.Group | null>>([]);
   const dogRef = useRef<THREE.Group>(null);
   const catRef = useRef<THREE.Group>(null);
+  const bubbles = useRef<Array<THREE.Group | null>>([]);
   const sim = useMemo(() => {
     const town = buildTown();
     const b = cityBrains();
@@ -390,7 +394,16 @@ function Pedestrians({
     world.player = avatarPoseRef ? avatarPoseRef.current : null;
     for (let i = 0; i < npcs.length; i++) {
       const n = npcs[i];
+      const was = n.state;
       stepNpc(n, npcs, world, dt);
+      // a resident who has just stopped says where they are really going
+      const bubble = bubbles.current[i];
+      // `false` means the line was dropped (panel open, someone else talking): no bubble then
+      if (was !== 'chat' && n.state === 'chat') {
+        const heard = onNpcSay?.(npcChatKey(n.path.length ? POIS[n.goal].id : null, world.hour)) !== false;
+        if (bubble) bubble.userData.heard = heard;
+      }
+      if (bubble) bubble.visible = n.state === 'chat' && bubble.userData.heard === true;
       const inside = n.state === 'inside' || n.state === 'gone';
       people[i].x = inside ? 99 : n.x;
       people[i].z = inside ? 99 : n.z;
@@ -428,6 +441,23 @@ function Pedestrians({
         >
           <BlobShadow size={[0.55, 0.46]} />
           <StylizedHumanoid {...look} blinkOffset={i * 1.3} scale={0.85} />
+          {/* marks who is talking; the words go in the subtitle pill */}
+          <group
+            ref={(el) => {
+              bubbles.current[i] = el;
+            }}
+            position={[0, 1.45, 0]}
+            visible={false}
+          >
+            <mesh scale={[1.35, 1, 1]}>
+              <sphereGeometry args={[0.13, 12, 10]} />
+              <meshBasicMaterial color="#ffffff" />
+            </mesh>
+            <mesh position={[0, -0.15, 0]} rotation={[Math.PI, 0, 0]}>
+              <coneGeometry args={[0.05, 0.1, 8]} />
+              <meshBasicMaterial color="#ffffff" />
+            </mesh>
+          </group>
         </group>
       ))}
       <group ref={dogRef} position={[-4, 0.06, -2]}>
@@ -448,8 +478,10 @@ export const CityLife = memo(function CityLife({
   avatarPoseRef,
   weather = 'sunny',
   timeOfDay = 'day',
+  onNpcSay,
 }: {
   obstacles: readonly Aabb[];
+  onNpcSay?: (key: NpcChatSpeechKey) => boolean | void;
   avatarPoseRef?: MutableRefObject<AvatarPose>;
   weather?: 'sunny' | 'rainy';
   timeOfDay?: 'day' | 'night';
@@ -467,7 +499,7 @@ export const CityLife = memo(function CityLife({
       <PlantBatch plants={bushes} kind="bush" />
       <Traffic cars={cars} people={people} avatarPoseRef={avatarPoseRef} />
       <ParkingLot spots={spots} rand={parkRand} />
-      <Pedestrians spots={spots} cars={cars} people={people} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} />
+      <Pedestrians spots={spots} cars={cars} people={people} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} onNpcSay={onNpcSay} />
     </group>
   );
 });

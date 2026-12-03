@@ -62,6 +62,7 @@ import { ExperienceCanvas, type ActiveView, type CameraMode } from './scene/Expe
 import type { MarketStage } from './scene/MarketScene';
 import type { PlazaStage } from './scene/PlazaScene';
 import { CuriosityModal } from './ui/CuriosityModal';
+import { PanelErrorBoundary } from './ui/PanelErrorBoundary';
 import { DebugAudioBar } from './ui/DebugAudioBar';
 import { GuidancePill } from './ui/GuidancePill';
 import { InventoryQuestBar } from './ui/InventoryQuestBar';
@@ -647,8 +648,14 @@ export default function App() {
     }
   }, [handleEnterCafe, handleEnterMarket, handleEnterPlaza]);
 
+  // read through a ref so opening a panel does not change the handler the 3D map holds
+  const panelOpenRef = useRef(false);
+  panelOpenRef.current = Boolean(activeView === 'badges' || activeCuriosityId || minimapOpen || practiceOpen || questsOpen || storiesOpen || travelDialogueOpen || wardrobeOpen);
+
   const handleExploreObject = useCallback(
     (key: SpeechKey) => {
+      // a passer-by never talks over a panel or over a line already playing
+      if (key.startsWith('npc_') && (panelOpenRef.current || audioPlayer.speechRef.isPlaying())) return false;
       audioPlayer.play(key);
       const itemMap: Partial<Record<SpeechKey, { id: string; toast: string }>> = {
         world_bakery_bread: { id: 'bread', toast: '🎒 +1 🥖 Fresh bread in backpack!' },
@@ -776,6 +783,18 @@ export default function App() {
     showRewardToast('💊 Patient cared for & medicine packed! +20 coins earned!');
     setActiveView('map');
   }, [showRewardToast, updateProfile]);
+
+  const handlePanelError = useCallback(() => {
+    setMinimapOpen(false);
+    setActiveCuriosityId(null);
+    setWardrobeOpen(false);
+    setQuestsOpen(false);
+    setPracticeOpen(false);
+    setStoriesOpen(false);
+    setTravelDialogueOpen(false);
+    setActiveView((view) => (view === 'badges' ? 'map' : view));
+    showRewardToast('⚠️ That panel could not open.');
+  }, [showRewardToast]);
 
   const handleTriggerNextStep = useCallback(
     (recommendation: NextStepRecommendation) => {
@@ -1199,6 +1218,7 @@ export default function App() {
         />
       )}
 
+      <PanelErrorBoundary onError={handlePanelError}>
       {activeView === 'map' && activeCuriosityId && CURIOSITY_CATALOG[activeCuriosityId] && (
         <CuriosityModal
           item={CURIOSITY_CATALOG[activeCuriosityId]}
@@ -1230,6 +1250,7 @@ export default function App() {
           onClose={() => setActiveCuriosityId(null)}
         />
       )}
+      </PanelErrorBoundary>
 
       {activeView === 'map' &&
         !activeCuriosityId &&
@@ -1294,6 +1315,7 @@ export default function App() {
         </div>
       )}
 
+      <PanelErrorBoundary onError={handlePanelError}>
       <Suspense fallback={null}>
         {activeView === 'map' && minimapOpen && (
           <CityMinimapModal
@@ -1575,6 +1597,7 @@ export default function App() {
           />
         )}
       </Suspense>
+      </PanelErrorBoundary>
 
       {activeView !== 'map' && activeView !== 'badges' && (
         <div className="interior-top-actions">
