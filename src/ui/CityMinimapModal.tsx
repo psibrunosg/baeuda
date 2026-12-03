@@ -91,7 +91,7 @@ export function CityMinimapModal({
           <div className="minimap-next-step-card" data-next-bucket={nextStep.bucket}>
             <div className="minimap-next-step-body">
               <div className="minimap-next-step-meta">
-                <span className={`next-bucket-tag bucket-${nextStep.bucket}`}>
+                <span className={`next-bucket-tag bucket-${nextStep.bucket}`} lang="pt-BR">
                   {BUCKET_LABELS[nextStep.bucket]}
                 </span>
                 <span className="next-cefr-tag">{getCefrLabel(nextStep.cefrLevel)}</span>
