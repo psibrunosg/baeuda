@@ -90,6 +90,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'interior_construction',
   'interior_supermarket',
   'interior_hospital',
+  'museum',
   'station',
   'airport',
 ];
@@ -304,6 +305,20 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     contactShadowScale: 14,
     portraitPullback: 2.0,
     bgColor: '#20262a',
+  },
+  museum: {
+    id: 'museum',
+    icon: '🏛️',
+    label: 'Museum',
+    kind: 'interior',
+    defaultSpawn: { x: 0, y: 0.06, z: 2.4, yaw: Math.PI },
+    bounds: { minX: -5.6, maxX: 5.6, minZ: -3.2, maxZ: 4.2 },
+    cameraOffset: [0, 13.5, 8.5],
+    cameraTargetOffset: [0, 0.5, -2.95],
+    shadowFrustum: { left: -9, right: 9, top: 7, bottom: -7, far: 32 },
+    contactShadowScale: 14,
+    portraitPullback: 2.0,
+    bgColor: '#262220',
   },
   farm: {
     id: 'farm',

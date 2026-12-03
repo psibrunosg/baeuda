@@ -120,6 +120,19 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   headache: { icon: '🤕', label: 'Headache', hint: 'Your head hurts' },
   hurt: { icon: '😣', label: 'Hurt', hint: 'It gives you pain' },
   should: { icon: '👉', label: 'Should', hint: 'A piece of advice' },
+  dinosaur: { icon: '🦕', label: 'Dinosaur', hint: 'It lived a long time ago' },
+  painting: { icon: '🖼️', label: 'Painting', hint: 'A picture on the wall' },
+  vase: { icon: '🏺', label: 'Vase', hint: 'You can put flowers in it' },
+  ancient: { icon: '⌛', label: 'Ancient', hint: 'Very, very old' },
+  enormous: { icon: '🐘', label: 'Enormous', hint: 'Very, very big' },
+  delicate: { icon: '🪶', label: 'Delicate', hint: 'It can break easily' },
+  colorful: { icon: '🌈', label: 'Colorful', hint: 'It has many colors' },
+  rare: { icon: '💎', label: 'Rare', hint: 'There are not many' },
+  lived: { icon: '🌿', label: 'Lived', hint: 'The past of live' },
+  painted: { icon: '🎨', label: 'Painted', hint: 'The past of paint' },
+  built: { icon: '🏰', label: 'Built', hint: 'The past of build' },
+  found: { icon: '🔎', label: 'Found', hint: 'The past of find' },
+  think: { icon: '💭', label: 'Think', hint: 'You say your opinion' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

@@ -64,6 +64,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['fever', 'head', 'cough', 'stomach', 'arm', 'rest', 'water'],
     heard: ['headache', 'hurt', 'should'],
   },
+  museum_done: {
+    activityId: 'museum',
+    concepts: ['enormous', 'delicate', 'painting'],
+    heard: ['dinosaur', 'vase', 'ancient', 'colorful', 'rare', 'lived', 'painted', 'built', 'found', 'think'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
