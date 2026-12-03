@@ -14,8 +14,8 @@ describe('inventoryAndQuests', () => {
     expect(canDeliverQuest(first, ['bread'])).toBe(true);
 
     const second = getActiveQuest(['quest_leo_bread']);
-    expect(second?.id).toBe('quest_mechanic_banana');
-    expect(canDeliverQuest(second, ['banana'])).toBe(true);
+    expect(second?.id).toBe('quest_vet_petfood');
+    expect(canDeliverQuest(second, ['petfood'])).toBe(true);
 
     const done = getActiveQuest(CITY_QUESTS.map((q) => q.id));
     expect(done).toBeNull();

@@ -7,6 +7,7 @@ import {
 import { PRACTICE_UNITS } from '../domain/practiceLessons';
 import type { LearnerProfile } from '../domain/types';
 import { CoinIcon } from './CoinIcon';
+import { trapModal } from './modalFocus';
 
 interface DailyQuestsModalProps {
   profile: LearnerProfile;
@@ -31,6 +32,7 @@ export function DailyQuestsModal({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"

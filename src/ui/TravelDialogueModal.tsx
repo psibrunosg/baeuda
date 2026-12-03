@@ -7,6 +7,7 @@ import {
 } from '../domain/travelDialogues';
 import type { SpeechKey } from '../domain/types';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
+import { trapModal } from './modalFocus';
 
 function speakEnglish(text: string) {
   if (
@@ -97,6 +98,7 @@ export function TravelDialogueModal({
   useEffect(() => {
     if (done) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const idx = Number(e.key) - 1;
       if (idx >= 0 && idx < displayOptions.length) {
         e.preventDefault();
@@ -109,6 +111,7 @@ export function TravelDialogueModal({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"

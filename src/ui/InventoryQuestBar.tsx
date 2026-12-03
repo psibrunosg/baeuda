@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   canDeliverQuest,
   INVENTORY_CATALOG,
@@ -21,6 +22,28 @@ export function InventoryQuestBar({
   onInspectEmptyBag,
 }: InventoryQuestBarProps) {
   const readyToDeliver = canDeliverQuest(activeQuest, inventoryIds);
+  const [open, setOpen] = useState(false);
+  const expanded = open && inventoryIds.length > 0;
+  const barRef = useRef<HTMLDivElement>(null);
+
+  // An emptied bag must not stay "open" and pop up again with the next item.
+  if (open && inventoryIds.length === 0) setOpen(false);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!barRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('pointerdown', onPointer, true);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('pointerdown', onPointer, true);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [expanded]);
 
   return (
     <>
@@ -50,19 +73,21 @@ export function InventoryQuestBar({
         </div>
       )}
 
-      <div className="inventory-bar" aria-label="Inventory">
+      <div ref={barRef} className={`inventory-bar ${expanded ? 'open' : ''}`} aria-label="Inventory">
         <button
           type="button"
           className="inventory-bag-btn"
           aria-label="Backpack"
+          aria-expanded={expanded}
           onClick={() => {
             if (inventoryIds.length === 0) onInspectEmptyBag?.();
+            else setOpen((prev) => !prev);
           }}
         >
           🎒
         </button>
         {inventoryIds.length === 0 ? (
-          <span className="inventory-empty">· · ·</span>
+          <span className="inventory-empty">Empty</span>
         ) : (
           inventoryIds.map((id) => {
             const item = INVENTORY_CATALOG[id];
@@ -76,7 +101,8 @@ export function InventoryQuestBar({
                 title={item.label}
                 onClick={() => onPlayAudio(item.speechKey)}
               >
-                {item.icon}
+                <span aria-hidden="true">{item.icon}</span>
+                {expanded && <span className="inventory-name">{item.label}</span>}
               </button>
             );
           })

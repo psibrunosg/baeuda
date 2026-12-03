@@ -18,6 +18,7 @@ import type {
   WorldMapId,
 } from '../domain/types';
 import type { SpeechClockRef } from '../services/audioPlayer';
+import { dragSafeEvents } from './dragSafeEvents';
 import { CAMERA_ANCHORS, type AssetMode } from './contracts';
 import { AtmosphericSky } from './AtmosphericSky';
 import { CafeDynamicSession } from './CafeDynamicSession';
@@ -413,6 +414,7 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
 
   return (
     <Canvas
+      events={dragSafeEvents}
       shadows="percentage"
       dpr={dpr}
       camera={{ position: [5.4, 4.6, 6.2], fov: 42 }}

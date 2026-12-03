@@ -65,6 +65,7 @@ export function LessonHud({
             onPointerUp={onHoldPourEnd}
             onPointerLeave={onHoldPourEnd}
             onPointerCancel={onHoldPourEnd}
+            onBlur={onHoldPourEnd}
             onKeyDown={(e) => {
               if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
                 e.preventDefault();

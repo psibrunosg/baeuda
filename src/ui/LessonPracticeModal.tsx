@@ -9,6 +9,7 @@ import {
 } from '../domain/practiceLessons';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
 import { CoinIcon } from './CoinIcon';
+import { trapModal } from './modalFocus';
 
 interface SpeechRecLike {
   lang: string;
@@ -264,6 +265,7 @@ export function LessonPracticeModal({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"
