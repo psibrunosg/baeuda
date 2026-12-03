@@ -74,6 +74,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['key', 'elevator', 'pillow', 'towel', 'check_in', 'check_out'],
     heard: ['reservation', 'room', 'floor', 'bed'],
   },
+  cavern_done: {
+    activityId: 'cavern',
+    concepts: ['blue', 'purple', 'green', 'red'],
+    heard: ['dark', 'light', 'shine', 'glow', 'under', 'behind', 'inside', 'across', 'echo'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
