@@ -2972,3 +2972,37 @@ html.page-zoomed [style*='touch-action: none'] {
     display: none;
   }
 }
+
+.inventory-empty {
+  color: var(--ink-dark);
+}
+
+/* Open backpack: every item at once, with its name, above the bottom row. */
+.app-shell .inventory-bar.open {
+  bottom: calc(var(--hud-bottom) + 76px);
+  z-index: 40;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: max-content;
+  max-width: min(360px, calc(100% - 2 * var(--hud-side)));
+  max-height: 45dvh;
+  overflow-y: auto;
+  border-radius: var(--r-1);
+}
+
+.app-shell .inventory-bar.open::after {
+  display: none;
+}
+
+.app-shell .inventory-bar.open .inventory-slot {
+  width: auto;
+  min-width: 64px;
+  height: auto;
+  padding: 4px 8px;
+  flex-direction: column;
+  border-radius: var(--r-2);
+}
+
+.inventory-name {
+  font-size: 12px;
+}

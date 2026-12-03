@@ -8,6 +8,7 @@ import { BadgesHub } from '../BadgesHub';
 import { CuriosityModal } from '../CuriosityModal';
 import { DebugAudioBar } from '../DebugAudioBar';
 import { GuidancePill } from '../GuidancePill';
+import { InventoryQuestBar } from '../InventoryQuestBar';
 import { LessonHud } from '../LessonHud';
 import { TopNav } from '../TopNav';
 import { TravelDialogueModal } from '../TravelDialogueModal';
@@ -315,5 +316,20 @@ describe('App', () => {
     expect(markup).toContain('aria-label="Enter"');
     expect(markup).not.toContain('DEV · map_arrival');
     expect(markup).toContain('data-immersion-tier="onboarding"');
+  });
+});
+
+describe('InventoryQuestBar', () => {
+  it('says the backpack is empty and starts closed', () => {
+    const markup = renderToStaticMarkup(
+      createElement(InventoryQuestBar, {
+        inventoryIds: [],
+        activeQuest: null,
+        onPlayAudio: () => {},
+        onDeliverQuest: () => {},
+      }),
+    );
+    expect(visibleText(markup)).toContain('Empty');
+    expect(markup).toContain('aria-expanded="false"');
   });
 });
