@@ -1,9 +1,9 @@
 import type { Net } from './brain';
 import { critterStep, type CritterState } from './cityBrains';
 import { canStartCrossing, type Car } from './cityLifeLogic';
-import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, KIND, SECS_PER_HOUR, type NpcSpec, type Town } from './npcTown';
+import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, placeUtility, KIND, SECS_PER_HOUR, type NpcSpec, type Town } from './npcTown';
 import { FREE, ROAD, ZEBRA, findPath, kindAt, moveSafe, noWall, sense, type Vec2 } from './npcNav';
-import { PLAN_TEMP, planScore, steerStep, type NpcBrains } from './npcBrains';
+import { steerStep, type NpcBrains } from './npcBrains';
 
 export { SECS_PER_HOUR };
 
@@ -104,6 +104,9 @@ export function makeNpc(i: number, town: Town, spec: NpcSpec = NPC_SPECS[i % NPC
   };
 }
 
+/** How adventurous the pick is: higher spreads choices over less wanted places. */
+const PLAN_TEMP = 0.3;
+
 function chooseGoal(n: Npc, w: World): number {
   const scores: number[] = [];
   const idx: number[] = [];
@@ -116,16 +119,14 @@ function chooseGoal(n: Npc, w: World): number {
       hour: w.hour,
       rain: w.rain,
       kind: p.kind,
-      open: true,
       dist,
       taste: p.kind === KIND.home ? (k === n.spec.home ? 1 : 0) : n.spec.taste[p.kind],
       since: (w.t - n.last[k]) / SECS_PER_HOUR,
-      isHome: k === n.spec.home,
     };
     // nobody walks into a stranger's house
     if (p.kind === KIND.home && (k !== n.spec.home || n.visitor)) continue;
     idx.push(k);
-    scores.push(planScore(w.brains.planner, c));
+    scores.push(placeUtility(c));
   }
   if (!idx.length) return -1;
   const m = Math.max(...scores);

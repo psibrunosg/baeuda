@@ -27,6 +27,10 @@ function walker(w: World, speed?: number): Npc {
   n.chatCd = 1e9;
   run(n, w, 0.2);
   expect(n.state).toBe('walk');
+  // a fixed trip, so these tests do not depend on what the resident feels like visiting
+  n.goal = town.pois.findIndex((p) => p.id === 'market');
+  n.path = findPath(town.grid, n, { x: town.pois[n.goal].sx, z: town.pois[n.goal].sz });
+  n.pi = 1;
   return n;
 }
 
