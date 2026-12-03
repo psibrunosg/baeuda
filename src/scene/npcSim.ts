@@ -2,7 +2,7 @@ import type { Net } from './brain';
 import { critterStep, type CritterState } from './cityBrains';
 import { canStartCrossing, type Car } from './cityLifeLogic';
 import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, KIND, type NpcSpec, type Town } from './npcTown';
-import { FREE, ROAD, ZEBRA, findPath, kindAt, moveSafe, sense, type Vec2 } from './npcNav';
+import { FREE, ROAD, ZEBRA, findPath, kindAt, moveSafe, noWall, sense, type Vec2 } from './npcNav';
 import { PLAN_TEMP, planScore, steerStep, type NpcBrains } from './npcBrains';
 
 /** Seconds of play per game hour: one day lasts 24 minutes (a trip across town takes 1-2 game hours). */
@@ -63,8 +63,9 @@ export interface Npc {
   direct: number;
   trail: Vec2[];
   trailT: number;
-  /** Walking seconds since the walker last advanced along its path (orbit watchdog). */
+  /** Walking seconds without getting closer to the current waypoint (orbit watchdog), and the closest so far. */
   piAge: number;
+  wpBest: number;
   stats: NpcStats;
 }
 
@@ -99,6 +100,7 @@ export function makeNpc(i: number, town: Town, spec: NpcSpec = NPC_SPECS[i % NPC
     trail: [],
     trailT: 0,
     piAge: 0,
+    wpBest: Infinity,
     stats: { goals: 0, arrivals: 0, failedPaths: 0, bumps: 0, replans: 0, unstuck: 0, chats: 0, stuckSeconds: 0 },
   };
 }
@@ -145,6 +147,7 @@ function plan(n: Npc, w: World, goal: number): boolean {
   n.path = path;
   n.pi = 1;
   n.piAge = 0;
+  n.wpBest = Infinity;
   n.state = 'walk';
   n.refX = n.x;
   n.refZ = n.z;
@@ -300,22 +303,27 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   }
   const wp = n.path[n.pi];
   const last = n.pi === n.path.length - 1;
-  if (Math.hypot(wp.x - n.x, wp.z - n.z) < (last ? 0.35 : 0.5)) {
+  const dist = Math.hypot(wp.x - n.x, wp.z - n.z);
+  // a corner waypoint only counts once the next one is in sight, or the walker presses into the wall it rounds
+  if (dist < (last ? 0.35 : 0.5) && (last || dist < 0.2 || noWall(w.town.grid, n, n.path[n.pi + 1]))) {
     if (last) arrive(n, w);
     else {
       n.pi++;
       n.piAge = 0;
+      n.wpBest = Infinity;
     }
     return;
   }
-  // orbiting a waypoint it cannot quite reach: skip it, or re-snap if it is the last
-  n.piAge += dt;
+  // orbiting a waypoint (the net circles past a narrow gap): walk the path itself for a while
   n.refAge += dt;
-  if (n.piAge > 12) {
-    n.stats.unstuck++;
+  if (dist < n.wpBest - 0.3) {
+    n.wpBest = dist;
     n.piAge = 0;
-    if (!last) n.pi++;
-    else if (!plan(n, w, n.goal)) n.state = 'idle';
+  } else n.piAge += dt;
+  if (n.piAge > 6) {
+    n.stats.unstuck++;
+    n.direct = 3;
+    if (!plan(n, w, n.goal)) n.state = 'idle';
     return;
   }
   near.length = 0;
