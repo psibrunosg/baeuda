@@ -220,7 +220,10 @@ export function buildSrsReviewPairs(
   limit = 6,
   nowMs = Date.now(),
 ): EvaluationPair[] {
-  const nodes = Object.values(profile.constellation).filter((n): n is ConceptNode => Boolean(n));
+  // A saved profile may hold concepts this version does not know (e.g. after a rollback).
+  const nodes = Object.values(profile.constellation).filter(
+    (n): n is ConceptNode => Boolean(n) && Object.hasOwn(CONCEPT_META, n!.id),
+  );
   const sorted = [...nodes].sort(
     (a, b) => computeReviewUrgency(b, nowMs) - computeReviewUrgency(a, nowMs),
   );
