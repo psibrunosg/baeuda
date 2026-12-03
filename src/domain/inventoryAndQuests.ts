@@ -63,17 +63,6 @@ export const CITY_QUESTS: readonly NpcQuest[] = [
     npcPosition: { x: 0.5, z: -1.4, yaw: Math.PI },
   },
   {
-    id: 'quest_mechanic_banana',
-    npcIcon: '🔧',
-    npcName: 'Mechanic',
-    prompt: 'Bring me a yellow banana from the market!',
-    targetItemId: 'banana',
-    targetIcon: '🍌',
-    askSpeechKey: 'quest_mechanic_banana_ask',
-    doneSpeechKey: 'quest_mechanic_banana_done',
-    npcPosition: { x: 13.5, z: 5.7, yaw: Math.PI },
-  },
-  {
     id: 'quest_vet_petfood',
     npcIcon: '🩺',
     npcName: 'Vet',
@@ -138,6 +127,18 @@ export const CITY_QUESTS: readonly NpcQuest[] = [
     askSpeechKey: 'world_post_package',
     doneSpeechKey: 'job_postal',
     npcPosition: { x: 0.0, z: 10.7, yaw: Math.PI },
+  },
+  // Last on purpose: the market only opens after Pre-A1 (see neighborhoodGraph.ts).
+  {
+    id: 'quest_mechanic_banana',
+    npcIcon: '🔧',
+    npcName: 'Mechanic',
+    prompt: 'Bring me a yellow banana from the market!',
+    targetItemId: 'banana',
+    targetIcon: '🍌',
+    askSpeechKey: 'quest_mechanic_banana_ask',
+    doneSpeechKey: 'quest_mechanic_banana_done',
+    npcPosition: { x: 13.5, z: 5.7, yaw: Math.PI },
   },
 ];
 
