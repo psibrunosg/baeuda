@@ -16,9 +16,12 @@ describe('the town under the atmospheres the game shows', { timeout: 120000 }, (
   // 0 lessons: sunny day, 1: rainy day, 2: night
   it.each([0, 1, 2])('with %i lessons done the streets stay busy and shops closed stay empty', (lessons) => {
     const atmosphere = resolveWorldAtmosphere(Array.from({ length: lessons }, (_, i) => `l${i}`));
-    const m = runSim(autonomousMind(), { days: 1, seed: 77, atmosphere });
-    expect(m.outdoorFraction).toBeGreaterThan(0.4);
-    expect(m.closedVisits).toBeLessThan(m.visitsPerWalkerHour * m.walkerCount * m.simHours * 0.03);
-    expect(m.goalSuccess!).toBeGreaterThan(0.95);
+    // two seeds: a single one passed by luck before
+    for (const seed of [1, 77]) {
+      const m = runSim(autonomousMind(), { days: 1, seed, atmosphere });
+      expect(m.outdoorFraction).toBeGreaterThan(0.4);
+      expect(m.closedVisits).toBeLessThan(m.visitsPerWalkerHour * m.walkerCount * m.simHours * 0.03);
+      expect(m.goalSuccess!).toBeGreaterThan(0.95);
+    }
   });
 });

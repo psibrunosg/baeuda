@@ -329,10 +329,12 @@ export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77, atmospher
 
   const people: Vec2[] = [...mind.walkers, player];
 
+  const isRaining = (t: number) => (atmosphere ? atmosphere.weather === 'rainy' : rainAt(t));
+
   for (let s = 0; s < total; s++) {
     const t = s * dt;
     const hour = atmosphere ? gameHour(t, atmosphere.timeOfDay === 'night') : hourAt(t);
-    const rain = atmosphere ? atmosphere.weather === 'rainy' : rainAt(t);
+    const rain = isRaining(t);
     // scripted player: strolls between places at 3 m/s, ignoring strangers
     if (pi >= pPath.length) {
       if ((pWait -= dt) <= 0) {
@@ -429,7 +431,7 @@ export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77, atmospher
   const g = mind.goals?.();
   const rainHours = Math.max(1e-9, (() => {
     let n = 0;
-    for (let s = 0; s < total; s += 30) if (rainAt(s * dt)) n++;
+    for (let s = 0; s < total; s += 30) if (isRaining(s * dt)) n++;
     return (n * 30 * dt) / SECS_PER_HOUR;
   })());
   return {

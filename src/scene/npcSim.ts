@@ -183,6 +183,12 @@ function arrive(n: Npc, w: World): void {
   n.last[n.goal] = w.t;
   n.path = [];
   n.waiting = false;
+  // shut while we walked over: turn away at once and pick somewhere else
+  if (!isOpen(p, w.hour)) {
+    n.state = 'idle';
+    n.timer = 0;
+    return;
+  }
   if (p.kind === KIND.outdoor) {
     n.state = 'idle';
     n.timer = 6 + w.rand() * 10;
