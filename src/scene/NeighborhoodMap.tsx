@@ -76,7 +76,7 @@ import {
   ResidentialHouse,
   SouthBeachAndPier,
 } from './TownBuildings';
-import { walkDirection } from './walkInput';
+import { listenWalkKeys, walkDirection } from './walkInput';
 
 export type { AvatarPose } from './worldNavigation';
 
@@ -329,37 +329,12 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
       return;
     }
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement | null)?.isContentEditable) {
-        return;
-      }
-      const code = e.code;
-      if (
-        code === 'KeyW' ||
-        code === 'KeyA' ||
-        code === 'KeyS' ||
-        code === 'KeyD' ||
-        code === 'ArrowUp' ||
-        code === 'ArrowDown' ||
-        code === 'ArrowLeft' ||
-        code === 'ArrowRight'
-      ) {
-        keysRef.current[code] = true;
-        walkTargetRef.current = null;
-      }
-    };
-
-    const onKeyUp = (e: KeyboardEvent) => {
-      keysRef.current[e.code] = false;
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('keyup', onKeyUp);
+    const stopListening = listenWalkKeys(keysRef, () => {
+      walkTargetRef.current = null;
+    });
     return () => {
       document.body.style.cursor = 'auto';
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
+      stopListening();
     };
   }, [visible]);
 
