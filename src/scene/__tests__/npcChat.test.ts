@@ -22,6 +22,7 @@ describe('what residents say', () => {
   });
 
   it('has recorded audio for every line', () => {
-    expect(Object.keys(mp3).length).toBe(Object.keys(NPC_CHAT_AUDIO_LINES).length);
+    const files = Object.keys(mp3).map((p) => p.split('/').pop()!.replace('.mp3', ''));
+    expect(files.sort()).toEqual(Object.keys(NPC_CHAT_AUDIO_LINES).sort());
   });
 });

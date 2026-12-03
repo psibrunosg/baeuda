@@ -334,7 +334,7 @@ function Pedestrians({
   onNpcSay,
 }: {
   spots: Lot;
-  onNpcSay?: (key: NpcChatSpeechKey) => void;
+  onNpcSay?: (key: NpcChatSpeechKey) => boolean | void;
   cars: Car[];
   people: Vec[];
   avatarPoseRef?: MutableRefObject<AvatarPose>;
@@ -397,9 +397,13 @@ function Pedestrians({
       const was = n.state;
       stepNpc(n, npcs, world, dt);
       // a resident who has just stopped says where they are really going
-      if (was !== 'chat' && n.state === 'chat') onNpcSay?.(npcChatKey(n.path.length ? POIS[n.goal].id : null, world.hour));
       const bubble = bubbles.current[i];
-      if (bubble) bubble.visible = n.state === 'chat';
+      // `false` means the line was dropped (panel open, someone else talking): no bubble then
+      if (was !== 'chat' && n.state === 'chat') {
+        const heard = onNpcSay?.(npcChatKey(n.path.length ? POIS[n.goal].id : null, world.hour)) !== false;
+        if (bubble) bubble.userData.heard = heard;
+      }
+      if (bubble) bubble.visible = n.state === 'chat' && bubble.userData.heard === true;
       const inside = n.state === 'inside' || n.state === 'gone';
       people[i].x = inside ? 99 : n.x;
       people[i].z = inside ? 99 : n.z;
@@ -477,7 +481,7 @@ export const CityLife = memo(function CityLife({
   onNpcSay,
 }: {
   obstacles: readonly Aabb[];
-  onNpcSay?: (key: NpcChatSpeechKey) => void;
+  onNpcSay?: (key: NpcChatSpeechKey) => boolean | void;
   avatarPoseRef?: MutableRefObject<AvatarPose>;
   weather?: 'sunny' | 'rainy';
   timeOfDay?: 'day' | 'night';
