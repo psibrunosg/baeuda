@@ -35,7 +35,7 @@ Base: guia `game-ui-ux`. Vista no navegador em 375×812 (HUD, Troféus, Mapa), 8
 | Ordem | Entrega | Achados | Pronto quando | Arquivos compartilhados |
 |---|---|---|---|---|
 | 1 | ErrorBoundary nos painéis e ids desconhecidos ignorados no SRS | 1 | teste com id desconhecido passa; Troféus abre | `App.tsx` (montagem) |
-| 2 | Um componente `Modal` (`<dialog>` + `showModal()`, nativo) usado por todos | 3 | foco entra, não sai e volta; teste | `App.tsx`, `index.css` |
+| 2 | Foco no painel e `inert` no que está atrás (`<dialog>` descartado: a camada superior esconderia avisos e legendas) | 3 | foco entra, não sai e volta; teste | `App.tsx`, `index.css` |
 | 3 | Zoom liberado e `lang="pt-BR"` nos textos em português | 2, 7 | pinça funciona no celular; toques no 3D intactos | `index.css` |
 | 4 | Alvos ≥ 44 px, texto ≥ 12 px, contraste ≥ 4,5 | 4, 5, 6 | script de medição sem falhas em 375×812 | `index.css` |
 | 5 | Rótulos no topo e retorno da mochila | 8, 9 | visto no celular | `index.css` |

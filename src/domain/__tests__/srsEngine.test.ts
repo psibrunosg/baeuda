@@ -128,5 +128,6 @@ describe('buildSrsReviewPairs with unknown concepts', () => {
     const pairs = buildSrsReviewPairs(profile, 6);
     expect(pairs).toHaveLength(6);
     expect(pairs.map((p) => p.id)).not.toContain('srs_from_the_future');
+    expect(getRetentionStatus(profile).urgentConceptIds).toEqual([]);
   });
 });

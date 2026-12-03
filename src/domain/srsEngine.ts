@@ -155,6 +155,13 @@ export interface RetentionStatus {
   needsRetention: boolean;
 }
 
+// A saved profile may hold concepts this version does not know (e.g. after a rollback).
+function knownNodes(profile: LearnerProfile): ConceptNode[] {
+  return Object.values(profile.constellation).filter(
+    (n): n is ConceptNode => Boolean(n) && Object.hasOwn(CONCEPT_META, n!.id),
+  );
+}
+
 /**
  * Computes SRS urgency score for a concept node:
  * higher score = more urgent to review (neededHint, lower stage, older lastContactAt).
@@ -187,7 +194,7 @@ export function getRetentionStatus(
   nowMs = Date.now(),
   urgencyThreshold = URGENT_REVIEW_THRESHOLD,
 ): RetentionStatus {
-  const nodes = Object.values(profile.constellation).filter((n): n is ConceptNode => Boolean(n));
+  const nodes = knownNodes(profile);
   const scored = nodes
     .map((node) => ({ id: node.id, urgency: computeReviewUrgency(node, nowMs) }))
     .sort((a, b) => b.urgency - a.urgency);
@@ -220,10 +227,7 @@ export function buildSrsReviewPairs(
   limit = 6,
   nowMs = Date.now(),
 ): EvaluationPair[] {
-  // A saved profile may hold concepts this version does not know (e.g. after a rollback).
-  const nodes = Object.values(profile.constellation).filter(
-    (n): n is ConceptNode => Boolean(n) && Object.hasOwn(CONCEPT_META, n!.id),
-  );
+  const nodes = knownNodes(profile);
   const sorted = [...nodes].sort(
     (a, b) => computeReviewUrgency(b, nowMs) - computeReviewUrgency(a, nowMs),
   );
