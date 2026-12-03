@@ -20,7 +20,7 @@ import {
 import { npcBrains } from './npcBrains';
 import { CELL, BLOCK, NX, NZ, findPath, ix, iz, moveSafe, solidAt, type Vec2 } from './npcNav';
 import { SECS_PER_HOUR, intentOf, makeNpc, makePet, stepCat, stepDog, stepNpc, nearestCar, type CatMind, type Intent, type Npc, type Pet, type World } from './npcSim';
-import { KIND, POIS, buildTown, isNightHour, isOpen, NPC_SPECS } from './npcTown';
+import { KIND, POIS, buildTown, gameHour, isNightHour, isOpen, NPC_SPECS } from './npcTown';
 
 /**
  * Deterministic, browser-free simulation of the town's autonomous life.
@@ -252,6 +252,8 @@ export interface Metrics {
   routineCyclesPerDay: number;
   /** Walker-time outdoors at night / walker-time at night. */
   nightOutdoorFraction: number;
+  /** Share of walker-time spent outdoors. */
+  outdoorFraction: number;
   /** Share of walkers outdoors for each hour of the day (0..23). */
   outdoorByHour: number[];
   /** Dwells at a place that was closed at the time. */
@@ -273,13 +275,15 @@ export interface RunOpts {
   days?: number;
   dt?: number;
   seed?: number;
+  /** The game's fixed atmosphere (same clock as CityLife). Omitted: a 24 h day with rain every other day. */
+  atmosphere?: { timeOfDay: 'day' | 'night'; weather: 'sunny' | 'rainy' };
 }
 
 const BIN = 1;
 const BX = Math.ceil((NX * CELL) / BIN);
 const BZ = Math.ceil((NZ * CELL) / BIN);
 
-export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77 }: RunOpts = {}): Metrics {
+export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77, atmosphere }: RunOpts = {}): Metrics {
   const town = buildTown();
   const brains = cityBrains();
   const rand = mulberry32(seed);
@@ -327,8 +331,8 @@ export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77 }: RunOpts
 
   for (let s = 0; s < total; s++) {
     const t = s * dt;
-    const hour = hourAt(t);
-    const rain = rainAt(t);
+    const hour = atmosphere ? gameHour(t, atmosphere.timeOfDay === 'night') : hourAt(t);
+    const rain = atmosphere ? atmosphere.weather === 'rainy' : rainAt(t);
     // scripted player: strolls between places at 3 m/s, ignoring strangers
     if (pi >= pPath.length) {
       if ((pWait -= dt) <= 0) {
@@ -444,6 +448,7 @@ export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77 }: RunOpts
     coverage: occ.reduce((a, v, k) => a + (v > 0 && walkable[k] ? 1 : 0), 0) / nWalkable,
     routineCyclesPerDay: cycles.reduce((a, c) => a + c.n, 0) / nW / (hours / 24),
     nightOutdoorFraction: nightSteps ? nightOut / nightSteps : 0,
+    outdoorFraction: hourOut.reduce((a, v) => a + v, 0) / (total * nW),
     outdoorByHour: Array.from(hourOut, (v, h) => Math.round((v / Math.max(1, hourN[h])) * 100) / 100),
     closedVisits: closed,
     outdoorVisitsDry: outdoorDry / Math.max(1e-9, hours - rainHours),

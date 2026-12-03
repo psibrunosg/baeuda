@@ -5,8 +5,8 @@ import { StylizedHumanoid, type StylizedHumanoidProps } from './StylizedCharacte
 import { CROSSWALK_XS, carsHaveGreen, makeCars, mulberry32, scatterPlants, stepCars, type Car, type Plant, type Vec } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
 import { AISLE_X, BAYS, makeSpots, stepParking, type Lot } from './parkingLogic';
-import { buildTown } from './npcTown';
-import { SECS_PER_HOUR, emerge, makeVisitor, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
+import { buildTown, gameHour } from './npcTown';
+import { emerge, makeVisitor, makeNpc, makePet, stepCat, stepDog, stepNpc, type CatMind, type World } from './npcSim';
 import { BlobShadow, toyMaterial } from './toyKit';
 import {
   PET_TAIL_PIVOT,
@@ -313,7 +313,6 @@ const LOOKS: StylizedHumanoidProps[] = [
 const N_RESIDENTS = LOOKS.length;
 const N_NPCS = N_RESIDENTS + BAYS.length; // + one driver per car park bay
 
-/** Game hour from the scene's day/night flag: the day runs 7-20h, the night 21-6h, an hour every SECS_PER_HOUR seconds. */
 const VISITOR_LOOKS: StylizedHumanoidProps[] = [
   { shirtColor: '#f59e0b', hat: 'cap', hatColor: '#1d4ed8' },
   { shirtColor: '#10b981', glasses: true },
@@ -323,11 +322,6 @@ const VISITOR_LOOKS: StylizedHumanoidProps[] = [
   { shirtColor: '#14b8a6', hairColor: '#1f2937' },
 ];
 const ALL_LOOKS = [...LOOKS, ...VISITOR_LOOKS];
-
-const gameHour = (t: number, night: boolean) => {
-  const h = (t / SECS_PER_HOUR) % (night ? 9 : 13);
-  return night ? (21 + h) % 24 : 7 + h;
-};
 
 function Pedestrians({
   cars,

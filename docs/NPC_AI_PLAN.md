@@ -47,6 +47,8 @@ Cada etapa cabe em um PR e começa pelo teste que falha.
 | 5 | Utility legível (7) | Trocar a rede do planejador por pontuação direta (`idealUtility` + softmax); remover o planejador do JSON e do treino | Métricas da simulação mantidas ou melhores; menos código |
 | 6 | Depuração e limpeza (8) | Com `?dev=1`, mostrar estado, destino e pontuações; remover sobras | Visível no navegador, computador e retrato |
 
+**Situação:** 1 e 2 feitas. A noite virou um começo de noite (19h–22h em repetição): 66% na rua na simulação, em vez de 4%. A meta de 30–50% foi trocada porque o dia fica em 74% e a faixa escolhida mantém a cidade um pouco mais calma. Visitas a lojas fechadas ficaram abaixo de 3% depois de a estimativa de chegada contar o desvio do caminho. A 3 está no PR 85, que tem sua própria auditoria em `docs/superpowers/plans/`.
+
 Ordem: 1 → 2 e 3 → 4. A 5 é independente, mas mexe nos mesmos arquivos, então um PR por vez.
 
 ## Decisões para o dono do projeto

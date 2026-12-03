@@ -1,12 +1,11 @@
 import type { Net } from './brain';
 import { critterStep, type CritterState } from './cityBrains';
 import { canStartCrossing, type Car } from './cityLifeLogic';
-import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, KIND, type NpcSpec, type Town } from './npcTown';
+import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, KIND, SECS_PER_HOUR, type NpcSpec, type Town } from './npcTown';
 import { ROAD, ZEBRA, findPath, kindAt, moveSafe, sense, snapToFree, type Vec2 } from './npcNav';
 import { PLAN_TEMP, planScore, steerStep, type NpcBrains } from './npcBrains';
 
-/** Seconds of play per game hour: one day lasts 24 minutes (a trip across town takes 1-2 game hours). */
-export const SECS_PER_HOUR = 60;
+export { SECS_PER_HOUR };
 
 export type Intent = 'move' | 'wait' | 'inside' | 'chat' | 'idle';
 
@@ -105,8 +104,8 @@ function chooseGoal(n: Npc, w: World): number {
   for (let k = 0; k < POIS.length; k++) {
     const p = w.town.pois[k];
     const dist = Math.hypot(p.sx - n.x, p.sz - n.z);
-    // only places that will still be open when we get there (walking ~1 game hour per 3 min)
-    if (k === n.at || (w.rain && p.kind === KIND.outdoor) || !isOpen(p, w.hour) || !isOpen(p, w.hour + dist / (n.spec.speed * SECS_PER_HOUR) + 0.2)) continue;
+    // only places still open when we get there (the walked path is ~1.5x the straight line)
+    if (k === n.at || (w.rain && p.kind === KIND.outdoor) || !isOpen(p, w.hour) || !isOpen(p, w.hour + (dist * 1.5) / (n.spec.speed * SECS_PER_HOUR) + 0.2)) continue;
     const c = {
       hour: w.hour,
       rain: w.rain,
