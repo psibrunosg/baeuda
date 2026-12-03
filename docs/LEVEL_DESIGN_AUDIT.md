@@ -75,7 +75,7 @@ Ordenado por efeito e custo. Cada item é uma issue e um PR.
 - Item 3: os interiores novos passam a **contar como requisito** de nível ou só como recomendação? Recomendação: só recomendar primeiro, sem mudar requisitos de quem já tem progresso salvo.
 - Itens 3–4: bloquear mapas ou só sugerir? Recomendação: só sugerir.
 
-**Sobre os mapas planejados:** há 29 issues de mapa abertas. Cada mapa novo agrava os achados 1, 2 e 7; vale concluir os itens 1–4 antes de abrir mais (o Hotel já está em andamento).
+**Sobre os mapas planejados:** há 28 issues de mapa abertas. Cada mapa novo agrava os achados 1, 2 e 7; vale concluir os itens 1–4 antes de abrir mais (o Hotel já está em andamento).
 
 ## Limites desta auditoria
 
