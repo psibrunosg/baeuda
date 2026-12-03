@@ -875,11 +875,10 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
         </CafeWalkRoom>
       )}
 
-      {/* Selective Bloom on emissive windows, oven fire, pharmacy cross, lamps & sun/moon + WebGL2 MSAA */}
       <PerfTools quality={quality} />
 
-      {/* keyed: the composer only sizes its buffers on mount and on canvas resize, not on dpr changes */}
-      <EffectComposer key={quality.level} multisampling={msaa}>
+      {/* Selective Bloom on emissive windows, oven fire, pharmacy cross, lamps & sun/moon + WebGL2 MSAA */}
+      <EffectComposer multisampling={msaa}>
         <Bloom
           mipmapBlur
           luminanceThreshold={1.08}

@@ -5,7 +5,7 @@ export const QUALITY_LEVELS = [
   { dpr: 0.75, msaa: 0, shadowSize: 1024 },
 ];
 
-/** After this many real changes the level stays put, so a borderline device does not flicker. */
+/** After this many real changes quality only goes down, so a borderline device does not flicker. */
 export const MAX_CHANGES = 4;
 
 export interface QualityState {
@@ -16,7 +16,7 @@ export interface QualityState {
 // only real changes count: a fast device asking to go above level 0 must stay monitored
 export function stepQuality(state: QualityState, by: number): QualityState {
   const level = Math.max(0, Math.min(QUALITY_LEVELS.length - 1, state.level + by));
-  if (level === state.level || state.changes >= MAX_CHANGES) return state;
+  if (level === state.level || (by < 0 && state.changes >= MAX_CHANGES)) return state;
   return { level, changes: state.changes + 1 };
 }
 

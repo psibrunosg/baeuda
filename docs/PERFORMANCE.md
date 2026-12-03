@@ -38,7 +38,7 @@ Build: `three-vendor` 328 kB, `index` 126 kB, `react-vendor` 70 kB, `city-shops`
 ## 4. Estado
 
 - **Item 0 (feito):** `?dev=1` mostra fps, ms, p95, chamadas, triângulos, nível e dpr. `?quality=0|1|2` fixa o nível para comparar. Falta a linha de base em build de produção e celular.
-- **Item 1 (feito):** abaixo de 30 fps desce um nível, acima de 55 sobe; depois de 4 trocas fica parado. Nível 0: dpr até 1,5, MSAA 4, sombra 2048. Nível 1: dpr 1, sem MSAA. Nível 2: dpr 0,75, sombra 1024. Ganho em aparelho real ainda não medido.
+- **Item 1 (feito):** abaixo de 30 fps desce um nível, acima de 55 sobe; depois de 4 trocas só desce, nunca volta a subir. Nível 0: dpr até 1,5, MSAA 4, sombra 2048. Nível 1: dpr 1, sem MSAA. Nível 2: dpr 0,75, sombra 1024. Ganho em aparelho real ainda não medido.
 
 ## 5. Plano, em ordem
 

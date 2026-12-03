@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
-import { frameStats, MAX_CHANGES, pinnedLevel, stepQuality } from './perfQuality';
+import { frameStats, pinnedLevel, stepQuality } from './perfQuality';
 
 /** ?dev=1 overlay: frame time, draw calls and triangles of the whole frame (all passes). */
 function PerfHud({ level }: { level: number }) {
@@ -46,10 +46,10 @@ function PerfHud({ level }: { level: number }) {
 /** Level 0 is full quality. Steps down under 30 fps, back up above 55 fps. */
 export function useQualityLevel() {
   const pinned = useMemo(() => pinnedLevel(window.location.search), []);
-  const [{ level, changes }, setState] = useState({ level: pinned ?? 0, changes: 0 });
+  const [{ level }, setState] = useState({ level: pinned ?? 0, changes: 0 });
   return {
     level,
-    monitoring: pinned === null && changes < MAX_CHANGES,
+    monitoring: pinned === null,
     step: (by: number) => setState((s) => stepQuality(s, by)),
   };
 }
