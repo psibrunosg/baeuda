@@ -3,7 +3,7 @@ import type { TapSpot } from './familyHomeLayout';
 import { lotBox, type Aabb, type AvatarPose } from './worldNavigation';
 
 export interface MuseumSpot extends TapSpot {
-  /** Where a tap walks the avatar to, as [x, z]: in the open lane in front of the exhibits. */
+  /** A spot in the open lane in front of the exhibit, as [x, z]; only the layout test reads it, a tap does not walk. */
   stand: [number, number];
 }
 

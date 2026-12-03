@@ -66,8 +66,8 @@ export const INTERIOR_TASKS: Partial<
   },
   museum_done: {
     activityId: 'museum',
-    concepts: ['dinosaur', 'enormous', 'vase', 'delicate', 'painting'],
-    heard: ['ancient', 'colorful', 'rare', 'lived', 'painted', 'built', 'found', 'think'],
+    concepts: ['enormous', 'delicate', 'painting'],
+    heard: ['dinosaur', 'vase', 'ancient', 'colorful', 'rare', 'lived', 'painted', 'built', 'found', 'think'],
   },
   airport_done: {
     activityId: 'map_airport',
