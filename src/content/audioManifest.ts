@@ -12,6 +12,7 @@ import { STATION_AUDIO_LINES } from './speech/station';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
+import { MUSEUM_AUDIO_LINES } from './speech/museum';
 import { HOTEL_AUDIO_LINES } from './speech/hotel';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
@@ -1190,6 +1191,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...AIRPORT_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
+  ...MUSEUM_AUDIO_LINES,
   ...HOTEL_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
@@ -1314,6 +1316,19 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   headache: 'hospital_word_headache',
   hurt: 'hospital_word_hurt',
   should: 'hospital_word_should',
+  dinosaur: 'museum_word_dinosaur',
+  painting: 'museum_word_painting',
+  vase: 'museum_word_vase',
+  ancient: 'museum_word_ancient',
+  enormous: 'museum_word_enormous',
+  delicate: 'museum_word_delicate',
+  colorful: 'museum_word_colorful',
+  rare: 'museum_word_rare',
+  lived: 'museum_word_lived',
+  painted: 'museum_word_painted',
+  built: 'museum_word_built',
+  found: 'museum_word_found',
+  think: 'museum_word_think',
   reservation: 'hotel_word_reservation',
   key: 'hotel_word_key',
   room: 'hotel_word_room',

@@ -4,6 +4,7 @@ import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
 import { BOUTIQUE_TOWN_DOOR } from './boutiqueLayout';
 import { CONSTRUCTION_TOWN_DOOR } from './constructionLayout';
 import { HOSPITAL_TOWN_DOOR } from './hospitalLayout';
+import { MUSEUM_TOWN_DOOR } from './museumLayout';
 import { HOTEL_TOWN_DOOR } from './hotelLayout';
 import { PET_SHOP_TOWN_DOOR } from './petShopLayout';
 import { POST_BANK_TOWN_DOOR } from './postBankLayout';
@@ -57,6 +58,7 @@ export const POIS: readonly Poi[] = [
   { id: 'post', kind: KIND.service, ...door(POST_BANK_TOWN_DOOR), open: [9, 17] },
   { id: 'school', kind: KIND.service, ...door(SCHOOL_TOWN_DOOR), open: [7, 17] },
   { id: 'hospital', kind: KIND.service, ...door(HOSPITAL_TOWN_DOOR), open: ALWAYS },
+  { id: 'museum', kind: KIND.service, ...door(MUSEUM_TOWN_DOOR), open: [10, 18] },
   { id: 'hotel', kind: KIND.service, ...door(HOTEL_TOWN_DOOR), open: ALWAYS },
   { id: 'station', kind: KIND.service, ...door(STATION_TOWN_DOOR), open: [5, 24] },
   { id: 'plaza', kind: KIND.outdoor, x: -1.5, z: -5.8, open: ALWAYS },
