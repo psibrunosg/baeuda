@@ -2907,3 +2907,20 @@ button:focus-visible {
   .badges-hub-panel { animation: none; }
   .practice-tile, .practice-option-card, .practice-primary-btn, .hub-quick-pill { transition: none; }
 }
+
+/* Page zoom stays available; only double-tap zoom is off, so quick taps on the 3D town are taps. */
+.app-shell {
+  touch-action: manipulation;
+}
+
+/* iOS zooms the page when a focused field has text under 16px. */
+@media (pointer: coarse) {
+  .app-shell input {
+    font-size: 16px;
+  }
+}
+
+/* While zoomed, let pinch and drag over the scene reach the page (see ui/pageZoom.ts). */
+html.page-zoomed [style*='touch-action: none'] {
+  touch-action: auto !important;
+}

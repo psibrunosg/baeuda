@@ -284,6 +284,7 @@ describe('GuidancePill', () => {
       createElement(GuidancePill, { context: 'cafe_pour', starCount: 0 }),
     );
     expect(onboarding).toContain('data-immersion-tier="onboarding"');
+    expect(onboarding).toContain('class="guidance-text" lang="pt-BR"');
     expect(onboarding).toContain('Segure o botão ou a jarra para servir');
     expect(onboarding.match(/guidance-dot lit/g)).toHaveLength(1);
 
@@ -291,13 +292,14 @@ describe('GuidancePill', () => {
       createElement(GuidancePill, { context: 'cafe_pour', starCount: 6 }),
     );
     expect(blended).toContain('data-immersion-tier="blended"');
-    expect(blended).toContain('<strong class="guidance-keyword">pour</strong>');
+    expect(blended).toContain('<strong class="guidance-keyword" lang="en">pour</strong>');
     expect(blended.match(/guidance-dot lit/g)).toHaveLength(2);
 
     const immersive = renderToStaticMarkup(
       createElement(GuidancePill, { context: 'cafe_pour', starCount: 15 }),
     );
     expect(immersive).toContain('data-immersion-tier="immersive"');
+    expect(immersive).not.toContain('lang=');
     expect(immersive).toContain('Hold to ');
     expect(immersive).toContain('<strong class="guidance-keyword">pour</strong>');
     expect(immersive.match(/guidance-dot lit/g)).toHaveLength(3);

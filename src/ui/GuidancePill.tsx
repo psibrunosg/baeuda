@@ -50,10 +50,14 @@ export function GuidancePill({
           />
         ))}
       </span>
-      <span className="guidance-text">
+      <span className="guidance-text" lang={copy.tier === 'immersive' ? undefined : 'pt-BR'}>
         {copy.segments.map((seg, idx) =>
           seg.highlight ? (
-            <strong key={idx} className="guidance-keyword">
+            <strong
+              key={idx}
+              className="guidance-keyword"
+              lang={copy.tier === 'blended' ? 'en' : undefined}
+            >
               {seg.text}
             </strong>
           ) : (
@@ -67,9 +71,8 @@ export function GuidancePill({
           className={`guidance-next-btn bucket-${nextStep.bucket}`}
           onClick={() => onTriggerNextStep(nextStep)}
           title={nextStep.reason}
-          aria-label={`${BUCKET_LABELS[nextStep.bucket]}: ${nextStep.title}`}
         >
-          <span className="guidance-next-bucket">{BUCKET_LABELS[nextStep.bucket]}</span>
+          <span className="guidance-next-bucket" lang="pt-BR">{BUCKET_LABELS[nextStep.bucket]}</span>
           <span className="guidance-next-title">{nextStep.title}</span>
           <span aria-hidden="true">→</span>
         </button>
