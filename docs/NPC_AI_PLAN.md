@@ -49,13 +49,13 @@ Cada etapa cabe em um PR e começa pelo teste que falha.
 
 **Situação:** 1 e 2 feitas. A noite virou um começo de noite (19h–22h em repetição): 66% na rua na simulação, em vez de 4%. A meta de 30–50% foi trocada porque o dia fica em 74% e a faixa escolhida mantém a cidade um pouco mais calma. Visitas a lojas fechadas ficaram em no máximo 0,7% (8 sementes, três climas): a estimativa de chegada conta o desvio do caminho e quem chega a um local já fechado vai embora. Os testes de rotina antigos continuam num dia de 24 h, como teste do motor; os climas do jogo ficam em `npcAtmosphere.test.ts`. A 3 está no PR 85, que tem sua própria auditoria em `docs/superpowers/plans/`.
 
-A 5 está feita: `placeUtility` (em `npcTown.ts`) escolhe o destino direto, com sorteio softmax. A vontade de ir para casa subiu (base 0,9 e +1,0 depois das 19h) para manter as idas a casa durante o dia. Diferenças que ficaram, na média de 6 sementes: na fase de noite 75% na rua (antes 66%); menos idas a casa nela e mais na chuva.
+A 5 está feita: `placeUtility` (em `npcTown.ts`) escolhe o destino direto, com sorteio softmax. Dois pesos mudaram para manter o comportamento: casa (base 0,9 e +1,0 depois das 19h) e distância (2,4). Média de 6 sementes, antes → depois: visitas por hora 1,61 → 1,56 (dia), 1,55 → 1,53 (chuva), 1,17 → 1,30 (noite); na rua 73% → 72%, 65% → 66%, 66% → 72%.
 
 Ordem: 1 → 2 e 3 → 4. A 5 é independente, mas mexe nos mesmos arquivos, então um PR por vez.
 
 ## Decisões para o dono do projeto
 
-- A rede treinada do planejador é parte da proposta do jogo? Se for, a etapa 5 sai do plano.
+- A rede do planejador: decidido trocá-la pela fórmula (etapa 5 pedida pelo usuário em 2026-12-03).
 - A noite deve ser animada (etapa 2) ou calma de propósito?
 - A etapa 4 gera áudio novo.
 

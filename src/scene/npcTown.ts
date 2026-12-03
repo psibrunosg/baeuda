@@ -169,5 +169,5 @@ export function placeUtility(c: ChoiceCtx): number {
     const meal = (c.hour >= 7 && c.hour < 9) || (c.hour >= 12 && c.hour < 14) || (c.hour >= 18 && c.hour < 20);
     if (c.kind === KIND.food && meal) u += 0.6;
   }
-  return u - (c.dist / 30) * 0.8 - (1 - Math.min(c.since, 6) / 6) * 1.0;
+  return u - (c.dist / 30) * 2.4 - (1 - Math.min(c.since, 6) / 6) * 1.0;
 }
