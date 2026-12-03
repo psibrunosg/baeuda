@@ -2,7 +2,7 @@ import type { Net } from './brain';
 import { critterStep, type CritterState } from './cityBrains';
 import { canStartCrossing, type Car } from './cityLifeLogic';
 import { NPC_SPECS, POIS, visitorSpec, isNightHour, isOpen, KIND, SECS_PER_HOUR, type NpcSpec, type Town } from './npcTown';
-import { ROAD, ZEBRA, findPath, kindAt, moveSafe, sense, snapToFree, type Vec2 } from './npcNav';
+import { FREE, ROAD, ZEBRA, findPath, kindAt, moveSafe, noWall, sense, type Vec2 } from './npcNav';
 import { PLAN_TEMP, planScore, steerStep, type NpcBrains } from './npcBrains';
 
 export { SECS_PER_HOUR };
@@ -55,12 +55,16 @@ export interface Npc {
   maxTrips: number;
   refX: number;
   refZ: number;
-  refT: number;
+  /** Walking seconds since the last progress check. Summed from dt: a clock jump while frozen must not count. */
+  refAge: number;
   stuckRuns: number;
+  /** Seconds left walking straight at the waypoint instead of using the steering net. */
+  direct: number;
   trail: Vec2[];
   trailT: number;
-  /** Time the walker last advanced along its path (orbit watchdog). */
-  piT: number;
+  /** Walking seconds without getting closer to the current waypoint (orbit watchdog), and the closest so far. */
+  piAge: number;
+  wpBest: number;
   stats: NpcStats;
 }
 
@@ -89,11 +93,13 @@ export function makeNpc(i: number, town: Town, spec: NpcSpec = NPC_SPECS[i % NPC
     maxTrips: 0,
     refX: home.sx,
     refZ: home.sz,
-    refT: 0,
+    refAge: 0,
     stuckRuns: 0,
+    direct: 0,
     trail: [],
     trailT: 0,
-    piT: 0,
+    piAge: 0,
+    wpBest: Infinity,
     stats: { goals: 0, arrivals: 0, failedPaths: 0, bumps: 0, replans: 0, unstuck: 0, chats: 0, stuckSeconds: 0 },
   };
 }
@@ -139,11 +145,13 @@ function plan(n: Npc, w: World, goal: number): boolean {
   n.goal = goal;
   n.path = path;
   n.pi = 1;
-  n.piT = w.t;
+  n.piAge = 0;
+  n.wpBest = Infinity;
+  n.direct = 0;
   n.state = 'walk';
   n.refX = n.x;
   n.refZ = n.z;
-  n.refT = w.t;
+  n.refAge = 0;
   return true;
 }
 
@@ -264,15 +272,16 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
     }
     if (n.timer <= 0) {
       n.state = n.path.length ? 'walk' : 'idle';
-      n.piT = w.t;
+      n.piAge = 0;
       n.timer = 0.5;
       n.refX = n.x;
       n.refZ = n.z;
-      n.refT = w.t;
+      n.refAge = 0;
     }
     return;
   }
-  if (toPlayer < 1.7 && n.chatCd <= 0 && !w.rain) {
+  // only on plain ground: stopping to chat on a road or zebra holds up the traffic
+  if (toPlayer < 1.7 && n.chatCd <= 0 && !w.rain && kindAt(w.town.grid, n.x, n.z) === FREE) {
     n.chatCd = 30;
     if (w.rand() < 0.5) {
       n.state = 'chat';
@@ -300,20 +309,27 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   }
   const wp = n.path[n.pi];
   const last = n.pi === n.path.length - 1;
-  if (Math.hypot(wp.x - n.x, wp.z - n.z) < (last ? 0.35 : 0.5)) {
+  const dist = Math.hypot(wp.x - n.x, wp.z - n.z);
+  // a corner waypoint only counts once the next one is in sight, or the walker presses into the wall it rounds
+  if (dist < (last ? 0.35 : 0.5) && (last || dist < 0.2 || noWall(w.town.grid, n, n.path[n.pi + 1]))) {
     if (last) arrive(n, w);
     else {
       n.pi++;
-      n.piT = w.t;
+      n.piAge = 0;
+      n.wpBest = Infinity;
     }
     return;
   }
-  // orbiting a waypoint it cannot quite reach: skip it, or re-snap if it is the last
-  if (w.t - n.piT > 12) {
+  // orbiting a waypoint (the net circles past a narrow gap): walk the path itself for a while
+  n.refAge += dt;
+  if (dist < n.wpBest - 0.3) {
+    n.wpBest = dist;
+    n.piAge = 0;
+  } else n.piAge += dt;
+  if (n.piAge > 6) {
     n.stats.unstuck++;
-    n.piT = w.t;
-    if (!last) n.pi++;
-    else if (!plan(n, w, n.goal)) n.state = 'idle';
+    if (!plan(n, w, n.goal)) n.state = 'idle';
+    n.direct = 3;
     return;
   }
   near.length = 0;
@@ -323,42 +339,50 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   for (const c of w.cars) if (c.active && c.speed > 0.3 && Math.abs(c.x - n.x) < 3 && Math.abs(c.z - n.z) < 3) near.push(c);
   sense(w.town.grid, n.x, n.z, n.th, near, whisk);
   const vmax = n.spec.speed * (w.rain ? 1.25 : 1);
+  if (n.direct > 0) n.th = Math.atan2(wp.z - n.z, wp.x - n.x);
   // gate: do not step onto a road or zebra unless it is safe
   const cur = kindAt(w.town.grid, n.x, n.z);
   const ahead = kindAt(w.town.grid, n.x + Math.cos(n.th) * 0.45, n.z + Math.sin(n.th) * 0.45);
   if ((ahead === ROAD || ahead === ZEBRA) && (ahead === ROAD || (cur !== ROAD && cur !== ZEBRA)) && !gateOpen(w, n.x + Math.cos(n.th) * 0.45, n.z + Math.sin(n.th) * 0.45)) {
     n.waiting = true;
     separate(n, others, w, dt);
-    n.piT = w.t;
-    n.refT = w.t;
+    n.piAge = 0;
+    n.refAge = 0;
     n.refX = n.x;
     n.refZ = n.z;
     return;
   }
   n.waiting = false;
-  const r = steerStep(w.brains.steer, w.town.grid, n, wp.x, wp.z, whisk, vmax, dt, buf);
-  if (r.bumped) n.stats.bumps++;
-  // stuck watchdog: no progress for 3 s while meant to move -> replan, then hop to the next waypoint
-  if (w.t - n.refT >= 2) {
+  if (n.direct > 0) {
+    n.direct -= dt;
+    // no whiskers here, so wait rather than walk through the player
+    const p = w.player;
+    if (!p || toPlayer > 0.6 || (p.x - n.x) * Math.cos(n.th) + (p.z - n.z) * Math.sin(n.th) <= 0) {
+      const m = moveSafe(w.town.grid, n, n.x + Math.cos(n.th) * vmax * dt, n.z + Math.sin(n.th) * vmax * dt);
+      n.x = m.x;
+      n.z = m.z;
+      if (m.bumped) n.stats.bumps++;
+    }
+  } else if (steerStep(w.brains.steer, w.town.grid, n, wp.x, wp.z, whisk, vmax, dt, buf).bumped) n.stats.bumps++;
+  // stuck watchdog: no progress for 2 s while meant to move -> replan; twice in a row -> also walk the path directly
+  if (n.refAge >= 2) {
     if (Math.hypot(n.x - n.refX, n.z - n.refZ) < 0.3) {
       n.stats.stuckSeconds += 2;
       n.stuckRuns++;
       n.th += (w.rand() - 0.5) * 2.4; // shake loose from a head-on stand-off
       n.stats.replans++;
-      if (n.stuckRuns >= 2) {
-        const s = snapToFree(w.town.grid, wp.x, wp.z, 1.5);
-        if (s) {
-          n.x = s.x;
-          n.z = s.z;
-        }
+      const giveUpSteering = n.stuckRuns >= 2;
+      if (!plan(n, w, n.goal)) n.state = 'idle';
+      if (giveUpSteering) {
+        // steering keeps failing here: walk the path itself for a while (no teleport, the player may be looking)
+        n.direct = 3;
         n.stats.unstuck++;
         n.stuckRuns = 0;
       }
-      if (!plan(n, w, n.goal)) n.state = 'idle';
     } else n.stuckRuns = 0;
     n.refX = n.x;
     n.refZ = n.z;
-    n.refT = w.t;
+    n.refAge = 0;
   }
 }
 
