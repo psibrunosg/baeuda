@@ -2919,3 +2919,8 @@ button:focus-visible {
     font-size: 16px;
   }
 }
+
+/* While zoomed, let pinch and drag over the scene reach the page (see ui/pageZoom.ts). */
+html.page-zoomed [style*='touch-action: none'] {
+  touch-action: auto !important;
+}
