@@ -14,6 +14,7 @@ import type { AirportSpeechKey } from '../content/speech/airport';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
+import type { HotelSpeechKey } from '../content/speech/hotel';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -143,7 +144,16 @@ export type ConceptId =
   | 'painted'
   | 'built'
   | 'found'
-  | 'think';
+  | 'think'
+  | 'reservation'
+  | 'key'
+  | 'room'
+  | 'pillow'
+  | 'towel'
+  | 'floor'
+  | 'elevator'
+  | 'check_in'
+  | 'check_out';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -279,7 +289,7 @@ export type BiomeMapId =
   | 'airport'
   | 'festival';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -581,6 +591,7 @@ export type SpeechKey =
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
+  | HotelSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey
