@@ -14,7 +14,6 @@ import {
   type NavGrid,
   type Vec2,
 } from './npcNav';
-import { N_FEATURES, POIS, features, idealUtility, isOpen, type ChoiceCtx } from './npcTown';
 import trainedJson from './npcBrains.json';
 
 const trained = trainedJson as Partial<Record<string, { sizes: number[]; w: number[]; score: number }>>;
@@ -170,57 +169,14 @@ const steerFitness = (net: Net): number => {
   return t;
 };
 
-// ---------------------------------------------------------------- planner (where to go next)
-
-/** One score per candidate destination (higher = go). */
-export const PLAN_TEMP = 0.3;
-/** Logit of the tanh output, so near-saturated nets still rank places apart; the walker samples softmax(score / PLAN_TEMP). */
-export const planScore = (net: Net, c: ChoiceCtx): number => Math.atanh(Math.min(0.9995, Math.max(-0.9995, forward(net, features(c))[0])));
-
-export function randomChoice(r: () => number, hour = r() * 24, rain = r() < 0.3): ChoiceCtx {
-  const p = POIS[Math.floor(r() * POIS.length)];
-  return {
-    hour,
-    rain,
-    kind: p.kind,
-    open: isOpen(p, hour),
-    dist: r() * 30,
-    taste: r(),
-    since: r() < 0.4 ? 99 : r() * 6,
-    isHome: p.kind === 4,
-  };
-}
-
-/** Mean regret of the net's pick against the ideal routine over seeded menus of 8 places. */
-export function plannerRegret(net: Net, menus = 120, seed = 77): number {
-  const r = mulberry32(seed);
-  let regret = 0;
-  for (let m = 0; m < menus; m++) {
-    const hour = r() * 24;
-    const rain = r() < 0.3;
-    const opts = Array.from({ length: 8 }, () => randomChoice(r, hour, rain));
-    let bestU = -Infinity;
-    const us = opts.map(idealUtility);
-    const ss = opts.map((o) => planScore(net, o));
-    const top = Math.max(...ss);
-    const ws = ss.map((x) => Math.exp((x - top) / PLAN_TEMP));
-    const tot = ws.reduce((a, v) => a + v, 0);
-    for (const u of us) bestU = Math.max(bestU, u);
-    regret += bestU - us.reduce((a, u, i) => a + (u * ws[i]) / tot, 0);
-  }
-  return regret / menus;
-}
-
 // ---------------------------------------------------------------- shipped brains
 
 export interface NpcBrains {
   steer: Net;
-  planner: Net;
 }
 
 export const NPC_BRAIN_SPECS: Record<keyof NpcBrains, { sizes: readonly number[]; fitness: (n: Net) => number; seed: number }> = {
   steer: { sizes: [8, 10, 2], fitness: steerFitness, seed: 11 },
-  planner: { sizes: [N_FEATURES, 8, 1], fitness: (n) => -plannerRegret(n, 60, 31), seed: 12 },
 };
 
 let cache: NpcBrains | null = null;

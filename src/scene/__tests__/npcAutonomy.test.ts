@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { cityBrains } from '../cityBrains';
 import { mulberry32 } from '../cityLifeLogic';
 import { autonomousMind, legacyMind, runSim } from '../npcHarness';
-import { npcBrains, planScore, plannerRegret, randomChoice, steerEpisode } from '../npcBrains';
+import { npcBrains, steerEpisode } from '../npcBrains';
 import { findPath, solidAt } from '../npcNav';
-import { buildTown } from '../npcTown';
+import { KIND, buildTown, placeUtility, type ChoiceCtx } from '../npcTown';
 import { randomNet } from '../brain';
 
 const town = buildTown();
@@ -44,17 +44,22 @@ describe('neural brains', () => {
     expect(score(b.steer)).toBeGreaterThan(score(randomNet(b.steer.sizes, mulberry32(9))) + 200);
   });
 
-  it('planner follows the daily routine: low regret, and it picks open places', () => {
-    expect(plannerRegret(b.planner, 200, 5)).toBeLessThan(0.45);
-    const r = mulberry32(8);
-    let closedPicks = 0;
-    for (let m = 0; m < 200; m++) {
-      const hour = r() * 24;
-      const opts = Array.from({ length: 8 }, () => randomChoice(r, hour, false));
-      const pick = opts.reduce((best, o) => (planScore(b.planner, o) > planScore(b.planner, best) ? o : best));
-      if (!pick.open) closedPicks++;
-    }
-    expect(closedPicks).toBeLessThan(200 * 0.08); // the net's own pick; closed places are also filtered by a hard rule
+});
+
+describe('where to go next', () => {
+  const place = (kind: ChoiceCtx['kind'], over: Partial<ChoiceCtx> = {}) => placeUtility({ hour: 10, rain: false, kind, dist: 5, taste: 0.5, since: 99, ...over });
+
+  it('follows the daily routine', () => {
+    expect(place(KIND.home, { hour: 23 })).toBeGreaterThan(place(KIND.shop, { hour: 23 }));
+    expect(place(KIND.home)).toBeLessThan(place(KIND.shop, { taste: 0.9 }));
+    expect(place(KIND.outdoor, { rain: true })).toBeLessThan(place(KIND.outdoor));
+    expect(place(KIND.food, { hour: 12.5 })).toBeGreaterThan(place(KIND.food));
+  });
+
+  it('prefers liked, near and not just visited places', () => {
+    expect(place(KIND.shop, { taste: 0.9 })).toBeGreaterThan(place(KIND.shop, { taste: 0.1 }));
+    expect(place(KIND.shop, { dist: 25 })).toBeLessThan(place(KIND.shop));
+    expect(place(KIND.shop, { since: 0.5 })).toBeLessThan(place(KIND.shop));
   });
 });
 

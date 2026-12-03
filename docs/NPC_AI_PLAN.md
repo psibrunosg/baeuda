@@ -51,11 +51,13 @@ Cada etapa cabe em um PR e começa pelo teste que falha.
 
 A 4 está feita: quem para para conversar diz o destino real ou cumprimenta conforme a hora, com legenda, áudio e um balão marcando quem fala.
 
+A 5 está feita: `placeUtility` (em `npcTown.ts`) escolhe o destino direto, com sorteio softmax. Dois pesos mudaram para manter o comportamento: casa (base 0,9 e +1,0 depois das 19h) e distância (2,4). Média de 6 sementes, antes → depois: visitas por hora 1,61 → 1,56 (dia), 1,55 → 1,53 (chuva), 1,17 → 1,30 (noite); na rua 73% → 72%, 65% → 66%, 66% → 72%.
+
 Ordem: 1 → 2 e 3 → 4. A 5 é independente, mas mexe nos mesmos arquivos, então um PR por vez.
 
 ## Decisões para o dono do projeto
 
-- A rede treinada do planejador é parte da proposta do jogo? Se for, a etapa 5 sai do plano.
+- A rede do planejador: decidido trocá-la pela fórmula (etapa 5 pedida pelo usuário em 2026-12-03).
 - A noite deve ser animada (etapa 2) ou calma de propósito?
 - A etapa 4 gera áudio novo.
 

@@ -149,35 +149,25 @@ export interface ChoiceCtx {
   hour: number;
   rain: boolean;
   kind: PoiKind;
-  open: boolean;
   /** Straight-line distance in metres. */
   dist: number;
   taste: number;
   /** Game hours since the last visit (large = never). */
   since: number;
-  isHome: boolean;
 }
 
-export const N_FEATURES = 8;
-
-/** Net input for one candidate destination. */
-export function features(c: ChoiceCtx): number[] {
-  const a = (c.hour / 24) * Math.PI * 2;
-  return [Math.sin(a), Math.cos(a), c.rain ? 1 : 0, c.open ? 1 : 0, Math.min(c.dist, 30) / 30, c.taste, Math.min(c.since, 6) / 6, c.isHome ? 1 : 0];
-}
-
-/** The routine a sensible resident follows. Teaches the planner net offline; also scores it in tests. */
-export function idealUtility(c: ChoiceCtx): number {
+/** How much a resident wants to go to one open place right now. Walkers sample softmax over these. */
+export function placeUtility(c: ChoiceCtx): number {
   const night = isNightHour(c.hour);
   let u: number;
   if (c.kind === KIND.home) {
-    u = 0.1 + (night ? 2.4 : 0) + (c.rain ? 0.4 : 0) + (c.hour > 19 ? 0.5 : 0);
+    u = 0.9 + (night ? 2.4 : 0) + (c.rain ? 0.4 : 0) + (c.hour > 19 ? 1 : 0);
   } else {
-    u = c.open ? 0.3 + c.taste : -3;
+    u = 0.3 + c.taste;
     if (c.kind === KIND.outdoor) u -= (c.rain ? 1.4 : 0) + (night ? 1.5 : 0);
     if (night) u -= 1.5;
     const meal = (c.hour >= 7 && c.hour < 9) || (c.hour >= 12 && c.hour < 14) || (c.hour >= 18 && c.hour < 20);
     if (c.kind === KIND.food && meal) u += 0.6;
   }
-  return u - (c.dist / 30) * 0.8 - (1 - Math.min(c.since, 6) / 6) * 1.0;
+  return u - (c.dist / 30) * 2.4 - (1 - Math.min(c.since, 6) / 6) * 1.0;
 }

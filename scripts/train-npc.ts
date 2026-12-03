@@ -1,5 +1,5 @@
 /**
- * Offline neuroevolution for the NPC brains (steering + destination planner).
+ * Offline neuroevolution for the NPC steering brain.
  *   npm run train:npc -- [gens=60] [pop=60] [seed=0]
  * Continues from src/scene/npcBrains.json when the shape matches, and only overwrites a brain if it improves.
  */
