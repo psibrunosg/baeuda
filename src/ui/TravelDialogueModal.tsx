@@ -7,6 +7,7 @@ import {
 } from '../domain/travelDialogues';
 import type { SpeechKey } from '../domain/types';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
+import { trapModal } from './modalFocus';
 
 function speakEnglish(text: string) {
   if (
@@ -109,6 +110,7 @@ export function TravelDialogueModal({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"
