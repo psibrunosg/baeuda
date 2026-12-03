@@ -3,6 +3,7 @@ import { ACTIVE_WORLD_MAPS, WORLD_MAP_REGISTRY } from '../scene/worldNavigation'
 
 import { getCefrLabel } from '../domain/curriculumMap';
 import type { NextStepRecommendation, SessionBucket } from '../domain/types';
+import { trapModal } from './modalFocus';
 
 const BUCKET_LABELS: Record<SessionBucket, string> = {
   spiral: 'Avanço',
@@ -74,6 +75,7 @@ export function CityMinimapModal({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"
