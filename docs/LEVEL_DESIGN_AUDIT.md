@@ -57,6 +57,8 @@ O progresso salvo pedia "Refresh 73 fading words". `recordInteriorCompletion` n�
 
 ## Plano
 
+**Feitos:** itens 1 (`domain/neighborhoodGraph.ts`; nível só onde os docs ou a issue informam) e 2.
+
 Ordenado por efeito e custo. Cada item é uma issue e um PR.
 
 | # | Entrega | Resolve | Mexe em | Pronto quando |
