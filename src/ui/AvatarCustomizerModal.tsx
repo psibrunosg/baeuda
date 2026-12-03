@@ -9,6 +9,7 @@ import {
 } from '../domain/avatarShop';
 import type { LearnerProfile } from '../domain/types';
 import { CoinIcon } from './CoinIcon';
+import { trapModal } from './modalFocus';
 
 interface AvatarCustomizerModalProps {
   profile: LearnerProfile;
@@ -51,7 +52,7 @@ export function AvatarCustomizerModal({
   };
 
   return (
-    <section className="badges-hub-backdrop" role="dialog" aria-modal="true" aria-label="Avatar Wardrobe">
+    <section ref={trapModal} className="badges-hub-backdrop" role="dialog" aria-modal="true" aria-label="Avatar Wardrobe">
       <div className="badges-hub-panel avatar-wardrobe-card" style={{ maxWidth: 520 }}>
         <header className="badges-hub-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

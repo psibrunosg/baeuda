@@ -108,6 +108,13 @@ export function moveSafe(g: NavGrid, from: Vec2, x: number, z: number): { x: num
   return { x: from.x, z: from.z, bumped: true };
 }
 
+/** True when the straight segment enters no blocked cell. */
+export function noWall(g: NavGrid, a: Vec2, b: Vec2): boolean {
+  const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (CELL / 4));
+  for (let s = 1; s <= n; s++) if (blockedAt(g, a.x + ((b.x - a.x) * s) / n, a.z + ((b.z - a.z) * s) / n)) return false;
+  return true;
+}
+
 /** Nearest walkable cell centre to a point (ring search), or null. */
 export function snapToFree(g: NavGrid, x: number, z: number, maxR = 3): Vec2 | null {
   const i0 = ix(x);
@@ -229,7 +236,8 @@ function lineFree(g: NavGrid, a: Vec2, b: Vec2): boolean {
 
 /** A* over the grid (roads cost 5x, blocked cells never), then string-pulled. Empty array = no path. */
 export function findPath(g: NavGrid, from: Vec2, to: Vec2): Vec2[] {
-  const s0 = snapToFree(g, from.x, from.z, 1.2) ?? from;
+  // start where the walker stands, road and zebra included: snapping to the pavement left a path it could not follow
+  const s0 = blockedAt(g, from.x, from.z) ? (snapToFree(g, from.x, from.z, 1.2) ?? from) : from;
   const si = ix(s0.x);
   const sj = iz(s0.z);
   const ti = ix(to.x);

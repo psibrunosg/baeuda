@@ -18,6 +18,7 @@ import type {
   WorldMapId,
 } from '../domain/types';
 import type { SpeechClockRef } from '../services/audioPlayer';
+import { dragSafeEvents } from './dragSafeEvents';
 import { CAMERA_ANCHORS, type AssetMode } from './contracts';
 import { AtmosphericSky } from './AtmosphericSky';
 import { CafeDynamicSession } from './CafeDynamicSession';
@@ -26,6 +27,8 @@ import { CafeWalkRoom } from './CafeWalkRoom';
 import { LeoBarista } from './LeoBarista';
 import { MarketScene, type MarketStage } from './MarketScene';
 import { NeighborhoodMap } from './NeighborhoodMap';
+import { PerfTools, useQualityLevel } from './PerfTools';
+import { QUALITY_LEVELS } from './perfQuality';
 import { PharmacyScene } from './PharmacyScene';
 import { PizzeriaScene } from './PizzeriaScene';
 import { PlazaScene, type PlazaStage } from './PlazaScene';
@@ -264,6 +267,7 @@ function DynamicKeyLight({
   shadowFrustum,
   isNight,
   isRainy,
+  shadowSize,
 }: {
   isMap: boolean;
   isExteriorMap: boolean;
@@ -272,6 +276,7 @@ function DynamicKeyLight({
   shadowFrustum: ShadowFrustumSpec;
   isNight: boolean;
   isRainy: boolean;
+  shadowSize: number;
 }) {
   const lightRef = useRef<THREE.DirectionalLight>(null);
   const followAvatar = isMap && isExteriorMap && cameraMode === 'fixed_2_5d';
@@ -310,11 +315,20 @@ function DynamicKeyLight({
     cam.updateProjectionMatrix();
   }, [isMap, followAvatar, shadowFrustum]);
 
+  // three keeps the old shadow map when mapSize changes: drop it so it is rebuilt
+  useEffect(() => {
+    const shadow = lightRef.current?.shadow;
+    if (!shadow) return;
+    shadow.mapSize.set(shadowSize, shadowSize);
+    shadow.map?.dispose();
+    shadow.map = null;
+  }, [shadowSize]);
+
   useFrame(() => {
     const light = lightRef.current;
     if (!light || !followAvatar) return;
     // Snap to shadow texel grid (19 / 2048) to prevent shadow-edge shimmer while walking
-    const texel = 19 / 2048;
+    const texel = 19 / shadowSize;
     const sx = Math.round(avatarPoseRef.current.x / texel) * texel;
     const sz = Math.round(avatarPoseRef.current.z / texel) * texel;
     light.position.set(sx + 8.5, 14.0, sz + 9.5);
@@ -329,8 +343,6 @@ function DynamicKeyLight({
       intensity={isNight ? 0.52 : isRainy ? 0.88 : 1.55}
       color={isNight ? '#bfd7ff' : isRainy ? '#dbeafe' : '#ffe9c7'}
       castShadow
-      shadow-mapSize-width={2048}
-      shadow-mapSize-height={2048}
       shadow-camera-left={-22}
       shadow-camera-right={22}
       shadow-camera-top={18}
@@ -349,6 +361,8 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
   const mapConfig = WORLD_MAP_REGISTRY[currentMapId] ?? WORLD_MAP_REGISTRY.town;
   const avatarPoseRef = useRef<AvatarPose>({ ...mapConfig.defaultSpawn });
   const cameraMode: CameraMode = props.cameraMode ?? 'fixed_2_5d';
+  const quality = useQualityLevel();
+  const { dpr, msaa, shadowSize } = QUALITY_LEVELS[quality.level];
   const isBadges = props.activeView === 'badges';
   const isMap = props.activeView === 'map' || isBadges;
   const isLesson = props.activeView === 'lesson';
@@ -400,8 +414,9 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
 
   return (
     <Canvas
+      events={dragSafeEvents}
       shadows="percentage"
-      dpr={[1, 1.5]}
+      dpr={dpr}
       camera={{ position: [5.4, 4.6, 6.2], fov: 42 }}
       gl={{ toneMappingExposure: 1.14 }}
     >
@@ -472,6 +487,7 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
         shadowFrustum={camConfig.shadowFrustum}
         isNight={isNightOutdoor}
         isRainy={isRainyOutdoor}
+        shadowSize={shadowSize}
       />
 
       {/* Subtle cool rim light separating characters & glazed ceramics from the warm wall */}
@@ -861,8 +877,10 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
         </CafeWalkRoom>
       )}
 
+      <PerfTools quality={quality} />
+
       {/* Selective Bloom on emissive windows, oven fire, pharmacy cross, lamps & sun/moon + WebGL2 MSAA */}
-      <EffectComposer multisampling={4}>
+      <EffectComposer multisampling={msaa}>
         <Bloom
           mipmapBlur
           luminanceThreshold={1.08}
