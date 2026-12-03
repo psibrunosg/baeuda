@@ -62,6 +62,7 @@ import { ExperienceCanvas, type ActiveView, type CameraMode } from './scene/Expe
 import type { MarketStage } from './scene/MarketScene';
 import type { PlazaStage } from './scene/PlazaScene';
 import { CuriosityModal } from './ui/CuriosityModal';
+import { PanelErrorBoundary } from './ui/PanelErrorBoundary';
 import { DebugAudioBar } from './ui/DebugAudioBar';
 import { GuidancePill } from './ui/GuidancePill';
 import { InventoryQuestBar } from './ui/InventoryQuestBar';
@@ -777,6 +778,18 @@ export default function App() {
     setActiveView('map');
   }, [showRewardToast, updateProfile]);
 
+  const handlePanelError = useCallback(() => {
+    setMinimapOpen(false);
+    setActiveCuriosityId(null);
+    setWardrobeOpen(false);
+    setQuestsOpen(false);
+    setPracticeOpen(false);
+    setStoriesOpen(false);
+    setTravelDialogueOpen(false);
+    setActiveView((view) => (view === 'badges' ? 'map' : view));
+    showRewardToast('⚠️ That panel could not open.');
+  }, [showRewardToast]);
+
   const handleTriggerNextStep = useCallback(
     (recommendation: NextStepRecommendation) => {
       audioPlayer.stop();
@@ -1199,6 +1212,7 @@ export default function App() {
         />
       )}
 
+      <PanelErrorBoundary onError={handlePanelError}>
       {activeView === 'map' && activeCuriosityId && CURIOSITY_CATALOG[activeCuriosityId] && (
         <CuriosityModal
           item={CURIOSITY_CATALOG[activeCuriosityId]}
@@ -1230,6 +1244,7 @@ export default function App() {
           onClose={() => setActiveCuriosityId(null)}
         />
       )}
+      </PanelErrorBoundary>
 
       {activeView === 'map' &&
         !activeCuriosityId &&
@@ -1294,6 +1309,7 @@ export default function App() {
         </div>
       )}
 
+      <PanelErrorBoundary onError={handlePanelError}>
       <Suspense fallback={null}>
         {activeView === 'map' && minimapOpen && (
           <CityMinimapModal
@@ -1575,6 +1591,7 @@ export default function App() {
           />
         )}
       </Suspense>
+      </PanelErrorBoundary>
 
       {activeView !== 'map' && activeView !== 'badges' && (
         <div className="interior-top-actions">
