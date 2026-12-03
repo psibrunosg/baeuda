@@ -3006,3 +3006,17 @@ html.page-zoomed [style*='touch-action: none'] {
 .inventory-name {
   font-size: 12px;
 }
+
+/* Wide and landscape screens: the coach sits in the free bottom-left corner, off the stage. */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 480px) {
+  .app-shell .guidance-pill {
+    left: var(--hud-side);
+    bottom: var(--hud-bottom);
+    transform: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: min(340px, calc(50% - var(--hud-side) - 48px));
+    border-radius: var(--r-2);
+  }
+}

@@ -1,5 +1,5 @@
 import type { WorldMapId } from '../domain/types';
-import { ACTIVE_WORLD_MAPS, WORLD_MAP_REGISTRY } from '../scene/worldNavigation';
+import { WORLD_MAP_REGISTRY } from '../scene/worldNavigation';
 
 import { getCefrLabel } from '../domain/curriculumMap';
 import type { NextStepRecommendation, SessionBucket } from '../domain/types';
@@ -38,6 +38,16 @@ export const CITY_DIRECTORY: readonly CityDirectoryEntry[] = [
   { id: 'tech', icon: '💻', name: 'Tech & Phone', profession: 'Technician', side: 'south', x: 16.6, z: -1.4, yaw: Math.PI },
   { id: 'tireshop', icon: '🔧', name: 'Tire Shop', profession: 'Mechanic', side: 'south', x: 13.5, z: 5.7, yaw: Math.PI },
   { id: 'worksite', icon: '👷', name: 'Work Site', profession: 'Builder', side: 'south', x: 16.6, z: 5.7, yaw: Math.PI },
+];
+
+export const WORLD_MAP_GROUPS: readonly { title: string; maps: readonly WorldMapId[] }[] = [
+  { title: 'Around Town', maps: ['town', 'interior_house_leo', 'farm', 'school', 'museum'] },
+  {
+    title: 'Shops',
+    maps: ['interior_bakery', 'interior_supermarket', 'interior_boutique', 'interior_bookshop', 'interior_pet_shop', 'interior_tech_shop', 'interior_tire_shop', 'interior_barber'],
+  },
+  { title: 'Services', maps: ['interior_post_bank', 'interior_hospital', 'interior_construction'] },
+  { title: 'Travel', maps: ['station', 'airport', 'hotel'] },
 ];
 
 interface CityMinimapModalProps {
@@ -111,31 +121,36 @@ export function CityMinimapModal({
 
         {onTravelToMap && (
           <div className="minimap-interiors-bar" style={{ marginTop: 0, marginBottom: 12 }}>
-            <span className="minimap-section-label" style={{ margin: 0 }}>World Maps · Biomes &amp; 2.5D Interiors</span>
-            <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
-              {ACTIVE_WORLD_MAPS.map((mapId) => {
-                const cfg = WORLD_MAP_REGISTRY[mapId];
-                const isCurrent = currentMapId === mapId;
-                return (
-                  <button
-                    key={mapId}
-                    type="button"
-                    className="minimap-card"
-                    style={{
-                      flexDirection: 'row',
-                      gap: 8,
-                      padding: '8px 14px',
-                      borderColor: isCurrent ? '#f59e0b' : undefined,
-                      opacity: isCurrent ? 0.95 : 1,
-                    }}
-                    onClick={() => onTravelToMap(mapId)}
-                  >
-                    <span aria-hidden="true">{cfg.icon}</span>
-                    <span className="minimap-name">{cfg.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {WORLD_MAP_GROUPS.map((group) => (
+              <div key={group.title}>
+                <span className="minimap-section-label" style={{ margin: 0 }}>{group.title}</span>
+                <div style={{ display: 'flex', gap: 8, margin: '6px 0 10px', flexWrap: 'wrap' }}>
+                  {group.maps.map((mapId) => {
+                    const cfg = WORLD_MAP_REGISTRY[mapId];
+                    const isCurrent = currentMapId === mapId;
+                    return (
+                      <button
+                        key={mapId}
+                        type="button"
+                        aria-current={isCurrent ? 'location' : undefined}
+                        className="minimap-card"
+                        style={{
+                          flexDirection: 'row',
+                          gap: 8,
+                          padding: '8px 14px',
+                          borderColor: isCurrent ? '#f59e0b' : undefined,
+                          opacity: isCurrent ? 0.95 : 1,
+                        }}
+                        onClick={() => onTravelToMap(mapId)}
+                      >
+                        <span aria-hidden="true">{cfg.icon}</span>
+                        <span className="minimap-name">{cfg.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         )}
 
