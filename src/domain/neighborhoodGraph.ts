@@ -1,0 +1,63 @@
+import type { NpcQuest } from './inventoryAndQuests';
+import type { CefrLevel, WorldMapId } from './types';
+
+export type PlaceId = WorldMapId | 'cafe' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy';
+
+export interface Place {
+  /** Only where the docs or the map issue state one; the others are still undecided. */
+  level?: CefrLevel;
+  /** What must be done before the place opens. Absent: open from the start. */
+  requires?: 'pre_a1_complete' | 'market';
+  /** Backpack items obtainable there. */
+  grants: readonly string[];
+}
+
+/** `town` also stands for what the street facades hand out without going inside. */
+export const PLACES: Partial<Record<PlaceId, Place>> = {
+  town: {
+    grants: ['bread', 'medicine', 'petfood', 'scissors', 'package', 'cake', 'shoes', 'headphones', 'bandaid', 'book', 'pizza'],
+  },
+  cafe: { level: 'pre_a1', grants: [] },
+  market: {
+    level: 'a1',
+    requires: 'pre_a1_complete',
+    grants: ['apple', 'banana', 'orange', 'strawberry', 'grapes', 'watermelon'],
+  },
+  plaza: { level: 'a1', requires: 'market', grants: [] },
+  pizzeria: { level: 'a1', grants: ['pizza'] },
+  pharmacy: { level: 'a1', grants: ['medicine'] },
+  interior_house_leo: { level: 'a1', grants: ['cookie'] },
+  farm: { grants: [] },
+  interior_bakery: { level: 'pre_a1', grants: ['bread'] },
+  interior_barber: { grants: ['scissors'] },
+  school: { grants: ['notebook'] },
+  interior_bookshop: { grants: ['book'] },
+  interior_pet_shop: { level: 'pre_a1', grants: ['petfood'] },
+  interior_post_bank: { grants: ['package'] },
+  interior_boutique: { level: 'pre_a1', grants: ['scarf'] },
+  interior_tech_shop: { grants: ['headphones'] },
+  interior_tire_shop: { grants: ['wrench'] },
+  interior_construction: { grants: ['hammer'] },
+  interior_supermarket: { grants: ['shopping_bag'] },
+  interior_hospital: { grants: ['thermometer'] },
+  museum: { grants: ['postcard'] },
+  hotel: { grants: ['hotel_key'] },
+  station: { grants: ['train_ticket'] },
+  airport: { grants: ['boarding_pass'] },
+};
+
+/**
+ * Quests are served one at a time, so one whose item sits behind a gate must not hold back
+ * the ones the learner could already do. Returns the problems; empty means the queue is fine.
+ */
+export function questQueueProblems(quests: readonly NpcQuest[]): string[] {
+  const problems: string[] = [];
+  let gated: string | undefined;
+  for (const quest of quests) {
+    const sources = Object.values(PLACES).filter((p) => p.grants.includes(quest.targetItemId));
+    if (sources.length === 0) problems.push(`${quest.id}: nowhere gives ${quest.targetItemId}`);
+    else if (sources.every((p) => p.requires)) gated ??= quest.id;
+    else if (gated) problems.push(`${quest.id}: open quest stuck behind gated ${gated}`);
+  }
+  return problems;
+}

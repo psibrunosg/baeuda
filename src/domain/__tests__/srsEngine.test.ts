@@ -109,3 +109,25 @@ describe('srsEngine', () => {
     expect(withUrgentAndMistakes.needsRetention).toBe(true);
   });
 });
+
+describe('buildSrsReviewPairs with unknown concepts', () => {
+  it('skips ids this version does not know instead of throwing', () => {
+    const profile = {
+      ...createInitialProfile(),
+      constellation: {
+        from_the_future: {
+          id: 'from_the_future',
+          stage: 'seed',
+          originLocation: 'cafe',
+          neededHint: false,
+          lastContactAt: '2026-11-21T12:00:00.000Z',
+        },
+      },
+    } as unknown as ReturnType<typeof createInitialProfile>;
+
+    const pairs = buildSrsReviewPairs(profile, 6);
+    expect(pairs).toHaveLength(6);
+    expect(pairs.map((p) => p.id)).not.toContain('srs_from_the_future');
+    expect(getRetentionStatus(profile).urgentConceptIds).toEqual([]);
+  });
+});

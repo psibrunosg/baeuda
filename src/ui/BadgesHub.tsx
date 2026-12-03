@@ -10,6 +10,7 @@ import {
 import { buildSrsReviewPairs } from '../domain/srsEngine';
 import type { ConceptId, LearnerProfile, SpeechKey } from '../domain/types';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
+import { trapModal } from './modalFocus';
 
 type HubTab = 'badges' | 'connect' | 'memory';
 type ActiveDeckChoice = EvaluationDeckId | 'srs_smart';
@@ -174,6 +175,7 @@ export function BadgesHub({
 
   return (
     <section
+      ref={trapModal}
       className="badges-hub-backdrop"
       role="dialog"
       aria-modal="true"
