@@ -69,6 +69,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['enormous', 'delicate', 'painting'],
     heard: ['dinosaur', 'vase', 'ancient', 'colorful', 'rare', 'lived', 'painted', 'built', 'found', 'think'],
   },
+  hotel_done: {
+    activityId: 'interior_hotel',
+    concepts: ['key', 'elevator', 'pillow', 'towel', 'check_in', 'check_out'],
+    heard: ['reservation', 'room', 'floor', 'bed'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
