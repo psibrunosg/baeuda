@@ -400,7 +400,7 @@ body,
 .cefr-pill-tag {
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(234, 88, 12, 0.14);
+  background: rgba(234, 88, 12, 0.08);
   color: var(--accent-strong);
   font-size: 12px;
   font-weight: 700;
@@ -752,7 +752,7 @@ body,
 }
 
 .curiosity-feedback.ok {
-  color: #16a34a;
+  color: #15803d;
 }
 
 .curiosity-feedback.hint {
@@ -2486,7 +2486,7 @@ button:focus-visible {
 
 .guidance-next-btn.bucket-spiral .guidance-next-bucket,
 .next-bucket-tag.bucket-spiral {
-  background: rgba(234, 88, 12, 0.12);
+  background: rgba(234, 88, 12, 0.08);
   color: var(--accent-strong);
 }
 
@@ -2760,7 +2760,7 @@ button:focus-visible {
   }
 
   .speech-subtitle-pill {
-    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 52px);
+    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 62px);
   }
 
   .world-map-return-pill {
@@ -2773,11 +2773,11 @@ button:focus-visible {
 
   /* inside a map the return pill owns the second row, so quest and subtitle move down one */
   .app-shell:has(.world-map-return-pill) .quest-pill {
-    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 52px);
+    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 62px);
   }
 
   .app-shell:has(.world-map-return-pill) .speech-subtitle-pill {
-    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 104px);
+    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 124px);
   }
 
   /* stop short of the centred 64px play button */
@@ -2945,4 +2945,30 @@ html.page-zoomed [style*='touch-action: none'] {
 
 .app-shell :is(.inventory-bag-btn, .inventory-slot, .badges-close-btn, .pill-toggle button, .top-nav .icon-btn, .curiosity-mic-btn, .curiosity-submit-btn, .curiosity-icon-btn) {
   min-width: 44px;
+}
+
+.app-shell .practice-tile {
+  min-width: 44px;
+}
+
+.app-shell :is(.badge-card.tier-locked, .avatar-swatch-card.locked) {
+  border-color: #78716c;
+}
+
+.dev-container {
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+}
+
+/* Narrowest phones: drop the immersion clock so the coin button stays visible. */
+@media (max-width: 360px) {
+  .hud-status-cluster > .hud-stat-item:first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hud-status-cluster > .hud-stat-item:first-child + *::before {
+    display: none;
+  }
 }
