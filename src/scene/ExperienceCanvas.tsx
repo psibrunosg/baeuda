@@ -50,6 +50,7 @@ const InteriorConstruction = lazy(() => import('./maps/InteriorConstruction'));
 const StationBiomeMap = lazy(() => import('./maps/StationBiomeMap'));
 const InteriorSupermarket = lazy(() => import('./maps/InteriorSupermarket'));
 const InteriorHospital = lazy(() => import('./maps/InteriorHospital'));
+const MuseumInteriorMap = lazy(() => import('./maps/MuseumInteriorMap'));
 const AirportMap = lazy(() => import('./maps/AirportMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
@@ -700,6 +701,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'interior_hospital' && (
         <Suspense fallback={null}>
           <InteriorHospital
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'museum' && (
+        <Suspense fallback={null}>
+          <MuseumInteriorMap
             visible={isMap}
             avatarStyle={props.avatarStyle}
             avatarPoseRef={avatarPoseRef}
