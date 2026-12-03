@@ -69,8 +69,15 @@ export const CavernBiomeMap = memo(function CavernBiomeMap({
   const doneRef = useRef(0);
   const voiceRef = useRef<{ token: number; handle: VoiceCaptureHandle | null }>({ token: 0, handle: null });
   const lastTapRef = useRef<{ target: CavernTarget; at: number } | null>(null);
+  const speechEndRef = useRef(0);
   const exploreRef = useRef(onExploreObject);
   exploreRef.current = onExploreObject;
+
+  /** Notes how long a line lasts, so the microphone does not take it for the learner. */
+  const speaking = (key: SpeechKey) => {
+    const line = CAVERN_AUDIO_LINES[key as keyof typeof CAVERN_AUDIO_LINES];
+    speechEndRef.current = performance.now() + line.fallbackDurationMs;
+  };
 
   const stopListening = () => {
     voiceRef.current.token += 1;
@@ -82,6 +89,7 @@ export const CavernBiomeMap = memo(function CavernBiomeMap({
   useEffect(() => {
     welcomeRef.current = window.setTimeout(() => {
       waveRef.current = 1.6;
+      speaking('cavern_welcome');
       exploreRef.current?.('cavern_welcome');
     }, WELCOME_MS);
     return () => {
@@ -100,6 +108,23 @@ export const CavernBiomeMap = memo(function CavernBiomeMap({
   useEffect(() => {
     if (!visible) stopListening();
   }, [visible]);
+
+  // Panels are HTML over a still-mounted map, and a hidden tab freezes the capture timeout: both end the attempt.
+  useEffect(() => {
+    if (!listening) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!(e.target instanceof HTMLCanvasElement)) stopListening();
+    };
+    const onHide = () => {
+      if (document.hidden) stopListening();
+    };
+    window.addEventListener('pointerdown', onPointer, true);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('pointerdown', onPointer, true);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [listening]);
 
   // keyed on the step: opening the microphone and wrong taps do not restart the wait
   useEffect(() => {
@@ -136,8 +161,14 @@ export const CavernBiomeMap = memo(function CavernBiomeMap({
       const result = voiceResult(gameRef.current, outcome);
       commit(result.state);
       if (isDone(result.state)) finish(explore);
-      else exploreRef.current?.(result.say);
+      else {
+        speaking(result.say);
+        exploreRef.current?.(result.say);
+      }
     };
+    const wait = Math.max(0, speechEndRef.current - performance.now());
+    await new Promise((resolve) => window.setTimeout(resolve, wait));
+    if (voiceRef.current.token !== token) return;
     const handle = await startVoiceCapture({
       onLevel: () => {},
       onDetected: () => hear('detected'),
@@ -172,6 +203,7 @@ export const CavernBiomeMap = memo(function CavernBiomeMap({
     else if (!isDone(previous) && isDone(result.state)) finish(explore);
     else if (result.say) {
       const [x, , z] = CAVERN_TARGETS[target].at;
+      speaking(result.say);
       explore(result.say, [x, 0.02, z]);
     }
   };
