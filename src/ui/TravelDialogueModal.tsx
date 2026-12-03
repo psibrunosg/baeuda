@@ -7,6 +7,7 @@ import {
 } from '../domain/travelDialogues';
 import type { SpeechKey } from '../domain/types';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
+import { modalFocus } from './modalFocus';
 
 function speakEnglish(text: string) {
   if (
@@ -110,6 +111,7 @@ export function TravelDialogueModal({
   return (
     <section
       className="badges-hub-backdrop"
+      ref={modalFocus}
       role="dialog"
       aria-modal="true"
       aria-label="Travel City Conversations"

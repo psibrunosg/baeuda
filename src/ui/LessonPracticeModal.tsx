@@ -9,6 +9,7 @@ import {
 } from '../domain/practiceLessons';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
 import { CoinIcon } from './CoinIcon';
+import { modalFocus } from './modalFocus';
 
 interface SpeechRecLike {
   lang: string;
@@ -265,6 +266,7 @@ export function LessonPracticeModal({
   return (
     <section
       className="badges-hub-backdrop"
+      ref={modalFocus}
       role="dialog"
       aria-modal="true"
       aria-label="Interactive English Practice"

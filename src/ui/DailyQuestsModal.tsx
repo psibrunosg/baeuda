@@ -7,6 +7,7 @@ import {
 import { PRACTICE_UNITS } from '../domain/practiceLessons';
 import type { LearnerProfile } from '../domain/types';
 import { CoinIcon } from './CoinIcon';
+import { modalFocus } from './modalFocus';
 
 interface DailyQuestsModalProps {
   profile: LearnerProfile;
@@ -32,6 +33,7 @@ export function DailyQuestsModal({
   return (
     <section
       className="badges-hub-backdrop"
+      ref={modalFocus}
       role="dialog"
       aria-modal="true"
       aria-label="Daily Quests and Learning Path"

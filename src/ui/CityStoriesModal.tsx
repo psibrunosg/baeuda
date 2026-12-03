@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CITY_STORIES, type CityStoryEpisode, type StoryChoice } from '../domain/cityStories';
 import { playRewardFanfare, playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
 import { CoinIcon } from './CoinIcon';
+import { modalFocus } from './modalFocus';
 
 function speakStoryLine(text: string, rate = 0.94) {
   if (
@@ -81,6 +82,7 @@ export function CityStoriesModal({
   return (
     <section
       className="badges-hub-backdrop"
+      ref={modalFocus}
       role="dialog"
       aria-modal="true"
       aria-label="Baeuda Neighborhood Stories"
