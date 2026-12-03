@@ -648,8 +648,14 @@ export default function App() {
     }
   }, [handleEnterCafe, handleEnterMarket, handleEnterPlaza]);
 
+  // read through a ref so opening a panel does not change the handler the 3D map holds
+  const panelOpenRef = useRef(false);
+  panelOpenRef.current = Boolean(activeView === 'badges' || activeCuriosityId || minimapOpen || practiceOpen || questsOpen || storiesOpen || travelDialogueOpen || wardrobeOpen);
+
   const handleExploreObject = useCallback(
     (key: SpeechKey) => {
+      // a passer-by never talks over a panel or over a line already playing
+      if (key.startsWith('npc_') && (panelOpenRef.current || audioPlayer.speechRef.isPlaying())) return false;
       audioPlayer.play(key);
       const itemMap: Partial<Record<SpeechKey, { id: string; toast: string }>> = {
         world_bakery_bread: { id: 'bread', toast: '🎒 +1 🥖 Fresh bread in backpack!' },

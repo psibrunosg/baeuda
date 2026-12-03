@@ -1,5 +1,6 @@
 import type { ConceptId, SpeechKey } from '../domain/types';
 import { BAKERY_AUDIO_LINES } from './speech/bakery';
+import { NPC_CHAT_AUDIO_LINES } from './speech/npcChat';
 import { BARBER_AUDIO_LINES } from './speech/barber';
 import { BOOKSHOP_AUDIO_LINES } from './speech/bookshop';
 import { PET_SHOP_AUDIO_LINES } from './speech/petShop';
@@ -1180,6 +1181,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
     { at: 1.6, viseme: null },
   ]),
   ...BAKERY_AUDIO_LINES,
+  ...NPC_CHAT_AUDIO_LINES,
   ...BOOKSHOP_AUDIO_LINES,
   ...PET_SHOP_AUDIO_LINES,
   ...POST_BANK_AUDIO_LINES,
