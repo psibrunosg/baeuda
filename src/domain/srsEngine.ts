@@ -142,6 +142,11 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   elevator: { icon: '↕️', label: 'Elevator', hint: 'It goes up and down' },
   check_in: { icon: '🛎️', label: 'Check in', hint: 'You arrive at the hotel' },
   check_out: { icon: '👋', label: 'Check out', hint: 'You leave the hotel' },
+  trail: { icon: '🥾', label: 'Trail', hint: 'A path in the hills' },
+  climb: { icon: '🧗', label: 'Climb', hint: 'Go up' },
+  view: { icon: '🏞️', label: 'View', hint: 'What you can see from a place' },
+  high: { icon: '⬆️', label: 'High', hint: 'Far above the ground' },
+  windy: { icon: '🌬️', label: 'Windy', hint: 'The air moves a lot' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

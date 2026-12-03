@@ -159,6 +159,11 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'elevator',
   'check_in',
   'check_out',
+  'trail',
+  'climb',
+  'view',
+  'high',
+  'windy',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [
