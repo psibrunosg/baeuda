@@ -44,6 +44,13 @@ Cada fase é uma issue com um PR. A ordem é por efeito visível sobre o risco.
 - O relógio da cena não mudou: os watchdogs agora somam o `dt` de cada NPC (`piAge`, `refAge`), então o semáforo continua como estava.
 - Não há mais teleporte: após dois replanejamentos o morador anda direto até o waypoint por 3 s. O teleporte escondia um erro em `findPath`, que para quem estava na rua ou na faixa começava o caminho na calçada; sem a correção, duas de seis sementes ficavam um terço do tempo travadas.
 
+Depois de juntar o hotel, a semente 5 ficou 14% do tempo travada. Duas causas antigas que o teleporte também escondia, corrigidas:
+
+- O waypoint de quina contava como alcançado a 0,5 m, antes de o próximo estar à vista (fresta entre a banca de frutas e o café).
+- A rede de direção circula em volta do waypoint na fresta entre a farmácia e o pet shop. O vigia agora mede aproximação (6 s sem chegar mais perto) e segue o caminho em linha reta, em vez de pular o waypoint.
+
+Em 16 sementes de 3 dias: tempo travado médio 0,94% (pior 1,9%), contra 0,85% (pior 2,5%) na `master`, e nenhum salto contra 265. As duas frestas continuam estreitas (0,2 a 0,4 m); alargá-las na grade seria o próximo passo.
+
 ### Fase 2: noite viva (achado 3)
 
 - Decisão de produto antes: a noite deve ser quase vazia ou ter movimento (café até 21h, pizzaria até 23h, estação até 24h)?

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cityBrains } from '../cityBrains';
 import { mulberry32 } from '../cityLifeLogic';
 import { npcBrains } from '../npcBrains';
-import { FREE, ZEBRA, findPath, kindAt } from '../npcNav';
+import { FREE, ZEBRA, kindAt } from '../npcNav';
 import { makeNpc, stepNpc, type Npc, type World } from '../npcSim';
 import { NPC_SPECS, buildTown } from '../npcTown';
 
@@ -64,18 +64,23 @@ describe('npc fixes', () => {
     expect(n.x).toBeGreaterThan(0);
   });
 
-  it('does not circle forever at the gap between the pharmacy and the pet shop', () => {
+  it('a walker circling its waypoint follows the path instead of skipping it', () => {
     const w = world();
     const n = walker(w);
-    const post = town.pois.findIndex((p) => p.id === 'post');
-    n.x = 2.5;
-    n.z = 2.1;
-    n.th = -88.2; // a state taken from a run where the walker orbited here for minutes
-    n.goal = post;
-    n.path = findPath(town.grid, n, { x: town.pois[post].sx, z: town.pois[post].sz });
-    n.pi = 1;
-    run(n, w, 20);
-    expect(n.z).toBeGreaterThan(3.5);
+    // a steering net with only biases: gentle constant turn, full speed, so it walks in circles
+    const circling = new Float32Array(18);
+    circling[0] = Math.atanh(0.2);
+    circling[9] = 3;
+    w.brains = { ...w.brains, steer: { sizes: [8, 2], w: circling } };
+    const goal = { ...n.path[n.path.length - 1] };
+    let t = 0;
+    while (n.direct <= 0 && t < 11) {
+      run(n, w, 0.5);
+      t += 0.5;
+    }
+    expect(n.direct).toBeGreaterThan(0);
+    expect(n.pi).toBe(1); // replanned from where it stands, nothing skipped
+    expect(n.path[n.path.length - 1]).toEqual(goal);
   });
 
   it('chats start on the pavement, never on a zebra', () => {
