@@ -76,6 +76,15 @@ export const POIS: readonly Poi[] = [
 export const isOpen = (p: Poi, hour: number) => (p.open[0] <= hour && hour < p.open[1]) || p.open === ALWAYS;
 export const isNightHour = (h: number) => h >= 21 || h < 6;
 
+/** Seconds of play per game hour. */
+export const SECS_PER_HOUR = 60;
+
+/** Game hour for the scene's day/night flag: the day loops 7-20h, the "night" is an evening, 19-22h, so the town stays awake. The game and the tests share it. */
+export const gameHour = (t: number, night: boolean) => {
+  const h = (t / SECS_PER_HOUR) % (night ? 3 : 13);
+  return night ? 19 + h : 7 + h;
+};
+
 /** Roads, zebra crossings and the stretches walkers may not cross (the main avenue, except on zebras). */
 export const TOWN_ROADS: RoadSpec = {
   roads: [
