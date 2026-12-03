@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cityBrains } from '../cityBrains';
 import { mulberry32 } from '../cityLifeLogic';
 import { npcBrains } from '../npcBrains';
-import { FREE, ZEBRA, kindAt } from '../npcNav';
+import { FREE, ZEBRA, findPath, kindAt } from '../npcNav';
 import { makeNpc, stepNpc, type Npc, type World } from '../npcSim';
 import { NPC_SPECS, buildTown } from '../npcTown';
 
@@ -41,7 +41,7 @@ describe('npc fixes', () => {
     expect(n.stats.unstuck).toBe(0);
   });
 
-  it('a stuck walker walks itself free instead of teleporting', () => {
+  it('a stuck walker is not teleported: it falls back to following its path', () => {
     const w = world();
     const n = walker(w, 0); // cannot move: the stuck watchdog fires
     const start = { x: n.x, z: n.z };
@@ -81,6 +81,31 @@ describe('npc fixes', () => {
     expect(n.direct).toBeGreaterThan(0);
     expect(n.pi).toBe(1); // replanned from where it stands, nothing skipped
     expect(n.path[n.path.length - 1]).toEqual(goal);
+  });
+
+  it('direct walking ends with the trip and never goes through the player', () => {
+    const w = world();
+    const n = walker(w);
+    const wp = n.path[n.pi];
+    const th = Math.atan2(wp.z - n.z, wp.x - n.x);
+    w.player = { x: n.x + Math.cos(th) * 0.4, z: n.z + Math.sin(th) * 0.4 };
+    n.direct = 3;
+    const start = { x: n.x, z: n.z };
+    run(n, w, 0.5);
+    expect(Math.hypot(n.x - start.x, n.z - start.z)).toBeLessThan(0.01);
+
+    n.state = 'idle'; // trip over with direct time left
+    n.timer = 0;
+    w.player = null;
+    run(n, w, DT);
+    expect(n.state).toBe('walk');
+    expect(n.direct).toBe(0);
+  });
+
+  it('a path that starts on a zebra starts where the walker stands', () => {
+    const from = { x: 0.2, z: -0.4 };
+    expect(kindAt(town.grid, from.x, from.z)).toBe(ZEBRA);
+    expect(findPath(town.grid, from, { x: town.pois[0].sx, z: town.pois[0].sz })[0]).toEqual(from);
   });
 
   it('chats start on the pavement, never on a zebra', () => {

@@ -148,6 +148,7 @@ function plan(n: Npc, w: World, goal: number): boolean {
   n.pi = 1;
   n.piAge = 0;
   n.wpBest = Infinity;
+  n.direct = 0;
   n.state = 'walk';
   n.refX = n.x;
   n.refZ = n.z;
@@ -322,8 +323,8 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   } else n.piAge += dt;
   if (n.piAge > 6) {
     n.stats.unstuck++;
-    n.direct = 3;
     if (!plan(n, w, n.goal)) n.state = 'idle';
+    n.direct = 3;
     return;
   }
   near.length = 0;
@@ -333,6 +334,7 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   for (const c of w.cars) if (c.active && c.speed > 0.3 && Math.abs(c.x - n.x) < 3 && Math.abs(c.z - n.z) < 3) near.push(c);
   sense(w.town.grid, n.x, n.z, n.th, near, whisk);
   const vmax = n.spec.speed * (w.rain ? 1.25 : 1);
+  if (n.direct > 0) n.th = Math.atan2(wp.z - n.z, wp.x - n.x);
   // gate: do not step onto a road or zebra unless it is safe
   const cur = kindAt(w.town.grid, n.x, n.z);
   const ahead = kindAt(w.town.grid, n.x + Math.cos(n.th) * 0.45, n.z + Math.sin(n.th) * 0.45);
@@ -348,26 +350,30 @@ export function stepNpc(n: Npc, others: readonly Npc[], w: World, dt: number): v
   n.waiting = false;
   if (n.direct > 0) {
     n.direct -= dt;
-    n.th = Math.atan2(wp.z - n.z, wp.x - n.x);
-    const m = moveSafe(w.town.grid, n, n.x + Math.cos(n.th) * vmax * dt, n.z + Math.sin(n.th) * vmax * dt);
-    n.x = m.x;
-    n.z = m.z;
-    if (m.bumped) n.stats.bumps++;
+    // no whiskers here, so wait rather than walk through the player
+    const p = w.player;
+    if (!p || toPlayer > 0.6 || (p.x - n.x) * Math.cos(n.th) + (p.z - n.z) * Math.sin(n.th) <= 0) {
+      const m = moveSafe(w.town.grid, n, n.x + Math.cos(n.th) * vmax * dt, n.z + Math.sin(n.th) * vmax * dt);
+      n.x = m.x;
+      n.z = m.z;
+      if (m.bumped) n.stats.bumps++;
+    }
   } else if (steerStep(w.brains.steer, w.town.grid, n, wp.x, wp.z, whisk, vmax, dt, buf).bumped) n.stats.bumps++;
-  // stuck watchdog: no progress for 3 s while meant to move -> replan, then hop to the next waypoint
+  // stuck watchdog: no progress for 2 s while meant to move -> replan; twice in a row -> also walk the path directly
   if (n.refAge >= 2) {
     if (Math.hypot(n.x - n.refX, n.z - n.refZ) < 0.3) {
       n.stats.stuckSeconds += 2;
       n.stuckRuns++;
       n.th += (w.rand() - 0.5) * 2.4; // shake loose from a head-on stand-off
       n.stats.replans++;
-      if (n.stuckRuns >= 2) {
+      const giveUpSteering = n.stuckRuns >= 2;
+      if (!plan(n, w, n.goal)) n.state = 'idle';
+      if (giveUpSteering) {
         // steering keeps failing here: walk the path itself for a while (no teleport, the player may be looking)
         n.direct = 3;
         n.stats.unstuck++;
         n.stuckRuns = 0;
       }
-      if (!plan(n, w, n.goal)) n.state = 'idle';
     } else n.stuckRuns = 0;
     n.refX = n.x;
     n.refZ = n.z;

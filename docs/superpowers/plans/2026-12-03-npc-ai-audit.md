@@ -49,7 +49,7 @@ Depois de juntar o hotel, a semente 5 ficou 14% do tempo travada. Duas causas an
 - O waypoint de quina contava como alcançado a 0,5 m, antes de o próximo estar à vista (fresta entre a banca de frutas e o café).
 - A rede de direção circula em volta do waypoint na fresta entre a farmácia e o pet shop. O vigia agora mede aproximação (6 s sem chegar mais perto) e segue o caminho em linha reta, em vez de pular o waypoint.
 
-Em 16 sementes de 3 dias: tempo travado médio 0,94% (pior 1,9%), contra 0,85% (pior 2,5%) na `master`, e nenhum salto contra 265. As duas frestas continuam estreitas (0,2 a 0,4 m); alargá-las na grade seria o próximo passo.
+Em 16 sementes de 3 dias: tempo travado médio 0,97% (pior 4,2%), contra 0,85% (pior 2,5%) na `master`, e nenhum salto contra 265. Andando em linha reta o morador não desvia de outros moradores; só para diante do jogador. As duas frestas continuam estreitas (0,2 a 0,4 m); alargá-las na grade seria o próximo passo.
 
 ### Fase 2: noite viva (achado 3)
 
