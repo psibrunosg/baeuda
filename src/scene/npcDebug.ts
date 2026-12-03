@@ -12,10 +12,14 @@ export function npcDebugText(npcs: readonly Npc[], w: World, limit = 5): string 
     .sort((a, b) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(b.x - from.x, b.z - from.z))
     .slice(0, limit)
     .map((n) => {
-      const top = scorePlaces(n, w)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 3)
-        .map((s) => `${id(s.k)} ${s.score.toFixed(1)}`);
+      // a visitor done with its errands has no choice left: it goes back to the car
+      const top =
+        n.visitor && n.trips >= n.maxTrips
+          ? ['back to the car']
+          : scorePlaces(n, w)
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 3)
+              .map((s) => `${id(s.k)} ${s.score.toFixed(1)}`);
       return `#${n.id} ${n.waiting ? 'wait' : n.state} ${n.path.length ? '>' : '@'} ${id(n.path.length ? n.goal : n.at)}\n   ${top.join(' · ')}`;
     });
   return [`${w.hour.toFixed(1)}h ${w.rain ? 'rain' : 'dry'}`, ...rows].join('\n');
