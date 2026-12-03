@@ -8,6 +8,7 @@
   --hairline: rgba(28, 25, 23, 0.09);
   --hairline-strong: rgba(28, 25, 23, 0.16);
   --accent-amber: #ea580c;
+  --accent-strong: #c2410c; /* 5.2:1 with white; amber alone is 3.6:1 */
   --accent-gold: #d97706;
   --accent-mint: #0f766e;
   --ink-dark: #1c1917;
@@ -115,7 +116,7 @@ body,
 }
 
 .pill-toggle button.active {
-  background: var(--accent-amber);
+  background: var(--accent-strong);
   color: #fff;
 }
 
@@ -129,7 +130,7 @@ body,
   border-radius: 999px;
   background: #fbbf24;
   color: #1f2937;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -165,7 +166,7 @@ body,
 .play-btn {
   width: 72px;
   height: 72px;
-  background: var(--accent-amber);
+  background: var(--accent-strong);
   color: #fff;
   font-size: 28px;
 }
@@ -278,7 +279,7 @@ body,
   border: none;
   border-radius: 999px;
   padding: 7px 12px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   background: rgba(15, 23, 42, 0.78);
@@ -297,7 +298,7 @@ body,
 }
 
 .dev-caption-meta {
-  font-size: 10px;
+  font-size: 12px;
   color: #94a3b8;
   margin-top: 2px;
   font-family: ui-monospace, SFMono-Regular, monospace;
@@ -327,7 +328,7 @@ body,
   color: #f8fafc;
   border-radius: 8px;
   padding: 5px 8px;
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -388,7 +389,7 @@ body,
 }
 
 .guidance-keyword {
-  color: var(--accent-amber);
+  color: var(--accent-strong);
   font-weight: 700;
 }
 
@@ -399,9 +400,9 @@ body,
 .cefr-pill-tag {
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(234, 88, 12, 0.14);
-  color: var(--accent-amber);
-  font-size: 11px;
+  background: rgba(234, 88, 12, 0.08);
+  color: var(--accent-strong);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
   flex-shrink: 0;
@@ -465,7 +466,7 @@ body,
 }
 
 .badges-hub-tabs button.active {
-  background: #ea580c;
+  background: var(--accent-strong);
   color: #ffffff;
 }
 
@@ -537,7 +538,7 @@ body,
 }
 
 .badge-card.tier-locked {
-  opacity: 0.62;
+  border-style: dashed;
   filter: grayscale(0.45);
 }
 
@@ -562,7 +563,7 @@ body,
 }
 
 .badge-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: #64748b;
 }
 
@@ -616,7 +617,7 @@ body,
 }
 
 .connect-hint {
-  font-size: 11px;
+  font-size: 12px;
   color: #64748b;
   margin-right: auto;
 }
@@ -751,11 +752,11 @@ body,
 }
 
 .curiosity-feedback.ok {
-  color: #16a34a;
+  color: #15803d;
 }
 
 .curiosity-feedback.hint {
-  color: #ea580c;
+  color: var(--accent-strong);
 }
 
 .curiosity-icon-btn {
@@ -811,7 +812,7 @@ body,
 }
 
 .curiosity-submit-btn {
-  background: #ea580c;
+  background: var(--accent-strong);
   color: #ffffff;
 }
 
@@ -857,7 +858,7 @@ body,
 }
 
 .quest-text {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.25;
 }
 
@@ -867,7 +868,7 @@ body,
   padding: 5px 10px;
   background: #16a34a;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1037,13 +1038,13 @@ body,
 }
 
 .minimap-prof {
-  font-size: 11px;
+  font-size: 12px;
   color: #475569;
 }
 
 .minimap-road {
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #78350f;
   background: #e7dac5;
@@ -1339,7 +1340,7 @@ textarea {
 }
 
 .avatar-swatch-card.locked {
-  opacity: 0.72;
+  border-style: dashed;
 }
 
 .avatar-swatch-dot {
@@ -1466,7 +1467,7 @@ textarea {
 
 .practice-done-chip {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   color: #15803d;
 }
@@ -1482,9 +1483,9 @@ textarea {
 }
 
 .practice-unit-meta {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: #ea580c;
+  color: var(--accent-strong);
 }
 
 .practice-session-header {
@@ -1546,7 +1547,7 @@ textarea {
 }
 
 .practice-npc-name {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1732,7 +1733,7 @@ textarea {
   padding: 11px 16px;
   border-radius: 14px;
   border: none;
-  background: #ea580c;
+  background: var(--accent-strong);
   color: #ffffff;
   font-size: 14px;
   font-weight: 800;
@@ -1812,7 +1813,7 @@ textarea {
 }
 
 .practice-stat-label {
-  font-size: 11px;
+  font-size: 12px;
   color: #78716c;
   font-weight: 700;
 }
@@ -1942,7 +1943,7 @@ textarea {
 }
 
 .city-path-text span {
-  font-size: 11px;
+  font-size: 12px;
   color: #57534e;
   font-weight: 700;
 }
@@ -2148,8 +2149,8 @@ textarea {
 }
 
 .hub-quick-pill.primary {
-  background: var(--accent-amber);
-  border-color: var(--accent-amber);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
   color: #ffffff;
 }
 
@@ -2382,10 +2383,10 @@ textarea {
 
 .minimap-road {
   border-radius: var(--r-4);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.78;
+  opacity: 1;
 }
 
 /* Universal Tactile Press & Accessible Focus Ring */
@@ -2475,7 +2476,7 @@ button:focus-visible {
   align-items: center;
   padding: 1px 7px;
   border-radius: var(--r-4);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -2485,8 +2486,8 @@ button:focus-visible {
 
 .guidance-next-btn.bucket-spiral .guidance-next-bucket,
 .next-bucket-tag.bucket-spiral {
-  background: rgba(234, 88, 12, 0.12);
-  color: var(--accent-amber);
+  background: rgba(234, 88, 12, 0.08);
+  color: var(--accent-strong);
 }
 
 .guidance-next-btn.bucket-retention .guidance-next-bucket,
@@ -2537,7 +2538,7 @@ button:focus-visible {
 }
 
 .next-cefr-tag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--ink-muted);
 }
@@ -2561,7 +2562,7 @@ button:focus-visible {
   padding: 0 14px;
   border-radius: var(--r-3);
   border: none;
-  background: var(--accent-amber);
+  background: var(--accent-strong);
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -2759,7 +2760,7 @@ button:focus-visible {
   }
 
   .speech-subtitle-pill {
-    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 52px);
+    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 62px);
   }
 
   .world-map-return-pill {
@@ -2772,11 +2773,11 @@ button:focus-visible {
 
   /* inside a map the return pill owns the second row, so quest and subtitle move down one */
   .app-shell:has(.world-map-return-pill) .quest-pill {
-    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 52px);
+    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 62px);
   }
 
   .app-shell:has(.world-map-return-pill) .speech-subtitle-pill {
-    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 104px);
+    top: calc(var(--hud-top) + var(--hud-ctl) + 12px + 124px);
   }
 
   /* stop short of the centred 64px play button */
@@ -2823,7 +2824,7 @@ button:focus-visible {
 .hub-quick-pill {
   min-width: 0;
   height: auto;
-  min-height: 40px;
+  min-height: 44px;
 }
 
 @media (min-width: 440px) {
@@ -2923,4 +2924,51 @@ button:focus-visible {
 /* While zoomed, let pinch and drag over the scene reach the page (see ui/pageZoom.ts). */
 html.page-zoomed [style*='touch-action: none'] {
   touch-action: auto !important;
+}
+
+/* Touch targets: nothing the learner taps is under 44px. */
+:root {
+  --hud-ctl: clamp(44px, 6vw, 48px);
+}
+
+.badge-card.tier-locked > :first-child {
+  filter: grayscale(1);
+}
+
+.guidance-pill-dark .guidance-keyword {
+  color: #fdba74;
+}
+
+:where(.app-shell button, .app-shell input) {
+  min-height: 44px;
+}
+
+.app-shell :is(.inventory-bag-btn, .inventory-slot, .badges-close-btn, .pill-toggle button, .top-nav .icon-btn, .curiosity-mic-btn, .curiosity-submit-btn, .curiosity-icon-btn) {
+  min-width: 44px;
+}
+
+.app-shell .practice-tile {
+  min-width: 44px;
+}
+
+.app-shell :is(.badge-card.tier-locked, .avatar-swatch-card.locked) {
+  border-color: #78716c;
+}
+
+.dev-container {
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+}
+
+/* Narrowest phones: drop the immersion clock so the coin button stays visible. */
+@media (max-width: 360px) {
+  .hud-status-cluster > .hud-stat-item:first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hud-status-cluster > .hud-stat-item:first-child + *::before {
+    display: none;
+  }
 }
