@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   canDeliverQuest,
   INVENTORY_CATALOG,
@@ -21,6 +22,8 @@ export function InventoryQuestBar({
   onInspectEmptyBag,
 }: InventoryQuestBarProps) {
   const readyToDeliver = canDeliverQuest(activeQuest, inventoryIds);
+  const [open, setOpen] = useState(false);
+  const expanded = open && inventoryIds.length > 0;
 
   return (
     <>
@@ -50,19 +53,21 @@ export function InventoryQuestBar({
         </div>
       )}
 
-      <div className="inventory-bar" aria-label="Inventory">
+      <div className={`inventory-bar ${expanded ? 'open' : ''}`} aria-label="Inventory">
         <button
           type="button"
           className="inventory-bag-btn"
           aria-label="Backpack"
+          aria-expanded={expanded}
           onClick={() => {
             if (inventoryIds.length === 0) onInspectEmptyBag?.();
+            else setOpen((prev) => !prev);
           }}
         >
           🎒
         </button>
         {inventoryIds.length === 0 ? (
-          <span className="inventory-empty">· · ·</span>
+          <span className="inventory-empty">Empty</span>
         ) : (
           inventoryIds.map((id) => {
             const item = INVENTORY_CATALOG[id];
@@ -76,7 +81,8 @@ export function InventoryQuestBar({
                 title={item.label}
                 onClick={() => onPlayAudio(item.speechKey)}
               >
-                {item.icon}
+                <span aria-hidden="true">{item.icon}</span>
+                {expanded && <span className="inventory-name">{item.label}</span>}
               </button>
             );
           })
