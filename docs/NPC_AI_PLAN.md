@@ -49,6 +49,8 @@ Cada etapa cabe em um PR e começa pelo teste que falha.
 
 **Situação:** 1 e 2 feitas. A noite virou um começo de noite (19h–22h em repetição): 66% na rua na simulação, em vez de 4%. A meta de 30–50% foi trocada porque o dia fica em 74% e a faixa escolhida mantém a cidade um pouco mais calma. Visitas a lojas fechadas ficaram em no máximo 0,7% (8 sementes, três climas): a estimativa de chegada conta o desvio do caminho e quem chega a um local já fechado vai embora. Os testes de rotina antigos continuam num dia de 24 h, como teste do motor; os climas do jogo ficam em `npcAtmosphere.test.ts`. A 3 está no PR 85, que tem sua própria auditoria em `docs/superpowers/plans/`.
 
+A 4 está feita: quem para para conversar diz o destino real ou cumprimenta conforme a hora, com legenda, áudio e um balão marcando quem fala.
+
 A 5 está feita: `placeUtility` (em `npcTown.ts`) escolhe o destino direto, com sorteio softmax. Dois pesos mudaram para manter o comportamento: casa (base 0,9 e +1,0 depois das 19h) e distância (2,4). Média de 6 sementes, antes → depois: visitas por hora 1,61 → 1,56 (dia), 1,55 → 1,53 (chuva), 1,17 → 1,30 (noite); na rua 73% → 72%, 65% → 66%, 66% → 72%.
 
 A 6 está feita: com `?dev=1`, um painel mostra os cinco moradores mais próximos, o que fazem e as três melhores opções de cada um; saíram `World.crosser`, os `void` sem uso e `CELL_SIZE`.
