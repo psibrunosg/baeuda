@@ -35,7 +35,12 @@ Build: `three-vendor` 328 kB, `index` 126 kB, `react-vendor` 70 kB, `city-shops`
 - Celular intermediário: 30 FPS estáveis (33 ms). Notebook com GPU integrada: 30 FPS no mínimo, 60 como meta.
 - Por mapa: até 200 chamadas de desenho e 300 mil triângulos por quadro.
 
-## 4. Plano, em ordem
+## 4. Estado
+
+- **Item 0 (feito):** `?dev=1` mostra fps, ms, p95, chamadas, triângulos, nível e dpr. `?quality=0|1|2` fixa o nível para comparar. Falta a linha de base em build de produção e celular.
+- **Item 1 (feito):** abaixo de 30 fps desce um nível, acima de 55 sobe; depois de 4 trocas fica parado. Nível 0: dpr até 1,5, MSAA 4, sombra 2048. Nível 1: dpr 1, sem MSAA. Nível 2: dpr 0,75, sombra 1024. Ganho em aparelho real ainda não medido.
+
+## 5. Plano, em ordem
 
 Cada item é um PR, medido antes e depois na mesma cena, 3 vezes. Se não melhorar, reverter.
 
