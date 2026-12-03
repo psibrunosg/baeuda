@@ -53,6 +53,8 @@ A 4 está feita: quem para para conversar diz o destino real ou cumprimenta conf
 
 A 5 está feita: `placeUtility` (em `npcTown.ts`) escolhe o destino direto, com sorteio softmax. Dois pesos mudaram para manter o comportamento: casa (base 0,9 e +1,0 depois das 19h) e distância (2,4). Média de 6 sementes, antes → depois: visitas por hora 1,61 → 1,56 (dia), 1,55 → 1,53 (chuva), 1,17 → 1,30 (noite); na rua 73% → 72%, 65% → 66%, 66% → 72%.
 
+A 6 está feita: com `?dev=1`, um painel mostra os cinco moradores mais próximos, o que fazem e as três melhores opções de cada um; saíram `World.crosser`, os `void` sem uso e `CELL_SIZE`.
+
 Ordem: 1 → 2 e 3 → 4. A 5 é independente, mas mexe nos mesmos arquivos, então um PR por vez.
 
 ## Decisões para o dono do projeto

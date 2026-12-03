@@ -11,7 +11,7 @@ const DT = 1 / 30;
 
 function world(): World {
   const b = cityBrains();
-  return { town, brains: npcBrains(), crosser: b.crosser, critter: b.critter, cars: [], player: null, t: 0, hour: 10, rain: false, rand: mulberry32(1) };
+  return { town, brains: npcBrains(), critter: b.critter, cars: [], player: null, t: 0, hour: 10, rain: false, rand: mulberry32(1) };
 }
 
 function run(n: Npc, w: World, secs: number) {

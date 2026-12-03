@@ -18,7 +18,7 @@ import {
   type Walker,
 } from './cityLifeLogic';
 import { npcBrains } from './npcBrains';
-import { CELL, BLOCK, NX, NZ, findPath, ix, iz, moveSafe, solidAt, type Vec2 } from './npcNav';
+import { CELL, BLOCK, NX, NZ, findPath, moveSafe, solidAt, type Vec2 } from './npcNav';
 import { SECS_PER_HOUR, intentOf, makeNpc, makePet, stepCat, stepDog, stepNpc, nearestCar, type CatMind, type Intent, type Npc, type Pet, type World } from './npcSim';
 import { KIND, POIS, buildTown, gameHour, isNightHour, isOpen, NPC_SPECS } from './npcTown';
 
@@ -172,7 +172,6 @@ export function autonomousMind(nWalkers = NPC_SPECS.length): Mind {
   const world: World = {
     town,
     brains: npcBrains(),
-    crosser: b.crosser,
     critter: b.critter,
     cars: [],
     player: null,
@@ -302,8 +301,6 @@ export function runSim(mind: Mind, { days = 3, dt = 1 / 30, seed = 77, atmospher
   const occ = new Float64Array(BX * BZ);
 
   const binOf = (x: number, z: number) => Math.max(0, Math.min(BZ - 1, Math.floor((z - -11.6) / BIN))) * BX + Math.max(0, Math.min(BX - 1, Math.floor((x - -18) / BIN)));
-  void ix;
-  void iz;
 
   const ref = mind.walkers.map(() => ({ x: 1e9, z: 1e9, t: 0, moving: true }));
   const dwell = mind.walkers.map(() => ({ poi: -1, since: 0, counted: false, seq: [] as number[] }));

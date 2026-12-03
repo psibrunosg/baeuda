@@ -82,7 +82,7 @@ describe('car park visitors', () => {
   it('step out of the car, visit a place that is open, and walk back to the car', () => {
     const town = buildTown();
     const b = cityBrains();
-    const w: World = { town, brains: npcBrains(), crosser: b.crosser, critter: b.critter, cars: [], player: null, t: 0, hour: 10, rain: false, rand: mulberry32(9) };
+    const w: World = { town, brains: npcBrains(), critter: b.critter, cars: [], player: null, t: 0, hour: 10, rain: false, rand: mulberry32(9) };
     for (let bay = 0; bay < 6; bay++) {
       const v = makeVisitor(bay, town);
       expect(v.state).toBe('gone');

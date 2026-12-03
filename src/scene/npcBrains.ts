@@ -1,7 +1,6 @@
 import { evolve, forward, type Net } from './brain';
 import { mulberry32 } from './cityLifeLogic';
 import {
-  CELL,
   FREE,
   NX,
   NZ,
@@ -180,7 +179,6 @@ export const NPC_BRAIN_SPECS: Record<keyof NpcBrains, { sizes: readonly number[]
 };
 
 let cache: NpcBrains | null = null;
-export const CELL_SIZE = CELL;
 
 /** Loads npcBrains.json; trains on the spot only if a shape changed (slow: run `npm run train:npc`). */
 export function npcBrains(): NpcBrains {
