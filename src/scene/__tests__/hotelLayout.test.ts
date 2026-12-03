@@ -83,6 +83,11 @@ describe('hotel interior', () => {
     expect(Object.keys(HOTEL_TARGETS).sort()).toEqual([...new Set(STAY_STEPS.map((s) => s.target))].sort());
   });
 
+  it('registers the bounds and spawn these tests walk', () => {
+    expect(WORLD_MAP_REGISTRY.hotel.bounds).toEqual(HOTEL_BOUNDS);
+    expect(WORLD_MAP_REGISTRY.hotel.defaultSpawn).toEqual(HOTEL_SPAWN);
+  });
+
   it('keeps every hit box inside the hotel and apart from the others', () => {
     const boxes = spots.map(([id, s]) => [id, hitBox(s)] as const);
     for (const [id, box] of boxes) {

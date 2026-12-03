@@ -67,7 +67,7 @@ export const HOTEL_AUDIO_LINES: Record<HotelSpeechKey, SpeechLine> = {
   hotel_ask_suitcase: line('hotel_ask_suitcase', 'Very nice! Now open your suitcase.', 2800),
   hotel_ask_pillow: line('hotel_ask_pillow', 'Look at your bed. Touch the soft pillow.', 3000),
   hotel_ask_phone: line('hotel_ask_phone', 'Do you need a towel? Use the phone, please.', 3300),
-  hotel_ask_towel: line('hotel_ask_towel', 'Can I have a towel, please? Of course! Take your towel.', 4300),
+  hotel_ask_towel: line('hotel_ask_towel', 'You say: Can I have a towel, please? Of course! Take your towel.', 4900),
   hotel_ask_checkout: line('hotel_ask_checkout', 'Good morning! It is time to check out. Come to the desk.', 4000),
   hotel_done: line('hotel_done', 'Your check out is done. Thank you for staying!', 3400),
   hotel_that_bell: line('hotel_that_bell', 'That is the bell.', 2000),
