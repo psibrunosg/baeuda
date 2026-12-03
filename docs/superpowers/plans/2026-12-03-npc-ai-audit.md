@@ -39,6 +39,11 @@ Cada fase é uma issue com um PR. A ordem é por efeito visível sobre o risco.
 - Conversa: só começar em célula `FREE`.
 - Teste: salto de `t` sem pulo de waypoint; nenhum deslocamento acima de 1 m num passo com o jogador ao lado; nenhuma conversa em `ROAD` ou `ZEBRA`.
 
+**Feita (2026-12-03).** Duas diferenças em relação ao plano:
+
+- O relógio da cena não mudou: os watchdogs agora somam o `dt` de cada NPC (`piAge`, `refAge`), então o semáforo continua como estava.
+- Não há mais teleporte: após dois replanejamentos o morador anda direto até o waypoint por 3 s. O teleporte escondia um erro em `findPath`, que para quem estava na rua ou na faixa começava o caminho na calçada; sem a correção, duas de seis sementes ficavam um terço do tempo travadas.
+
 ### Fase 2: noite viva (achado 3)
 
 - Decisão de produto antes: a noite deve ser quase vazia ou ter movimento (café até 21h, pizzaria até 23h, estação até 24h)?

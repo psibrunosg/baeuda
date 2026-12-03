@@ -229,7 +229,8 @@ function lineFree(g: NavGrid, a: Vec2, b: Vec2): boolean {
 
 /** A* over the grid (roads cost 5x, blocked cells never), then string-pulled. Empty array = no path. */
 export function findPath(g: NavGrid, from: Vec2, to: Vec2): Vec2[] {
-  const s0 = snapToFree(g, from.x, from.z, 1.2) ?? from;
+  // start where the walker stands, road and zebra included: snapping to the pavement left a path it could not follow
+  const s0 = blockedAt(g, from.x, from.z) ? (snapToFree(g, from.x, from.z, 1.2) ?? from) : from;
   const si = ix(s0.x);
   const sj = iz(s0.z);
   const ti = ix(to.x);
