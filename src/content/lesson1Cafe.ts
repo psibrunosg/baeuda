@@ -247,6 +247,20 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   headache: { id: 'headache', color: '#f97316', position3D: [0.6, -5.0, 0.2], iconSymbol: '🤕' },
   hurt: { id: 'hurt', color: '#dc2626', position3D: [0.9, -5.0, 0.2], iconSymbol: '😣' },
   should: { id: 'should', color: '#38bdf8', position3D: [1.2, -5.0, 0.2], iconSymbol: '👉' },
+  // Museum visit (two more bottom rows)
+  dinosaur: { id: 'dinosaur', color: '#84cc16', position3D: [-1.2, -5.35, 0.2], iconSymbol: '🦕' },
+  painting: { id: 'painting', color: '#f59e0b', position3D: [-0.9, -5.35, 0.2], iconSymbol: '🖼️' },
+  vase: { id: 'vase', color: '#c2653a', position3D: [-0.6, -5.35, 0.2], iconSymbol: '🏺' },
+  ancient: { id: 'ancient', color: '#a8a29e', position3D: [-0.3, -5.35, 0.2], iconSymbol: '⌛' },
+  enormous: { id: 'enormous', color: '#64748b', position3D: [0.0, -5.35, 0.2], iconSymbol: '🐘' },
+  delicate: { id: 'delicate', color: '#f9a8d4', position3D: [0.3, -5.35, 0.2], iconSymbol: '🪶' },
+  colorful: { id: 'colorful', color: '#38bdf8', position3D: [0.6, -5.35, 0.2], iconSymbol: '🌈' },
+  rare: { id: 'rare', color: '#a78bfa', position3D: [0.9, -5.35, 0.2], iconSymbol: '💎' },
+  lived: { id: 'lived', color: '#22c55e', position3D: [1.2, -5.35, 0.2], iconSymbol: '🌿' },
+  painted: { id: 'painted', color: '#ec4899', position3D: [-1.2, -5.7, 0.2], iconSymbol: '🎨' },
+  built: { id: 'built', color: '#d6d3d1', position3D: [-0.9, -5.7, 0.2], iconSymbol: '🏰' },
+  found: { id: 'found', color: '#fbbf24', position3D: [-0.6, -5.7, 0.2], iconSymbol: '🔎' },
+  think: { id: 'think', color: '#bae6fd', position3D: [-0.3, -5.7, 0.2], iconSymbol: '💭' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

@@ -137,6 +137,19 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'headache',
   'hurt',
   'should',
+  'dinosaur',
+  'painting',
+  'vase',
+  'ancient',
+  'enormous',
+  'delicate',
+  'colorful',
+  'rare',
+  'lived',
+  'painted',
+  'built',
+  'found',
+  'think',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [
