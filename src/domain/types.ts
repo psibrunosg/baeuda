@@ -1,4 +1,5 @@
 import type { BakerySpeechKey } from '../content/speech/bakery';
+import type { NpcChatSpeechKey } from '../content/speech/npcChat';
 import type { BarberSpeechKey } from '../content/speech/barber';
 import type { SchoolSpeechKey } from '../content/speech/school';
 import type { FamilyHomeSpeechKey } from '../content/speech/familyHome';
@@ -579,6 +580,7 @@ export type SpeechKey =
   | 'cafe_guest_book'
   | 'cafe_door_welcome'
   | BakerySpeechKey
+  | NpcChatSpeechKey
   | BookshopSpeechKey
   | PetShopSpeechKey
   | PostBankSpeechKey

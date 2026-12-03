@@ -1054,7 +1054,7 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onTriggerAudio={handleShopAudio}
       />
 
-      <CityLife obstacles={OBSTACLE_AABBS} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} />
+      <CityLife obstacles={OBSTACLE_AABBS} avatarPoseRef={avatarPoseRef} weather={weather} timeOfDay={timeOfDay} onNpcSay={onExploreObject} />
 
       {/* Café da Esquina — tactile artisan diorama hero */}
       <group position={[0, 0.06, -3.6]}>

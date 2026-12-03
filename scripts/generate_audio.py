@@ -23,6 +23,7 @@ VOICES = [
     (r"plaza_", "am_puck"),
     (r"quest_mechanic_", "am_puck"),
     (r"bakery_", "am_fenrir"),
+    (r"npc_", "am_adam"),
     (r"barber_", "am_puck"),
     (r"school_", "af_aoede"),
     (r"bookshop_(?!word_)", "af_kore"),
