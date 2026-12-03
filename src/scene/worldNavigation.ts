@@ -94,6 +94,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'hotel',
   'station',
   'airport',
+  'mountain',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -359,6 +360,7 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     cameraTargetOffset: [0, 0.35, -0.35],
     shadowFrustum: { left: -16, right: 16, top: 14, bottom: -14, far: 40 },
     contactShadowScale: 28,
+    portraitPullback: 0.9,
   },
   cavern: {
     id: 'cavern',

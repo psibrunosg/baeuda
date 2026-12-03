@@ -12,6 +12,7 @@ import type { TireShopSpeechKey } from '../content/speech/tireShop';
 import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
 import type { AirportSpeechKey } from '../content/speech/airport';
+import type { MountainSpeechKey } from '../content/speech/mountain';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
@@ -124,6 +125,11 @@ export type ConceptId =
   | 'gate'
   | 'delayed'
   | 'customs'
+  | 'trail'
+  | 'climb'
+  | 'view'
+  | 'high'
+  | 'windy'
   | 'fever'
   | 'head'
   | 'cough'
@@ -590,6 +596,7 @@ export type SpeechKey =
   | ConstructionSpeechKey
   | StationSpeechKey
   | AirportSpeechKey
+  | MountainSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
