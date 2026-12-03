@@ -120,6 +120,15 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   headache: { icon: '🤕', label: 'Headache', hint: 'Your head hurts' },
   hurt: { icon: '😣', label: 'Hurt', hint: 'It gives you pain' },
   should: { icon: '👉', label: 'Should', hint: 'A piece of advice' },
+  reservation: { icon: '📋', label: 'Reservation', hint: 'A room saved for you' },
+  key: { icon: '🔑', label: 'Key', hint: 'It opens your door' },
+  room: { icon: '🚪', label: 'Room', hint: 'Your space in the hotel' },
+  pillow: { icon: '💤', label: 'Pillow', hint: 'Your head goes on it' },
+  towel: { icon: '🛁', label: 'Towel', hint: 'You dry yourself with it' },
+  floor: { icon: '🔢', label: 'Floor', hint: 'First, second, third...' },
+  elevator: { icon: '↕️', label: 'Elevator', hint: 'It goes up and down' },
+  check_in: { icon: '🛎️', label: 'Check in', hint: 'You arrive at the hotel' },
+  check_out: { icon: '👋', label: 'Check out', hint: 'You leave the hotel' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

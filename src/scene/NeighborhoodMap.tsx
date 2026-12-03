@@ -25,6 +25,8 @@ import {
 import { SupermarketTownGate } from './SupermarketFacade';
 import { HOSPITAL_TOWN_BUILDING, HOSPITAL_TOWN_DOOR } from './hospitalLayout';
 import { HospitalTownGate } from './HospitalFacade';
+import { HOTEL_TOWN_BUILDING, HOTEL_TOWN_DOOR } from './hotelLayout';
+import { HotelTownGate } from './HotelFacade';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -985,6 +987,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('interior_hospital')}
+        />
+      )}
+      <HotelTownGate position={[HOTEL_TOWN_BUILDING[0], 0.06, HOTEL_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...HOTEL_TOWN_DOOR}
+          color="#fbbf24"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('hotel')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />

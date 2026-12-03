@@ -670,6 +670,7 @@ export default function App() {
         station_done: { id: 'train_ticket', toast: '🎒 +1 🎫 Train ticket in backpack!' },
         supermarket_done: { id: 'shopping_bag', toast: '🎒 +1 🛍️ Shopping bag in backpack!' },
         hospital_done: { id: 'thermometer', toast: '🎒 +1 🌡️ Thermometer in backpack!' },
+        hotel_done: { id: 'hotel_key', toast: '🎒 +1 🔑 Hotel key in backpack!' },
         airport_done: { id: 'boarding_pass', toast: '🎒 +1 🎟️ Boarding pass in backpack!' },
       };
       const pickup = itemMap[key];
@@ -996,6 +997,8 @@ export default function App() {
                   ? 'supermarket_task'
                 : activeView === 'map' && currentMapId === 'interior_hospital'
                   ? 'hospital_task'
+                : activeView === 'map' && currentMapId === 'hotel'
+                  ? 'hotel_task'
                 : activeView === 'map' && currentMapId === 'airport'
                   ? 'airport_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'

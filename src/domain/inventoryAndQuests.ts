@@ -33,6 +33,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   train_ticket: { id: 'train_ticket', icon: '🎫', label: 'Train ticket', speechKey: 'station_word_ticket' },
   shopping_bag: { id: 'shopping_bag', icon: '🛍️', label: 'Shopping bag', speechKey: 'supermarket_word_bag' },
   thermometer: { id: 'thermometer', icon: '🌡️', label: 'Thermometer', speechKey: 'hospital_word_thermometer' },
+  hotel_key: { id: 'hotel_key', icon: '🔑', label: 'Hotel key', speechKey: 'hotel_word_key' },
   boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
 };
 

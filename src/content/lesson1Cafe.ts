@@ -247,6 +247,16 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   headache: { id: 'headache', color: '#f97316', position3D: [0.6, -5.0, 0.2], iconSymbol: '🤕' },
   hurt: { id: 'hurt', color: '#dc2626', position3D: [0.9, -5.0, 0.2], iconSymbol: '😣' },
   should: { id: 'should', color: '#38bdf8', position3D: [1.2, -5.0, 0.2], iconSymbol: '👉' },
+  // Hotel task (thirteenth bottom row)
+  reservation: { id: 'reservation', color: '#38bdf8', position3D: [-1.2, -5.35, 0.2], iconSymbol: '📋' },
+  key: { id: 'key', color: '#eab308', position3D: [-0.9, -5.35, 0.2], iconSymbol: '🔑' },
+  room: { id: 'room', color: '#a16207', position3D: [-0.6, -5.35, 0.2], iconSymbol: '🚪' },
+  pillow: { id: 'pillow', color: '#e2e8f0', position3D: [-0.3, -5.35, 0.2], iconSymbol: '💤' },
+  towel: { id: 'towel', color: '#7dd3fc', position3D: [0.0, -5.35, 0.2], iconSymbol: '🛁' },
+  floor: { id: 'floor', color: '#a3a3a3', position3D: [0.3, -5.35, 0.2], iconSymbol: '🔢' },
+  elevator: { id: 'elevator', color: '#c9a24b', position3D: [0.6, -5.35, 0.2], iconSymbol: '↕️' },
+  check_in: { id: 'check_in', color: '#4ade80', position3D: [0.9, -5.35, 0.2], iconSymbol: '🛎️' },
+  check_out: { id: 'check_out', color: '#fb923c', position3D: [1.2, -5.35, 0.2], iconSymbol: '👋' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
