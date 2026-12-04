@@ -30,6 +30,7 @@ const NO_PLANT_RECTS: ReadonlyArray<readonly [number, number, number, number]> =
   [-13.0, -10.6, 9.6, 11.6], // school door and forecourt
   [-17.7, -15.2, 4.4, 5.4], // museum door and forecourt
   [-10.2, -7.6, 9.8, 11.2], // hotel door and forecourt
+  [-3.2, -1.2, -11.2, -9.2], // trail arch to Misty Peak
 ];
 
 export function isPlantable(x: number, z: number, obstacles: readonly Aabb[]): boolean {

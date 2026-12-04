@@ -7,6 +7,8 @@ import { getCafeGeometries } from './cafeGeometries';
 import { getCafeTextures } from './cafeTextures';
 import { MapVisibleRefContext, useMapVisibleRef } from './mapVisibility';
 import { PortalTrigger } from './PortalTrigger';
+import { MOUNTAIN_TOWN_DOOR } from './mountainLayout';
+import { MountainTownGate } from './mountainProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -984,6 +986,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('hotel')}
+        />
+      )}
+      {/* North park: the foot of the trail up to Misty Peak */}
+      <MountainTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...MOUNTAIN_TOWN_DOOR}
+          color="#84cc16"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('mountain')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />

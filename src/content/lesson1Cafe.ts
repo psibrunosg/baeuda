@@ -271,6 +271,12 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   elevator: { id: 'elevator', color: '#c9a24b', position3D: [0.6, -6.05, 0.2], iconSymbol: '↕️' },
   check_in: { id: 'check_in', color: '#4ade80', position3D: [0.9, -6.05, 0.2], iconSymbol: '🛎️' },
   check_out: { id: 'check_out', color: '#fb923c', position3D: [1.2, -6.05, 0.2], iconSymbol: '👋' },
+  // Mountain trail (one more bottom row)
+  trail: { id: 'trail', color: '#a16207', position3D: [-1.2, -6.4, 0.2], iconSymbol: '🥾' },
+  climb: { id: 'climb', color: '#f97316', position3D: [-0.9, -6.4, 0.2], iconSymbol: '🧗' },
+  view: { id: 'view', color: '#38bdf8', position3D: [-0.6, -6.4, 0.2], iconSymbol: '🏞️' },
+  high: { id: 'high', color: '#a78bfa', position3D: [-0.3, -6.4, 0.2], iconSymbol: '⬆️' },
+  windy: { id: 'windy', color: '#bae6fd', position3D: [0.0, -6.4, 0.2], iconSymbol: '🌬️' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
