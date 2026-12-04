@@ -116,8 +116,9 @@ export const INTERIOR_TASKS: Partial<
   },
   orchard_done: {
     activityId: 'map_orchard_valley',
-    concepts: ['basket', 'ripe', 'sour', 'juicy', 'spring'],
-    heard: ['harvest', 'autumn', 'pick'],
+    // one apple tree and the colour "orange" give those two away, so ripe and juicy are only heard
+    concepts: ['basket', 'sour', 'spring'],
+    heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
 };
 

@@ -89,8 +89,11 @@ describe('orchardVisit', () => {
 
   it('records the orchard words, each with a line that says it', () => {
     const { concepts, heard = [] } = INTERIOR_TASKS.orchard_done!;
-    expect(concepts).toEqual(['basket', 'ripe', 'sour', 'juicy', 'spring']);
-    expect(heard).toEqual(['harvest', 'autumn', 'pick']);
+    expect(concepts).toEqual(['basket', 'sour', 'spring']);
+    expect(heard).toEqual(['harvest', 'ripe', 'juicy', 'autumn', 'pick']);
+    const mission = [...ORCHARD_STEPS.map((s) => s.say), 'orchard_done' as const];
+    const spoken = mission.map((key) => ORCHARD_AUDIO_LINES[key].phrase).join(' ').toLowerCase();
+    for (const id of [...concepts, ...heard]) expect(spoken).toContain(id);
     for (const id of WORDS) expect(CONCEPT_AUDIO_KEY[id]).toBe(`orchard_word_${id}`);
   });
 
