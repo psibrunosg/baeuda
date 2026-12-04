@@ -38,6 +38,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   crystal: { id: 'crystal', icon: '💎', label: 'Crystal', speechKey: 'cavern_word_crystal' },
   boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
   trail_badge: { id: 'trail_badge', icon: '🏅', label: 'Trail badge', speechKey: 'mountain_word_badge' },
+  seashell: { id: 'seashell', icon: '🐚', label: 'Seashell', speechKey: 'lighthouse_word_shell' },
 };
 
 export interface NpcQuest {

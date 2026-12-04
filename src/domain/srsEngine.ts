@@ -160,6 +160,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   inside: { icon: '📥', label: 'Inside', hint: 'In something' },
   across: { icon: '🌉', label: 'Across', hint: 'On the other side' },
   echo: { icon: '🗣️', label: 'Echo', hint: 'A sound that comes back' },
+  island: { icon: '🏝️', label: 'Island', hint: 'Land with water all around' },
+  boat: { icon: '⛵', label: 'Boat', hint: 'It goes on the water' },
+  lighthouse: { icon: '🗼', label: 'Lighthouse', hint: 'A tall light by the sea' },
+  wave: { icon: '🌊', label: 'Wave', hint: 'The sea goes up and down' },
+  sand: { icon: '🏖️', label: 'Sand', hint: 'It is on the beach' },
+  safe: { icon: '🛟', label: 'Safe', hint: 'Nothing bad can happen' },
+  far: { icon: '🔭', label: 'Far', hint: 'A long way from here' },
+  near: { icon: '📍', label: 'Near', hint: 'Close to here' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

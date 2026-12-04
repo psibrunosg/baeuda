@@ -10,6 +10,7 @@ import { TECH_SHOP_AUDIO_LINES } from './speech/techShop';
 import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
+import { LIGHTHOUSE_AUDIO_LINES } from './speech/lighthouse';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
@@ -1192,6 +1193,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...TIRE_SHOP_AUDIO_LINES,
   ...CONSTRUCTION_AUDIO_LINES,
   ...STATION_AUDIO_LINES,
+  ...LIGHTHOUSE_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
   ...MOUNTAIN_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
@@ -1362,4 +1364,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   inside: 'cavern_word_inside',
   across: 'cavern_word_across',
   echo: 'cavern_word_echo',
+  island: 'lighthouse_word_island',
+  boat: 'lighthouse_word_boat',
+  lighthouse: 'lighthouse_word_lighthouse',
+  wave: 'lighthouse_word_wave',
+  sand: 'lighthouse_word_sand',
+  safe: 'lighthouse_word_safe',
+  far: 'lighthouse_word_far',
+  near: 'lighthouse_word_near',
 };

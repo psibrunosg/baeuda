@@ -177,6 +177,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'inside',
   'across',
   'echo',
+  'island',
+  'boat',
+  'lighthouse',
+  'wave',
+  'sand',
+  'safe',
+  'far',
+  'near',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [
@@ -222,6 +230,8 @@ export const ALL_CONSTELLATION_EDGES: readonly ConstellationEdge[] = [
   { from: 'music', to: 'fast', kind: 'situational' },
   { from: 'music', to: 'slow', kind: 'situational' },
   { from: 'fast', to: 'slow', kind: 'contrast' },
+  // Lighthouse Island
+  { from: 'far', to: 'near', kind: 'contrast' },
 ] as const;
 
 export const STAGE_RANK: Record<AcquisitionStage, number> = {

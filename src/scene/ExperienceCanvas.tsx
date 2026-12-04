@@ -51,6 +51,7 @@ const InteriorTechShop = lazy(() => import('./maps/InteriorTechShop'));
 const InteriorTireShop = lazy(() => import('./maps/InteriorTireShop'));
 const InteriorConstruction = lazy(() => import('./maps/InteriorConstruction'));
 const StationBiomeMap = lazy(() => import('./maps/StationBiomeMap'));
+const BeachIslandMap = lazy(() => import('./maps/BeachIslandMap'));
 const InteriorSupermarket = lazy(() => import('./maps/InteriorSupermarket'));
 const InteriorHospital = lazy(() => import('./maps/InteriorHospital'));
 const MuseumInteriorMap = lazy(() => import('./maps/MuseumInteriorMap'));
@@ -773,6 +774,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'station' && (
         <Suspense fallback={null}>
           <StationBiomeMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'beach_island' && (
+        <Suspense fallback={null}>
+          <BeachIslandMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}
