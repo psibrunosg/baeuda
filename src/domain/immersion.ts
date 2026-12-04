@@ -58,6 +58,7 @@ export type GuidanceContext =
   | 'airport_task'
   | 'mountain_task'
   | 'eco_park_task'
+  | 'campsite_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -647,6 +648,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'ranger', highlight: true },
       { text: ' asks for · tap the ranger to listen again' },
+    ],
+  },
+  campsite_task: {
+    onboarding: [{ text: 'Toque no que o guia da floresta pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'guide', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'guide', highlight: true },
+      { text: ' asks for · tap the guide to listen again' },
     ],
   },
   eco_park_task: {
