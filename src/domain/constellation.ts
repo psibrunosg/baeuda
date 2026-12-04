@@ -215,6 +215,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'flamingo',
   'habitat',
   'protect',
+  'harvest',
+  'ripe',
+  'sour',
+  'juicy',
+  'autumn',
+  'spring',
+  'pick',
+  'basket',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

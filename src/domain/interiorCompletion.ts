@@ -114,6 +114,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['giraffe', 'elephant', 'zebra', 'flamingo', 'turtle'],
     heard: ['panda', 'habitat', 'protect'],
   },
+  orchard_done: {
+    activityId: 'map_orchard_valley',
+    // one apple tree and the colour "orange" give those two away, so ripe and juicy are only heard
+    concepts: ['basket', 'sour', 'spring'],
+    heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
+  },
 };
 
 /**

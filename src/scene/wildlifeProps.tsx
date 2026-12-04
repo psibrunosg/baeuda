@@ -215,7 +215,7 @@ const fenceGeometry = () =>
   );
 
 /** [x, z, scale]; with `turn` the third number is the yaw instead. */
-function Scatter({ geometry, spots, turn = false }: { geometry: THREE.BufferGeometry; spots: typeof WILD_GRASS; turn?: boolean }) {
+export function Scatter({ geometry, spots, turn = false }: { geometry: THREE.BufferGeometry; spots: typeof WILD_GRASS; turn?: boolean }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const mesh = ref.current;
