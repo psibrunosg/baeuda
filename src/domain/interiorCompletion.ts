@@ -55,6 +55,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['ticket', 'platform', 'departure', 'arrival', 'train'],
     heard: ['on_time', 'late', 'next_train'],
   },
+  lighthouse_done: {
+    activityId: 'map_beach_island',
+    concepts: ['island', 'sand', 'wave', 'far', 'boat', 'lighthouse'],
+    heard: ['near', 'safe'],
+  },
   supermarket_done: {
     activityId: 'interior_supermarket',
     concepts: ['apple', 'bread', 'milk', 'water', 'pay'],

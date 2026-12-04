@@ -19,6 +19,7 @@ import { TECH_SHOP_TOWN_DOOR } from './techShopLayout';
 import { TIRE_SHOP_TOWN_DOOR } from './tireShopLayout';
 import { CONSTRUCTION_TOWN_DOOR } from './constructionLayout';
 import { STATION_TOWN_BUILDING, STATION_TOWN_DOOR } from './stationLayout';
+import { BEACH_TOWN_DOOR } from './beachLayout';
 import { StationTownGate } from './StationTownGate';
 import {
   SUPERMARKET_TOWN_BUILDING,
@@ -673,6 +674,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onExploreStreet={(key) => onExploreObject?.(key)}
         onWalkClick={handleWalkPoint}
       />
+      {/* End of the south pier, out to Lighthouse Island */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...BEACH_TOWN_DOOR}
+          color="#38bdf8"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('beach_island')}
+        />
+      )}
 
       {/* Northern Landmark Clocktower overlooking Park & Downtown */}
       <BackgroundClocktower position={[0, 0.04, -12.2]} isNight={timeOfDay === 'night'} />

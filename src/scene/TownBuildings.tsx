@@ -7,6 +7,7 @@ import { getCafeTextures } from './cafeTextures';
 import { houseGeometry, houseGlassMaterial } from './toyBuildings';
 import { BlobShadow, toyMaterial } from './toyKit';
 import { carGeometry } from './toyProps';
+import { Rowboat } from './rowboat';
 
 const RAIN_COUNT = 180;
 
@@ -387,7 +388,7 @@ export function SouthBeachAndPier({
       </mesh>
 
       {/* Shimmering turquoise South Sea */}
-      <mesh position={[0, 0.005, 14.3]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[0, 0.014, 14.3]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[42, 3.6]} />
         <meshPhysicalMaterial color="#0ea5e9" roughness={0.14} clearcoat={0.85} />
       </mesh>
@@ -413,6 +414,9 @@ export function SouthBeachAndPier({
           )),
         )}
       </group>
+
+      {/* Rowing boat moored beside the pier */}
+      <Rowboat position={[1.95, 0.02, 14]} rotationY={Math.PI / 2} />
 
       {/* Coastal Bus Stop Shelter (clickable: "Bus stop! Wait for the bus!") */}
       <group

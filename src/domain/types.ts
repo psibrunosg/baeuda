@@ -11,6 +11,7 @@ import type { TechShopSpeechKey } from '../content/speech/techShop';
 import type { TireShopSpeechKey } from '../content/speech/tireShop';
 import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
+import type { LighthouseSpeechKey } from '../content/speech/lighthouse';
 import type { AirportSpeechKey } from '../content/speech/airport';
 import type { MountainSpeechKey } from '../content/speech/mountain';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
@@ -176,6 +177,14 @@ export type ConceptId =
   | 'inside'
   | 'across'
   | 'echo'
+  | 'island'
+  | 'boat'
+  | 'lighthouse'
+  | 'wave'
+  | 'sand'
+  | 'safe'
+  | 'far'
+  | 'near'
   | 'planet'
   | 'star'
   | 'telescope'
@@ -620,6 +629,7 @@ export type SpeechKey =
   | TireShopSpeechKey
   | ConstructionSpeechKey
   | StationSpeechKey
+  | LighthouseSpeechKey
   | AirportSpeechKey
   | MountainSpeechKey
   | SupermarketSpeechKey

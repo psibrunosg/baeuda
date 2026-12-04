@@ -39,6 +39,16 @@ describe('content integrity', () => {
     }
   });
 
+  it('keeps constellation nodes from overlapping', () => {
+    const nodes = Object.values(CONCEPT_VISUALS);
+    nodes.forEach((node, i) => {
+      for (const other of nodes.slice(i + 1)) {
+        const gap = Math.hypot(...node.position3D.map((v, axis) => v - other.position3D[axis]));
+        expect(gap, `${node.id} / ${other.id}`).toBeGreaterThan(0.29);
+      }
+    });
+  });
+
   it('validates all speech keys referenced by Lesson 1 script exist in AUDIO_MANIFEST', () => {
     const referenced: SpeechKey[] = [
       ...COUNTER_DEMO_BEATS.map((b) => b.audioKey),

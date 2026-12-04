@@ -675,6 +675,7 @@ export default function App() {
         tireshop_done: { id: 'wrench', toast: '🎒 +1 🔧 Wrench in backpack!' },
         buildsite_done: { id: 'hammer', toast: '🎒 +1 🔨 Hammer in backpack!' },
         station_done: { id: 'train_ticket', toast: '🎒 +1 🎫 Train ticket in backpack!' },
+        lighthouse_done: { id: 'seashell', toast: '🎒 +1 🐚 Seashell in backpack!' },
         supermarket_done: { id: 'shopping_bag', toast: '🎒 +1 🛍️ Shopping bag in backpack!' },
         hospital_done: { id: 'thermometer', toast: '🎒 +1 🌡️ Thermometer in backpack!' },
         museum_done: { id: 'postcard', toast: '🎒 +1 🖼️ Postcard in backpack!' },
@@ -1016,6 +1017,8 @@ export default function App() {
                   ? 'construction_task'
                 : activeView === 'map' && currentMapId === 'station'
                   ? 'station_task'
+                : activeView === 'map' && currentMapId === 'beach_island'
+                  ? 'lighthouse_task'
                 : activeView === 'map' && currentMapId === 'interior_supermarket'
                   ? 'supermarket_task'
                 : activeView === 'map' && currentMapId === 'interior_hospital'
