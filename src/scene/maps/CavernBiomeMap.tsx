@@ -15,6 +15,7 @@ import type { AvatarStyle, SpeechKey, WorldMapId } from '../../domain/types';
 import { playRewardFanfare } from '../../services/soundEngine';
 import { startVoiceCapture, type VoiceCaptureHandle } from '../../services/voiceCapture';
 import { CAVERN_EXIT, CAVERN_OBSTACLES, CAVERN_RIVER, CAVERN_TARGETS } from '../cavernLayout';
+import { MOUNTAIN_CAVE_MOUTH } from '../mountainLayout';
 import { PortalTrigger } from '../PortalTrigger';
 import { WorldMapBase, type WorldMapBaseRenderApi } from '../WorldMapBase';
 import { WORLD_MAP_REGISTRY, type AvatarPose } from '../worldNavigation';
@@ -263,7 +264,7 @@ export const CavernBiomeMap = memo(function CavernBiomeMap({
               color="#fbbf24"
               avatarPoseRef={avatarPoseRef}
               enableProximity
-              onEnter={() => onTravelToMap('town')}
+              onEnter={() => onTravelToMap('mountain', { ...MOUNTAIN_CAVE_MOUTH.returnSpawn })}
             />
           </group>
         );

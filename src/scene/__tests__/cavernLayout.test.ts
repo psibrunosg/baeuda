@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { MOUNTAIN_CAVE_MOUTH, mountainBlocked } from '../mountainLayout';
 import { describe, expect, it } from 'vitest';
 import { CAVERN_STEPS } from '../../domain/cavernEcho';
 import {
@@ -198,5 +199,14 @@ describe('cavern on screen', () => {
     const r = CAVERN_EXIT.radius;
     for (const [dx, dz] of [[-r, 0], [r, 0], [0, -r], [0, r]]) onScreen(toScreen(new THREE.Vector3(x + dx, y, z + dz)), 'exit');
     onScreen(toScreen(new THREE.Vector3(CAVERN_SPAWN.x, CAVERN_SPAWN.y, CAVERN_SPAWN.z)), 'spawn');
+  });
+});
+
+describe('way in from Misty Peak', () => {
+  it('returns the player beside the cave mouth, out of reach of its portal and of any obstacle', () => {
+    const { trigger, returnSpawn } = MOUNTAIN_CAVE_MOUTH;
+    expect(Math.hypot(returnSpawn.x - trigger[0], returnSpawn.z - trigger[2])).toBeGreaterThan(1);
+    expect(mountainBlocked(returnSpawn.x, returnSpawn.z)).toBe(false);
+    expect(mountainBlocked(trigger[0], trigger[2])).toBe(false);
   });
 });

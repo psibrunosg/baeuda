@@ -84,6 +84,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
     heard: ['aisle_seat', 'delayed', 'customs'],
   },
+  mountain_done: {
+    activityId: 'map_mountain',
+    concepts: ['trail', 'climb', 'view', 'high'],
+    heard: ['windy', 'cold'],
+  },
 };
 
 /**

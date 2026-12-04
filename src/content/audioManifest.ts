@@ -11,6 +11,7 @@ import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
+import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1192,6 +1193,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CONSTRUCTION_AUDIO_LINES,
   ...STATION_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
+  ...MOUNTAIN_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1311,6 +1313,11 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   gate: 'airport_word_gate',
   delayed: 'airport_word_delayed',
   customs: 'airport_word_customs',
+  trail: 'mountain_word_trail',
+  climb: 'mountain_word_climb',
+  view: 'mountain_word_view',
+  high: 'mountain_word_high',
+  windy: 'mountain_word_windy',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',
