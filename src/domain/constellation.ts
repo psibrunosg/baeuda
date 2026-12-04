@@ -207,6 +207,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'forest',
   'lake',
   'last_night',
+  'giraffe',
+  'elephant',
+  'zebra',
+  'panda',
+  'turtle',
+  'flamingo',
+  'habitat',
+  'protect',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

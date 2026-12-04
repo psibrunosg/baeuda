@@ -45,6 +45,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'constellation',
   'eco_park_task',
   'campsite_task',
+  'wildlife_task',
 ];
 
 const PORTUGUESE_SCAFFOLD_WORDS =

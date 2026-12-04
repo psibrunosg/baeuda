@@ -291,6 +291,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   forest: { id: 'forest', color: '#15803d', position3D: [0.0, -8.5, 0.2], iconSymbol: '🌲' },
   lake: { id: 'lake', color: '#38bdf8', position3D: [0.3, -8.5, 0.2], iconSymbol: '🛶' },
   last_night: { id: 'last_night', color: '#6366f1', position3D: [0.6, -8.5, 0.2], iconSymbol: '🌙' },
+  // Wildlife Sanctuary (own bottom row)
+  giraffe: { id: 'giraffe', color: '#f59e0b', position3D: [-1.2, -8.85, 0.2], iconSymbol: '🦒' },
+  elephant: { id: 'elephant', color: '#94a3b8', position3D: [-0.9, -8.85, 0.2], iconSymbol: '🐘' },
+  zebra: { id: 'zebra', color: '#e5e7eb', position3D: [-0.6, -8.85, 0.2], iconSymbol: '🦓' },
+  panda: { id: 'panda', color: '#334155', position3D: [-0.3, -8.85, 0.2], iconSymbol: '🐼' },
+  turtle: { id: 'turtle', color: '#16a34a', position3D: [0.0, -8.85, 0.2], iconSymbol: '🐢' },
+  flamingo: { id: 'flamingo', color: '#f472b6', position3D: [0.3, -8.85, 0.2], iconSymbol: '🦩' },
+  habitat: { id: 'habitat', color: '#65a30d', position3D: [0.6, -8.85, 0.2], iconSymbol: '🎋' },
+  protect: { id: 'protect', color: '#0ea5e9', position3D: [0.9, -8.85, 0.2], iconSymbol: '🛡️' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },
