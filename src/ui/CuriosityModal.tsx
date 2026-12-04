@@ -7,6 +7,7 @@ import {
 } from '../domain/curiosityCatalog';
 import type { SpeechKey } from '../domain/types';
 import { playSoftErrorTone, playSuccessChime } from '../services/soundEngine';
+import { trapTab } from './modalFocus';
 
 interface CuriosityModalProps {
   item: CuriosityItem;
@@ -112,7 +113,13 @@ export function CuriosityModal({
   };
 
   return (
-    <div className="curiosity-card" role="dialog" aria-modal="true" aria-label={item.question}>
+    <div
+      ref={trapTab}
+      className="curiosity-card"
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.question}
+    >
       <div className="curiosity-top">
         <span className="curiosity-icon" aria-hidden="true">
           {item.icon}
@@ -181,7 +188,7 @@ export function CuriosityModal({
             if (status !== 'idle') setStatus('idle');
           }}
           placeholder="Type in English..."
-          autoFocus
+          data-autofocus
         />
         <button
           type="button"
