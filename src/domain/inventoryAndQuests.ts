@@ -41,6 +41,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   trail_badge: { id: 'trail_badge', icon: '🏅', label: 'Trail badge', speechKey: 'mountain_word_badge' },
   seashell: { id: 'seashell', icon: '🐚', label: 'Seashell', speechKey: 'lighthouse_word_shell' },
   seedling: { id: 'seedling', icon: '🌱', label: 'Seedling', speechKey: 'eco_word_seedling' },
+  flashlight: { id: 'flashlight', icon: '🔦', label: 'Flashlight', speechKey: 'camp_word_flashlight' },
 };
 
 export interface NpcQuest {

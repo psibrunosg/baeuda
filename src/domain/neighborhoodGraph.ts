@@ -49,6 +49,7 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   mountain: { grants: ['trail_badge'] },
   beach_island: { grants: ['seashell'] },
   eco_park: { grants: ['seedling'] },
+  campsite: { grants: ['flashlight'] },
 };
 
 /**

@@ -200,6 +200,13 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'plastic',
   'glass',
   'energy',
+  'tent',
+  'campfire',
+  'sleeping_bag',
+  'flashlight',
+  'forest',
+  'lake',
+  'last_night',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

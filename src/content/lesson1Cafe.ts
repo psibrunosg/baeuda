@@ -283,9 +283,17 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   plastic: { id: 'plastic', color: '#dc2626', position3D: [-0.6, -8.15, 0.2], iconSymbol: '🧴' },
   glass: { id: 'glass', color: '#5eead4', position3D: [-0.3, -8.15, 0.2], iconSymbol: '🫙' },
   energy: { id: 'energy', color: '#facc15', position3D: [0.0, -8.15, 0.2], iconSymbol: '⚡' },
+  // Camping & National Forest (own bottom row)
+  tent: { id: 'tent', color: '#d97706', position3D: [-1.2, -8.5, 0.2], iconSymbol: '⛺' },
+  campfire: { id: 'campfire', color: '#f97316', position3D: [-0.9, -8.5, 0.2], iconSymbol: '🏕️' },
+  sleeping_bag: { id: 'sleeping_bag', color: '#2563eb', position3D: [-0.6, -8.5, 0.2], iconSymbol: '🛌' },
+  flashlight: { id: 'flashlight', color: '#fef08a', position3D: [-0.3, -8.5, 0.2], iconSymbol: '🔦' },
+  forest: { id: 'forest', color: '#15803d', position3D: [0.0, -8.5, 0.2], iconSymbol: '🌲' },
+  lake: { id: 'lake', color: '#38bdf8', position3D: [0.3, -8.5, 0.2], iconSymbol: '🛶' },
+  last_night: { id: 'last_night', color: '#6366f1', position3D: [0.6, -8.5, 0.2], iconSymbol: '🌙' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
-  light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔦' },
+  light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },
   shine: { id: 'shine', color: '#fef9c3', position3D: [-0.6, -6.75, 0.2], iconSymbol: '✨' },
   glow: { id: 'glow', color: '#a7f3d0', position3D: [-0.3, -6.75, 0.2], iconSymbol: '🌟' },
   blue: { id: 'blue', color: '#3b82f6', position3D: [0.0, -6.75, 0.2], iconSymbol: '🔵' },
