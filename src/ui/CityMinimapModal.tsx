@@ -48,7 +48,7 @@ export const WORLD_MAP_GROUPS: readonly { title: string; maps: readonly WorldMap
     maps: ['interior_bakery', 'interior_supermarket', 'interior_boutique', 'interior_bookshop', 'interior_pet_shop', 'interior_tech_shop', 'interior_tire_shop', 'interior_barber'],
   },
   { title: 'Services', maps: ['interior_post_bank', 'interior_hospital', 'interior_construction'] },
-  { title: 'Travel', maps: ['station', 'airport', 'hotel'] },
+  { title: 'Travel', maps: ['station', 'airport', 'hotel', 'beach_island'] },
 ];
 
 interface CityMinimapModalProps {

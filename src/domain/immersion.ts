@@ -54,6 +54,7 @@ export type GuidanceContext =
   | 'tire_shop_task'
   | 'construction_task'
   | 'station_task'
+  | 'lighthouse_task'
   | 'airport_task'
   | 'supermarket_task'
   | 'hospital_task'
@@ -516,6 +517,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'stationmaster', highlight: true },
       { text: ' asks for · tap the stationmaster to listen again' },
+    ],
+  },
+  lighthouse_task: {
+    onboarding: [{ text: 'Toque no que o faroleiro pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'keeper', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'keeper', highlight: true },
+      { text: ' asks for · tap the keeper to listen again' },
     ],
   },
   supermarket_task: {

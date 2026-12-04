@@ -11,6 +11,7 @@ import type { TechShopSpeechKey } from '../content/speech/techShop';
 import type { TireShopSpeechKey } from '../content/speech/tireShop';
 import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
+import type { LighthouseSpeechKey } from '../content/speech/lighthouse';
 import type { AirportSpeechKey } from '../content/speech/airport';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
@@ -154,7 +155,15 @@ export type ConceptId =
   | 'floor'
   | 'elevator'
   | 'check_in'
-  | 'check_out';
+  | 'check_out'
+  | 'island'
+  | 'boat'
+  | 'lighthouse'
+  | 'wave'
+  | 'sand'
+  | 'safe'
+  | 'far'
+  | 'near';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -589,6 +598,7 @@ export type SpeechKey =
   | TireShopSpeechKey
   | ConstructionSpeechKey
   | StationSpeechKey
+  | LighthouseSpeechKey
   | AirportSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
