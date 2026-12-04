@@ -29,6 +29,7 @@ const PHRASES = {
   npc_go_hospital: "I'm going to the hospital.",
   npc_go_museum: "I'm going to the museum.",
   npc_go_hotel: "I'm going to the hotel.",
+  npc_go_observatory: "I'm going to the observatory.",
   npc_go_station: "I'm going to the station.",
   npc_go_plaza: "I'm going to the square.",
   npc_go_lakeside: "I'm going to the lake.",

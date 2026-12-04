@@ -74,6 +74,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['key', 'elevator', 'pillow', 'towel', 'check_in', 'check_out'],
     heard: ['reservation', 'room', 'floor', 'bed'],
   },
+  observatory_done: {
+    activityId: 'observatory',
+    concepts: ['seed', 'water', 'leaf', 'telescope', 'planet', 'star'],
+    heard: ['grow', 'discover', 'wonder', 'will', 'going_to'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
