@@ -42,6 +42,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   seashell: { id: 'seashell', icon: '🐚', label: 'Seashell', speechKey: 'lighthouse_word_shell' },
   seedling: { id: 'seedling', icon: '🌱', label: 'Seedling', speechKey: 'eco_word_seedling' },
   flashlight: { id: 'flashlight', icon: '🔦', label: 'Flashlight', speechKey: 'camp_word_flashlight' },
+  turtle_badge: { id: 'turtle_badge', icon: '🐢', label: 'Turtle badge', speechKey: 'wild_word_turtle' },
 };
 
 export interface NpcQuest {

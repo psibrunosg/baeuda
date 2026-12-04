@@ -100,6 +100,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'beach_island',
   'eco_park',
   'campsite',
+  'wildlife_park',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -456,6 +457,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     defaultSpawn: { x: 0, y: 0.06, z: 4.4, yaw: Math.PI },
     bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
     // looks 0.8 m north of the avatar, so the lake and the tent show from the trail
+    cameraOffset: [0, 11.4, 8.6],
+    cameraTargetOffset: [0, 0.35, -1.15],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
+    portraitPullback: 0.9,
+  },
+  wildlife_park: {
+    id: 'wildlife_park',
+    icon: '🦒',
+    label: 'Wildlife Sanctuary',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 4.4, yaw: Math.PI },
+    bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
     cameraOffset: [0, 11.4, 8.6],
     cameraTargetOffset: [0, 0.35, -1.15],
     shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },

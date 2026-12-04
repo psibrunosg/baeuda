@@ -45,6 +45,7 @@ VOICES = [
     (r"observatory_(?!word_)", "af_sky"),
     (r"eco_(?!word_)", "af_kore"),
     (r"camp_(?!word_)|campsite_done", "af_nova"),
+    (r"wild_(?!word_)", "af_kore"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
     (r"family_(grandma|cookie)", "af_kore"),

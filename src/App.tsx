@@ -686,6 +686,7 @@ export default function App() {
         mountain_done: { id: 'trail_badge', toast: '🎒 +1 🏅 Trail badge in backpack!' },
         eco_park_done: { id: 'seedling', toast: '🎒 +1 🌱 Seedling in backpack!' },
         campsite_done: { id: 'flashlight', toast: '🎒 +1 🔦 Flashlight in backpack!' },
+        wild_done: { id: 'turtle_badge', toast: '🎒 +1 🐢 Turtle badge in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1041,6 +1042,8 @@ export default function App() {
                   ? 'eco_park_task'
                 : activeView === 'map' && currentMapId === 'campsite'
                   ? 'campsite_task'
+                : activeView === 'map' && currentMapId === 'wildlife_park'
+                  ? 'wildlife_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'

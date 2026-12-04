@@ -15,6 +15,7 @@ import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
+import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1201,6 +1202,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...MOUNTAIN_AUDIO_LINES,
   ...ECO_PARK_AUDIO_LINES,
   ...CAMPSITE_AUDIO_LINES,
+  ...WILDLIFE_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1338,6 +1340,14 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   forest: 'camp_word_forest',
   lake: 'camp_word_lake',
   last_night: 'camp_word_last_night',
+  giraffe: 'wild_word_giraffe',
+  elephant: 'wild_word_elephant',
+  zebra: 'wild_word_zebra',
+  panda: 'wild_word_panda',
+  turtle: 'wild_word_turtle',
+  flamingo: 'wild_word_flamingo',
+  habitat: 'wild_word_habitat',
+  protect: 'wild_word_protect',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',
