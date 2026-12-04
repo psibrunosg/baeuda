@@ -20,3 +20,27 @@ export function trapModal(node: HTMLElement | null) {
     opener?.focus({ preventScroll: true });
   };
 }
+
+/**
+ * Ref callback for a floating card the world stays clickable around: focus starts
+ * on `[data-autofocus]`, Tab wraps inside, and focus goes back on unmount.
+ */
+export function trapTab(node: HTMLElement | null) {
+  if (!node) return;
+  const opener = document.activeElement as HTMLElement | null;
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== 'Tab') return;
+    const items = node.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled)');
+    const edge = items[e.shiftKey ? 0 : items.length - 1];
+    if (document.activeElement !== edge) return;
+    e.preventDefault();
+    items[e.shiftKey ? items.length - 1 : 0].focus();
+  };
+  node.addEventListener('keydown', onKeyDown);
+  node.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
+
+  return () => {
+    node.removeEventListener('keydown', onKeyDown);
+    opener?.focus({ preventScroll: true });
+  };
+}
