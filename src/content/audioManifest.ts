@@ -13,6 +13,7 @@ import { STATION_AUDIO_LINES } from './speech/station';
 import { LIGHTHOUSE_AUDIO_LINES } from './speech/lighthouse';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
+import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1197,6 +1198,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...LIGHTHOUSE_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
   ...MOUNTAIN_AUDIO_LINES,
+  ...ECO_PARK_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1322,6 +1324,11 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   view: 'mountain_word_view',
   high: 'mountain_word_high',
   windy: 'mountain_word_windy',
+  recycle: 'eco_word_recycle',
+  paper: 'eco_word_paper',
+  plastic: 'eco_word_plastic',
+  glass: 'eco_word_glass',
+  energy: 'eco_word_energy',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',

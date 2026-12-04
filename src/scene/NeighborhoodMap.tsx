@@ -9,6 +9,8 @@ import { MapVisibleRefContext, useMapVisibleRef } from './mapVisibility';
 import { PortalTrigger } from './PortalTrigger';
 import { MOUNTAIN_TOWN_DOOR } from './mountainLayout';
 import { MountainTownGate } from './mountainProps';
+import { ECO_PARK_TOWN_DOOR } from './ecoParkLayout';
+import { EcoParkTownGate } from './ecoParkProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -1020,6 +1022,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('observatory')}
+        />
+      )}
+      {/* North-east corner: the gate of the Eco-Park */}
+      <EcoParkTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...ECO_PARK_TOWN_DOOR}
+          color="#22c55e"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('eco_park')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />

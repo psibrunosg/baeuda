@@ -57,6 +57,7 @@ export type GuidanceContext =
   | 'lighthouse_task'
   | 'airport_task'
   | 'mountain_task'
+  | 'eco_park_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -646,6 +647,25 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'ranger', highlight: true },
       { text: ' asks for · tap the ranger to listen again' },
+    ],
+  },
+  eco_park_task: {
+    onboarding: [{ text: 'Fale com a educadora · separe o lixo · turbina ou painel · regue a horta' }],
+    blended: [
+      { text: 'Fale com a educadora · ' },
+      { text: 'recycle', highlight: true },
+      { text: ' o lixo · toque na ' },
+      { text: 'turbine', highlight: true },
+      { text: ' · regue o ' },
+      { text: 'garden', highlight: true },
+    ],
+    immersive: [
+      { text: 'Talk to the educator · ' },
+      { text: 'recycle', highlight: true },
+      { text: ' · touch the ' },
+      { text: 'turbine', highlight: true },
+      { text: ' · water the ' },
+      { text: 'garden', highlight: true },
     ],
   },
   home_task: {

@@ -99,6 +99,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['trail', 'climb', 'view', 'high'],
     heard: ['windy', 'cold'],
   },
+  eco_park_done: {
+    activityId: 'map_eco_park',
+    concepts: ['recycle', 'paper', 'plastic', 'glass'],
+    heard: ['energy'],
+  },
 };
 
 /**
