@@ -59,6 +59,7 @@ export type GuidanceContext =
   | 'hospital_task'
   | 'museum_task'
   | 'hotel_task'
+  | 'observatory_task'
   | 'home_task'
   | 'constellation';
 
@@ -558,6 +559,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'audio guide', highlight: true },
       { text: ' asks for · tap the curator to listen again' },
+    ],
+  },
+  observatory_task: {
+    onboarding: [{ text: 'Toque no que a astrônoma pedir · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'astronomer', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'astronomer', highlight: true },
+      { text: ' asks for · tap her to listen again' },
     ],
   },
   hotel_task: {

@@ -15,6 +15,7 @@ import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
 import { HOTEL_AUDIO_LINES } from './speech/hotel';
+import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1195,6 +1196,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
   ...HOTEL_AUDIO_LINES,
+  ...OBSERVATORY_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1340,4 +1342,14 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   elevator: 'hotel_word_elevator',
   check_in: 'hotel_word_check_in',
   check_out: 'hotel_word_check_out',
+  planet: 'observatory_word_planet',
+  star: 'observatory_word_star',
+  telescope: 'observatory_word_telescope',
+  seed: 'observatory_word_seed',
+  leaf: 'observatory_word_leaf',
+  grow: 'observatory_word_grow',
+  discover: 'observatory_word_discover',
+  wonder: 'observatory_word_wonder',
+  will: 'observatory_word_will',
+  going_to: 'observatory_word_going_to',
 };
