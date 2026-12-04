@@ -42,8 +42,10 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   interior_hospital: { grants: ['thermometer'] },
   museum: { grants: ['postcard'] },
   hotel: { grants: ['hotel_key'] },
+  cavern: { grants: ['crystal'] },
   station: { grants: ['train_ticket'] },
   airport: { grants: ['boarding_pass'] },
+  mountain: { grants: ['trail_badge'] },
   beach_island: { grants: ['seashell'] },
 };
 

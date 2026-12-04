@@ -12,10 +12,12 @@ import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
 import { LIGHTHOUSE_AUDIO_LINES } from './speech/lighthouse';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
+import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
 import { HOTEL_AUDIO_LINES } from './speech/hotel';
+import { CAVERN_AUDIO_LINES } from './speech/cavern';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1193,10 +1195,12 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...STATION_AUDIO_LINES,
   ...LIGHTHOUSE_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
+  ...MOUNTAIN_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
   ...HOTEL_AUDIO_LINES,
+  ...CAVERN_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1311,6 +1315,11 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   gate: 'airport_word_gate',
   delayed: 'airport_word_delayed',
   customs: 'airport_word_customs',
+  trail: 'mountain_word_trail',
+  climb: 'mountain_word_climb',
+  view: 'mountain_word_view',
+  high: 'mountain_word_high',
+  windy: 'mountain_word_windy',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',
@@ -1342,6 +1351,19 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   elevator: 'hotel_word_elevator',
   check_in: 'hotel_word_check_in',
   check_out: 'hotel_word_check_out',
+  dark: 'cavern_word_dark',
+  light: 'cavern_word_light',
+  shine: 'cavern_word_shine',
+  glow: 'cavern_word_glow',
+  blue: 'cavern_word_blue',
+  green: 'cavern_word_green',
+  purple: 'cavern_word_purple',
+  red: 'cavern_word_red',
+  under: 'cavern_word_under',
+  behind: 'cavern_word_behind',
+  inside: 'cavern_word_inside',
+  across: 'cavern_word_across',
+  echo: 'cavern_word_echo',
   island: 'lighthouse_word_island',
   boat: 'lighthouse_word_boat',
   lighthouse: 'lighthouse_word_lighthouse',

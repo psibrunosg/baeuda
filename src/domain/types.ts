@@ -13,10 +13,12 @@ import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
 import type { LighthouseSpeechKey } from '../content/speech/lighthouse';
 import type { AirportSpeechKey } from '../content/speech/airport';
+import type { MountainSpeechKey } from '../content/speech/mountain';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
 import type { HotelSpeechKey } from '../content/speech/hotel';
+import type { CavernSpeechKey } from '../content/speech/cavern';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -125,6 +127,11 @@ export type ConceptId =
   | 'gate'
   | 'delayed'
   | 'customs'
+  | 'trail'
+  | 'climb'
+  | 'view'
+  | 'high'
+  | 'windy'
   | 'fever'
   | 'head'
   | 'cough'
@@ -156,6 +163,19 @@ export type ConceptId =
   | 'elevator'
   | 'check_in'
   | 'check_out'
+  | 'dark'
+  | 'light'
+  | 'shine'
+  | 'glow'
+  | 'blue'
+  | 'green'
+  | 'purple'
+  | 'red'
+  | 'under'
+  | 'behind'
+  | 'inside'
+  | 'across'
+  | 'echo'
   | 'island'
   | 'boat'
   | 'lighthouse'
@@ -600,10 +620,12 @@ export type SpeechKey =
   | StationSpeechKey
   | LighthouseSpeechKey
   | AirportSpeechKey
+  | MountainSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
   | HotelSpeechKey
+  | CavernSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey
