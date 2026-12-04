@@ -104,6 +104,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['recycle', 'paper', 'plastic', 'glass'],
     heard: ['energy'],
   },
+  campsite_done: {
+    activityId: 'map_campsite',
+    concepts: ['tent', 'sleeping_bag', 'flashlight', 'campfire', 'lake'],
+    heard: ['forest', 'star', 'last_night'],
+  },
 };
 
 /**

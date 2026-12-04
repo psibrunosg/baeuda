@@ -15,6 +15,7 @@ import type { LighthouseSpeechKey } from '../content/speech/lighthouse';
 import type { AirportSpeechKey } from '../content/speech/airport';
 import type { MountainSpeechKey } from '../content/speech/mountain';
 import type { EcoParkSpeechKey } from '../content/speech/ecoPark';
+import type { CampsiteSpeechKey } from '../content/speech/campsite';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
@@ -200,7 +201,14 @@ export type ConceptId =
   | 'paper'
   | 'plastic'
   | 'glass'
-  | 'energy';
+  | 'energy'
+  | 'tent'
+  | 'campfire'
+  | 'sleeping_bag'
+  | 'flashlight'
+  | 'forest'
+  | 'lake'
+  | 'last_night';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -335,7 +343,8 @@ export type BiomeMapId =
   | 'station'
   | 'airport'
   | 'festival'
-  | 'eco_park';
+  | 'eco_park'
+  | 'campsite';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory';
 
@@ -640,6 +649,7 @@ export type SpeechKey =
   | AirportSpeechKey
   | MountainSpeechKey
   | EcoParkSpeechKey
+  | CampsiteSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
