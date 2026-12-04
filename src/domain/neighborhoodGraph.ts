@@ -51,6 +51,7 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   eco_park: { grants: ['seedling'] },
   campsite: { grants: ['flashlight'] },
   wildlife_park: { grants: ['turtle_badge'] },
+  orchard_valley: { grants: ['harvest_basket'] },
 };
 
 /**

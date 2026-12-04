@@ -114,6 +114,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['giraffe', 'elephant', 'zebra', 'flamingo', 'turtle'],
     heard: ['panda', 'habitat', 'protect'],
   },
+  orchard_done: {
+    activityId: 'map_orchard_valley',
+    concepts: ['basket', 'ripe', 'sour', 'juicy', 'spring'],
+    heard: ['harvest', 'autumn', 'pick'],
+  },
 };
 
 /**

@@ -16,6 +16,7 @@ import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
 import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
+import { ORCHARD_AUDIO_LINES } from './speech/orchard';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1203,6 +1204,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...ECO_PARK_AUDIO_LINES,
   ...CAMPSITE_AUDIO_LINES,
   ...WILDLIFE_AUDIO_LINES,
+  ...ORCHARD_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1348,6 +1350,14 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   flamingo: 'wild_word_flamingo',
   habitat: 'wild_word_habitat',
   protect: 'wild_word_protect',
+  harvest: 'orchard_word_harvest',
+  ripe: 'orchard_word_ripe',
+  sour: 'orchard_word_sour',
+  juicy: 'orchard_word_juicy',
+  autumn: 'orchard_word_autumn',
+  spring: 'orchard_word_spring',
+  pick: 'orchard_word_pick',
+  basket: 'orchard_word_basket',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',

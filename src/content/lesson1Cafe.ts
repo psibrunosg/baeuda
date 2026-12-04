@@ -300,6 +300,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   flamingo: { id: 'flamingo', color: '#f472b6', position3D: [0.3, -8.85, 0.2], iconSymbol: '🦩' },
   habitat: { id: 'habitat', color: '#65a30d', position3D: [0.6, -8.85, 0.2], iconSymbol: '🎋' },
   protect: { id: 'protect', color: '#0ea5e9', position3D: [0.9, -8.85, 0.2], iconSymbol: '🛡️' },
+  // Orchard Valley (own bottom row)
+  harvest: { id: 'harvest', color: '#eab308', position3D: [-1.2, -9.2, 0.2], iconSymbol: '🌾' },
+  ripe: { id: 'ripe', color: '#dc2626', position3D: [-0.9, -9.2, 0.2], iconSymbol: '🍒' },
+  sour: { id: 'sour', color: '#fde047', position3D: [-0.6, -9.2, 0.2], iconSymbol: '🍋' },
+  juicy: { id: 'juicy', color: '#fb923c', position3D: [-0.3, -9.2, 0.2], iconSymbol: '🍉' },
+  autumn: { id: 'autumn', color: '#c2410c', position3D: [0.0, -9.2, 0.2], iconSymbol: '🍂' },
+  spring: { id: 'spring', color: '#f9a8d4', position3D: [0.3, -9.2, 0.2], iconSymbol: '🌸' },
+  pick: { id: 'pick', color: '#84cc16', position3D: [0.6, -9.2, 0.2], iconSymbol: '🤏' },
+  basket: { id: 'basket', color: '#9a6534', position3D: [0.9, -9.2, 0.2], iconSymbol: '🧺' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },
