@@ -10,6 +10,7 @@ import { TECH_SHOP_AUDIO_LINES } from './speech/techShop';
 import { TIRE_SHOP_AUDIO_LINES } from './speech/tireShop';
 import { CONSTRUCTION_AUDIO_LINES } from './speech/construction';
 import { STATION_AUDIO_LINES } from './speech/station';
+import { LIGHTHOUSE_AUDIO_LINES } from './speech/lighthouse';
 import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
@@ -18,6 +19,7 @@ import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
 import { HOTEL_AUDIO_LINES } from './speech/hotel';
 import { CAVERN_AUDIO_LINES } from './speech/cavern';
+import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1193,6 +1195,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...TIRE_SHOP_AUDIO_LINES,
   ...CONSTRUCTION_AUDIO_LINES,
   ...STATION_AUDIO_LINES,
+  ...LIGHTHOUSE_AUDIO_LINES,
   ...AIRPORT_AUDIO_LINES,
   ...MOUNTAIN_AUDIO_LINES,
   ...ECO_PARK_AUDIO_LINES,
@@ -1201,6 +1204,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...MUSEUM_AUDIO_LINES,
   ...HOTEL_AUDIO_LINES,
   ...CAVERN_AUDIO_LINES,
+  ...OBSERVATORY_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1369,4 +1373,22 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   inside: 'cavern_word_inside',
   across: 'cavern_word_across',
   echo: 'cavern_word_echo',
+  island: 'lighthouse_word_island',
+  boat: 'lighthouse_word_boat',
+  lighthouse: 'lighthouse_word_lighthouse',
+  wave: 'lighthouse_word_wave',
+  sand: 'lighthouse_word_sand',
+  safe: 'lighthouse_word_safe',
+  far: 'lighthouse_word_far',
+  near: 'lighthouse_word_near',
+  planet: 'observatory_word_planet',
+  star: 'observatory_word_star',
+  telescope: 'observatory_word_telescope',
+  seed: 'observatory_word_seed',
+  leaf: 'observatory_word_leaf',
+  grow: 'observatory_word_grow',
+  discover: 'observatory_word_discover',
+  wonder: 'observatory_word_wonder',
+  will: 'observatory_word_will',
+  going_to: 'observatory_word_going_to',
 };

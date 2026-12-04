@@ -21,6 +21,7 @@ import { TECH_SHOP_TOWN_DOOR } from './techShopLayout';
 import { TIRE_SHOP_TOWN_DOOR } from './tireShopLayout';
 import { CONSTRUCTION_TOWN_DOOR } from './constructionLayout';
 import { STATION_TOWN_BUILDING, STATION_TOWN_DOOR } from './stationLayout';
+import { BEACH_TOWN_DOOR } from './beachLayout';
 import { StationTownGate } from './StationTownGate';
 import {
   SUPERMARKET_TOWN_BUILDING,
@@ -33,6 +34,8 @@ import { MUSEUM_TOWN_BUILDING, MUSEUM_TOWN_DOOR } from './museumLayout';
 import { MuseumTownGate } from './MuseumFacade';
 import { HOTEL_TOWN_BUILDING, HOTEL_TOWN_DOOR } from './hotelLayout';
 import { HotelTownGate } from './HotelFacade';
+import { OBSERVATORY_TOWN_BUILDING, OBSERVATORY_TOWN_DOOR } from './observatoryLayout';
+import { ObservatoryTownGate } from './ObservatoryFacade';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -673,6 +676,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
         onExploreStreet={(key) => onExploreObject?.(key)}
         onWalkClick={handleWalkPoint}
       />
+      {/* End of the south pier, out to Lighthouse Island */}
+      {onTravelToMap && (
+        <PortalTrigger
+          {...BEACH_TOWN_DOOR}
+          color="#38bdf8"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('beach_island')}
+        />
+      )}
 
       {/* Northern Landmark Clocktower overlooking Park & Downtown */}
       <BackgroundClocktower position={[0, 0.04, -12.2]} isNight={timeOfDay === 'night'} />
@@ -999,6 +1012,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('mountain')}
+        />
+      )}
+      <ObservatoryTownGate position={[OBSERVATORY_TOWN_BUILDING[0], 0.06, OBSERVATORY_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...OBSERVATORY_TOWN_DOOR}
+          color="#a78bfa"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('observatory')}
         />
       )}
       {/* North-east corner: the gate of the Eco-Park */}

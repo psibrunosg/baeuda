@@ -31,6 +31,7 @@ const NO_PLANT_RECTS: ReadonlyArray<readonly [number, number, number, number]> =
   [-17.7, -15.2, 4.4, 5.4], // museum door and forecourt
   [-10.2, -7.6, 9.8, 11.2], // hotel door and forecourt
   [-3.2, -1.2, -11.2, -9.2], // trail arch to Misty Peak
+  [-17.6, -15.4, -3.0, -1.7], // observatory door and forecourt
   [11.9, 13.9, -11.4, -9.8], // Eco-Park gate
 ];
 

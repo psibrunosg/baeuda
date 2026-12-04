@@ -55,6 +55,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['ticket', 'platform', 'departure', 'arrival', 'train'],
     heard: ['on_time', 'late', 'next_train'],
   },
+  lighthouse_done: {
+    activityId: 'map_beach_island',
+    concepts: ['island', 'sand', 'wave', 'far', 'boat', 'lighthouse'],
+    heard: ['near', 'safe'],
+  },
   supermarket_done: {
     activityId: 'interior_supermarket',
     concepts: ['apple', 'bread', 'milk', 'water', 'pay'],
@@ -78,6 +83,11 @@ export const INTERIOR_TASKS: Partial<
     activityId: 'cavern',
     concepts: ['blue', 'purple', 'green', 'red'],
     heard: ['dark', 'light', 'shine', 'glow', 'under', 'behind', 'inside', 'across', 'echo'],
+  },
+  observatory_done: {
+    activityId: 'observatory',
+    concepts: ['seed', 'water', 'leaf', 'telescope', 'planet', 'star'],
+    heard: ['grow', 'discover', 'wonder', 'will', 'going_to'],
   },
   airport_done: {
     activityId: 'map_airport',

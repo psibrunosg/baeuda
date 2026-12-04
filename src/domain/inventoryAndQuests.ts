@@ -36,8 +36,10 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   postcard: { id: 'postcard', icon: '🖼️', label: 'Postcard', speechKey: 'museum_word_postcard' },
   hotel_key: { id: 'hotel_key', icon: '🔑', label: 'Hotel key', speechKey: 'hotel_word_key' },
   crystal: { id: 'crystal', icon: '💎', label: 'Crystal', speechKey: 'cavern_word_crystal' },
+  star_chart: { id: 'star_chart', icon: '🗺️', label: 'Star map', speechKey: 'observatory_word_star' },
   boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
   trail_badge: { id: 'trail_badge', icon: '🏅', label: 'Trail badge', speechKey: 'mountain_word_badge' },
+  seashell: { id: 'seashell', icon: '🐚', label: 'Seashell', speechKey: 'lighthouse_word_shell' },
   seedling: { id: 'seedling', icon: '🌱', label: 'Seedling', speechKey: 'eco_word_seedling' },
 };
 

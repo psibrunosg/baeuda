@@ -11,6 +11,7 @@ import type { TechShopSpeechKey } from '../content/speech/techShop';
 import type { TireShopSpeechKey } from '../content/speech/tireShop';
 import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
+import type { LighthouseSpeechKey } from '../content/speech/lighthouse';
 import type { AirportSpeechKey } from '../content/speech/airport';
 import type { MountainSpeechKey } from '../content/speech/mountain';
 import type { EcoParkSpeechKey } from '../content/speech/ecoPark';
@@ -19,6 +20,7 @@ import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
 import type { HotelSpeechKey } from '../content/speech/hotel';
 import type { CavernSpeechKey } from '../content/speech/cavern';
+import type { ObservatorySpeechKey } from '../content/speech/observatory';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -176,6 +178,24 @@ export type ConceptId =
   | 'inside'
   | 'across'
   | 'echo'
+  | 'island'
+  | 'boat'
+  | 'lighthouse'
+  | 'wave'
+  | 'sand'
+  | 'safe'
+  | 'far'
+  | 'near'
+  | 'planet'
+  | 'star'
+  | 'telescope'
+  | 'seed'
+  | 'leaf'
+  | 'grow'
+  | 'discover'
+  | 'wonder'
+  | 'will'
+  | 'going_to'
   | 'recycle'
   | 'paper'
   | 'plastic'
@@ -317,7 +337,7 @@ export type BiomeMapId =
   | 'festival'
   | 'eco_park';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -616,6 +636,7 @@ export type SpeechKey =
   | TireShopSpeechKey
   | ConstructionSpeechKey
   | StationSpeechKey
+  | LighthouseSpeechKey
   | AirportSpeechKey
   | MountainSpeechKey
   | EcoParkSpeechKey
@@ -628,7 +649,8 @@ export type SpeechKey =
   | SchoolSpeechKey
   | FamilyHomeSpeechKey
   | HomeSpeechKey
-  | FarmSpeechKey;
+  | FarmSpeechKey
+  | ObservatorySpeechKey;
 
 export type HomeSpeechKey =
   | 'home_sofa'

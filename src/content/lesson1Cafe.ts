@@ -278,11 +278,11 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   high: { id: 'high', color: '#a78bfa', position3D: [-0.3, -6.4, 0.2], iconSymbol: '⬆️' },
   windy: { id: 'windy', color: '#bae6fd', position3D: [0.0, -6.4, 0.2], iconSymbol: '🌬️' },
   // Eco-Park (own bottom row)
-  recycle: { id: 'recycle', color: '#22c55e', position3D: [-1.2, -7.8, 0.2], iconSymbol: '♻️' },
-  paper: { id: 'paper', color: '#2563eb', position3D: [-0.9, -7.8, 0.2], iconSymbol: '📰' },
-  plastic: { id: 'plastic', color: '#dc2626', position3D: [-0.6, -7.8, 0.2], iconSymbol: '🧴' },
-  glass: { id: 'glass', color: '#5eead4', position3D: [-0.3, -7.8, 0.2], iconSymbol: '🫙' },
-  energy: { id: 'energy', color: '#facc15', position3D: [0.0, -7.8, 0.2], iconSymbol: '⚡' },
+  recycle: { id: 'recycle', color: '#22c55e', position3D: [-1.2, -8.15, 0.2], iconSymbol: '♻️' },
+  paper: { id: 'paper', color: '#2563eb', position3D: [-0.9, -8.15, 0.2], iconSymbol: '📰' },
+  plastic: { id: 'plastic', color: '#dc2626', position3D: [-0.6, -8.15, 0.2], iconSymbol: '🧴' },
+  glass: { id: 'glass', color: '#5eead4', position3D: [-0.3, -8.15, 0.2], iconSymbol: '🫙' },
+  energy: { id: 'energy', color: '#facc15', position3D: [0.0, -8.15, 0.2], iconSymbol: '⚡' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔦' },
@@ -297,6 +297,26 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   inside: { id: 'inside', color: '#d97706', position3D: [-0.9, -7.1, 0.2], iconSymbol: '📥' },
   across: { id: 'across', color: '#38bdf8', position3D: [-0.6, -7.1, 0.2], iconSymbol: '🌉' },
   echo: { id: 'echo', color: '#c4b5fd', position3D: [-0.3, -7.1, 0.2], iconSymbol: '🗣️' },
+  // Lighthouse Island task
+  island: { id: 'island', color: '#84cc16', position3D: [-1.05, -7.45, 0.2], iconSymbol: '🏝️' },
+  boat: { id: 'boat', color: '#ef4444', position3D: [-0.75, -7.45, 0.2], iconSymbol: '⛵' },
+  lighthouse: { id: 'lighthouse', color: '#f8fafc', position3D: [-0.45, -7.45, 0.2], iconSymbol: '🗼' },
+  wave: { id: 'wave', color: '#22d3ee', position3D: [-0.15, -7.45, 0.2], iconSymbol: '🌊' },
+  sand: { id: 'sand', color: '#f2d9a2', position3D: [0.15, -7.45, 0.2], iconSymbol: '🏖️' },
+  safe: { id: 'safe', color: '#4ade80', position3D: [0.45, -7.45, 0.2], iconSymbol: '🛟' },
+  far: { id: 'far', color: '#818cf8', position3D: [0.75, -7.45, 0.2], iconSymbol: '🔭' },
+  near: { id: 'near', color: '#f59e0b', position3D: [1.05, -7.45, 0.2], iconSymbol: '📍' },
+  // Observatory task
+  planet: { id: 'planet', color: '#f97316', position3D: [-1.35, -7.8, 0.2], iconSymbol: '🪐' },
+  star: { id: 'star', color: '#fde047', position3D: [-1.05, -7.8, 0.2], iconSymbol: '⭐' },
+  telescope: { id: 'telescope', color: '#b45309', position3D: [-0.75, -7.8, 0.2], iconSymbol: '🔭' },
+  seed: { id: 'seed', color: '#a3744a', position3D: [-0.45, -7.8, 0.2], iconSymbol: '🌰' },
+  leaf: { id: 'leaf', color: '#22c55e', position3D: [-0.15, -7.8, 0.2], iconSymbol: '🍃' },
+  grow: { id: 'grow', color: '#84cc16', position3D: [0.15, -7.8, 0.2], iconSymbol: '🌱' },
+  discover: { id: 'discover', color: '#06b6d4', position3D: [0.45, -7.8, 0.2], iconSymbol: '🧭' },
+  wonder: { id: 'wonder', color: '#a78bfa', position3D: [0.75, -7.8, 0.2], iconSymbol: '🤔' },
+  will: { id: 'will', color: '#818cf8', position3D: [1.05, -7.8, 0.2], iconSymbol: '🔮' },
+  going_to: { id: 'going_to', color: '#f472b6', position3D: [1.35, -7.8, 0.2], iconSymbol: '📅' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
