@@ -13,6 +13,7 @@ import type { ConstructionSpeechKey } from '../content/speech/construction';
 import type { StationSpeechKey } from '../content/speech/station';
 import type { AirportSpeechKey } from '../content/speech/airport';
 import type { MountainSpeechKey } from '../content/speech/mountain';
+import type { EcoParkSpeechKey } from '../content/speech/ecoPark';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
@@ -174,7 +175,12 @@ export type ConceptId =
   | 'behind'
   | 'inside'
   | 'across'
-  | 'echo';
+  | 'echo'
+  | 'recycle'
+  | 'paper'
+  | 'plastic'
+  | 'glass'
+  | 'energy';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -308,7 +314,8 @@ export type BiomeMapId =
   | 'beach_island'
   | 'station'
   | 'airport'
-  | 'festival';
+  | 'festival'
+  | 'eco_park';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel';
 
@@ -611,6 +618,7 @@ export type SpeechKey =
   | StationSpeechKey
   | AirportSpeechKey
   | MountainSpeechKey
+  | EcoParkSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey

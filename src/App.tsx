@@ -682,6 +682,7 @@ export default function App() {
         cavern_done: { id: 'crystal', toast: '🎒 +1 💎 Crystal in backpack!' },
         airport_done: { id: 'boarding_pass', toast: '🎒 +1 🎟️ Boarding pass in backpack!' },
         mountain_done: { id: 'trail_badge', toast: '🎒 +1 🏅 Trail badge in backpack!' },
+        eco_park_done: { id: 'seedling', toast: '🎒 +1 🌱 Seedling in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1029,6 +1030,8 @@ export default function App() {
                   ? 'airport_task'
                 : activeView === 'map' && currentMapId === 'mountain'
                   ? 'mountain_task'
+                : activeView === 'map' && currentMapId === 'eco_park'
+                  ? 'eco_park_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'

@@ -277,6 +277,12 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   view: { id: 'view', color: '#38bdf8', position3D: [-0.6, -6.4, 0.2], iconSymbol: '🏞️' },
   high: { id: 'high', color: '#a78bfa', position3D: [-0.3, -6.4, 0.2], iconSymbol: '⬆️' },
   windy: { id: 'windy', color: '#bae6fd', position3D: [0.0, -6.4, 0.2], iconSymbol: '🌬️' },
+  // Eco-Park (own bottom row)
+  recycle: { id: 'recycle', color: '#22c55e', position3D: [-1.2, -7.8, 0.2], iconSymbol: '♻️' },
+  paper: { id: 'paper', color: '#2563eb', position3D: [-0.9, -7.8, 0.2], iconSymbol: '📰' },
+  plastic: { id: 'plastic', color: '#dc2626', position3D: [-0.6, -7.8, 0.2], iconSymbol: '🧴' },
+  glass: { id: 'glass', color: '#5eead4', position3D: [-0.3, -7.8, 0.2], iconSymbol: '🫙' },
+  energy: { id: 'energy', color: '#facc15', position3D: [0.0, -7.8, 0.2], iconSymbol: '⚡' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔦' },

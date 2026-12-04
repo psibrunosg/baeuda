@@ -96,6 +96,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'station',
   'airport',
   'mountain',
+  'eco_park',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -414,6 +415,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     cameraTargetOffset: [0, 0.35, -0.35],
     shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
     contactShadowScale: 26,
+    portraitPullback: 0.9,
+  },
+  eco_park: {
+    id: 'eco_park',
+    icon: '♻️',
+    label: 'Eco-Park',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 5.4, yaw: Math.PI },
+    bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
+    cameraOffset: [0, 11.4, 9.4],
+    cameraTargetOffset: [0, 0.35, -0.35],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
     portraitPullback: 0.9,
   },
   festival: {
