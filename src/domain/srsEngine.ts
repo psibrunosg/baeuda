@@ -142,6 +142,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   elevator: { icon: '↕️', label: 'Elevator', hint: 'It goes up and down' },
   check_in: { icon: '🛎️', label: 'Check in', hint: 'You arrive at the hotel' },
   check_out: { icon: '👋', label: 'Check out', hint: 'You leave the hotel' },
+  island: { icon: '🏝️', label: 'Island', hint: 'Land with water all around' },
+  boat: { icon: '⛵', label: 'Boat', hint: 'It goes on the water' },
+  lighthouse: { icon: '🗼', label: 'Lighthouse', hint: 'A tall light by the sea' },
+  wave: { icon: '🌊', label: 'Wave', hint: 'The sea goes up and down' },
+  sand: { icon: '🏖️', label: 'Sand', hint: 'It is on the beach' },
+  safe: { icon: '🛟', label: 'Safe', hint: 'Nothing bad can happen' },
+  far: { icon: '🔭', label: 'Far', hint: 'A long way from here' },
+  near: { icon: '📍', label: 'Near', hint: 'Close to here' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

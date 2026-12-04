@@ -36,6 +36,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   postcard: { id: 'postcard', icon: '🖼️', label: 'Postcard', speechKey: 'museum_word_postcard' },
   hotel_key: { id: 'hotel_key', icon: '🔑', label: 'Hotel key', speechKey: 'hotel_word_key' },
   boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
+  seashell: { id: 'seashell', icon: '🐚', label: 'Seashell', speechKey: 'lighthouse_word_shell' },
 };
 
 export interface NpcQuest {

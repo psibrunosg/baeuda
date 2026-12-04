@@ -271,6 +271,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   elevator: { id: 'elevator', color: '#c9a24b', position3D: [0.6, -6.05, 0.2], iconSymbol: '↕️' },
   check_in: { id: 'check_in', color: '#4ade80', position3D: [0.9, -6.05, 0.2], iconSymbol: '🛎️' },
   check_out: { id: 'check_out', color: '#fb923c', position3D: [1.2, -6.05, 0.2], iconSymbol: '👋' },
+  // Lighthouse Island task
+  island: { id: 'island', color: '#84cc16', position3D: [-1.05, -7.1, 0.2], iconSymbol: '🏝️' },
+  boat: { id: 'boat', color: '#ef4444', position3D: [-0.75, -7.1, 0.2], iconSymbol: '⛵' },
+  lighthouse: { id: 'lighthouse', color: '#f8fafc', position3D: [-0.45, -7.1, 0.2], iconSymbol: '🗼' },
+  wave: { id: 'wave', color: '#22d3ee', position3D: [-0.15, -7.1, 0.2], iconSymbol: '🌊' },
+  sand: { id: 'sand', color: '#f2d9a2', position3D: [0.15, -7.1, 0.2], iconSymbol: '🏖️' },
+  safe: { id: 'safe', color: '#4ade80', position3D: [0.45, -7.1, 0.2], iconSymbol: '🛟' },
+  far: { id: 'far', color: '#818cf8', position3D: [0.75, -7.1, 0.2], iconSymbol: '🔭' },
+  near: { id: 'near', color: '#f59e0b', position3D: [1.05, -7.1, 0.2], iconSymbol: '📍' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
