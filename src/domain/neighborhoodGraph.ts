@@ -42,9 +42,11 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   interior_hospital: { grants: ['thermometer'] },
   museum: { grants: ['postcard'] },
   hotel: { grants: ['hotel_key'] },
+  cavern: { grants: ['crystal'] },
   observatory: { level: 'a2', grants: ['star_chart'] },
   station: { grants: ['train_ticket'] },
   airport: { grants: ['boarding_pass'] },
+  mountain: { grants: ['trail_badge'] },
 };
 
 /**

@@ -55,10 +55,12 @@ export type GuidanceContext =
   | 'construction_task'
   | 'station_task'
   | 'airport_task'
+  | 'mountain_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
   | 'hotel_task'
+  | 'cavern_task'
   | 'observatory_task'
   | 'home_task'
   | 'constellation';
@@ -589,6 +591,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: ' asks for · tap him to listen again' },
     ],
   },
+  cavern_task: {
+    onboarding: [{ text: 'Toque no que a geóloga pedir · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'geologist', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'geologist', highlight: true },
+      { text: ' asks for · tap her to listen again' },
+    ],
+  },
   airport_task: {
     onboarding: [{ text: 'Toque no que a atendente do aeroporto pedir · toque nela para ouvir de novo' }],
     blended: [
@@ -601,6 +617,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'attendant', highlight: true },
       { text: ' asks for · tap the attendant to listen again' },
+    ],
+  },
+  mountain_task: {
+    onboarding: [{ text: 'Toque no que o guarda-florestal pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'ranger', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'ranger', highlight: true },
+      { text: ' asks for · tap the ranger to listen again' },
     ],
   },
   home_task: {

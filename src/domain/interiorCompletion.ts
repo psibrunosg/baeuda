@@ -74,6 +74,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['key', 'elevator', 'pillow', 'towel', 'check_in', 'check_out'],
     heard: ['reservation', 'room', 'floor', 'bed'],
   },
+  cavern_done: {
+    activityId: 'cavern',
+    concepts: ['blue', 'purple', 'green', 'red'],
+    heard: ['dark', 'light', 'shine', 'glow', 'under', 'behind', 'inside', 'across', 'echo'],
+  },
   observatory_done: {
     activityId: 'observatory',
     concepts: ['seed', 'water', 'leaf', 'telescope', 'planet', 'star'],
@@ -83,6 +88,11 @@ export const INTERIOR_TASKS: Partial<
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
     heard: ['aisle_seat', 'delayed', 'customs'],
+  },
+  mountain_done: {
+    activityId: 'map_mountain',
+    concepts: ['trail', 'climb', 'view', 'high'],
+    heard: ['windy', 'cold'],
   },
 };
 

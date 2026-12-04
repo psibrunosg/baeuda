@@ -35,8 +35,10 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   thermometer: { id: 'thermometer', icon: '🌡️', label: 'Thermometer', speechKey: 'hospital_word_thermometer' },
   postcard: { id: 'postcard', icon: '🖼️', label: 'Postcard', speechKey: 'museum_word_postcard' },
   hotel_key: { id: 'hotel_key', icon: '🔑', label: 'Hotel key', speechKey: 'hotel_word_key' },
+  crystal: { id: 'crystal', icon: '💎', label: 'Crystal', speechKey: 'cavern_word_crystal' },
   star_chart: { id: 'star_chart', icon: '🗺️', label: 'Star map', speechKey: 'observatory_word_star' },
   boarding_pass: { id: 'boarding_pass', icon: '🎟️', label: 'Boarding pass', speechKey: 'airport_word_boarding_pass' },
+  trail_badge: { id: 'trail_badge', icon: '🏅', label: 'Trail badge', speechKey: 'mountain_word_badge' },
 };
 
 export interface NpcQuest {

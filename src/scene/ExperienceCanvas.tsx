@@ -57,6 +57,8 @@ const MuseumInteriorMap = lazy(() => import('./maps/MuseumInteriorMap'));
 const HotelInteriorMap = lazy(() => import('./maps/HotelInteriorMap'));
 const ObservatoryMap = lazy(() => import('./maps/ObservatoryMap'));
 const AirportMap = lazy(() => import('./maps/AirportMap'));
+const MountainBiomeMap = lazy(() => import('./maps/MountainBiomeMap'));
+const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
 export type CameraMode = 'fixed_2_5d' | 'overview';
@@ -390,7 +392,8 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
   const isExteriorMap = isMap && mapConfig.kind === 'exterior';
   const isInteriorMap = isMap && mapConfig.kind === 'interior';
   const isOutdoor = isExteriorMap || isMarket || isPlaza;
-  const isNightOutdoor = isOutdoor && props.timeOfDay === 'night';
+  // the cavern is underground: it borrows the night lights (its sky stays hidden)
+  const isNightOutdoor = (isOutdoor && props.timeOfDay === 'night') || (isMap && currentMapId === 'cavern');
   const isRainyOutdoor = isOutdoor && props.weather === 'rainy';
 
   const effectiveAnchor: CameraAnchorId = isMap
@@ -755,6 +758,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
         </Suspense>
       )}
 
+      {isMap && currentMapId === 'cavern' && (
+        <Suspense fallback={null}>
+          <CavernBiomeMap
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
       {isMap && currentMapId === 'observatory' && (
         <Suspense fallback={null}>
           <ObservatoryMap
@@ -785,6 +801,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'airport' && (
         <Suspense fallback={null}>
           <AirportMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'mountain' && (
+        <Suspense fallback={null}>
+          <MountainBiomeMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}

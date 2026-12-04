@@ -92,9 +92,11 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'interior_hospital',
   'museum',
   'hotel',
+  'cavern',
   'observatory',
   'station',
   'airport',
+  'mountain',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -374,18 +376,21 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     cameraTargetOffset: [0, 0.35, -0.35],
     shadowFrustum: { left: -16, right: 16, top: 14, bottom: -14, far: 40 },
     contactShadowScale: 28,
+    portraitPullback: 0.9,
   },
   cavern: {
     id: 'cavern',
     icon: '💎',
     label: 'Echo Cavern',
     kind: 'interior',
-    defaultSpawn: { x: 0, y: 0.06, z: 5.5, yaw: Math.PI },
-    bounds: { minX: -8, maxX: 8, minZ: -6, maxZ: 6 },
-    cameraOffset: [0, 9.2, 7.6],
-    cameraTargetOffset: [0, 0.35, -0.3],
-    shadowFrustum: { left: -10, right: 10, top: 9, bottom: -9, far: 28 },
-    contactShadowScale: 18,
+    defaultSpawn: { x: 0, y: 0.06, z: 2.4, yaw: Math.PI },
+    bounds: { minX: -5.6, maxX: 5.6, minZ: -3.2, maxZ: 4.2 },
+    cameraOffset: [0, 13.5, 8.5],
+    cameraTargetOffset: [0, 0.5, -2.95],
+    shadowFrustum: { left: -9, right: 9, top: 7, bottom: -7, far: 32 },
+    contactShadowScale: 14,
+    portraitPullback: 2.0,
+    cameraFixedZ: 2.4, // the whole cave stays framed while the avatar crosses to the north bank
     bgColor: '#13172b',
   },
   beach_island: {

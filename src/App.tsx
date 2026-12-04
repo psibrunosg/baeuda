@@ -679,8 +679,10 @@ export default function App() {
         hospital_done: { id: 'thermometer', toast: '🎒 +1 🌡️ Thermometer in backpack!' },
         museum_done: { id: 'postcard', toast: '🎒 +1 🖼️ Postcard in backpack!' },
         hotel_done: { id: 'hotel_key', toast: '🎒 +1 🔑 Hotel key in backpack!' },
+        cavern_done: { id: 'crystal', toast: '🎒 +1 💎 Crystal in backpack!' },
         observatory_done: { id: 'star_chart', toast: '🎒 +1 🗺️ Star map in backpack!' },
         airport_done: { id: 'boarding_pass', toast: '🎒 +1 🎟️ Boarding pass in backpack!' },
+        mountain_done: { id: 'trail_badge', toast: '🎒 +1 🏅 Trail badge in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1022,10 +1024,14 @@ export default function App() {
                   ? 'museum_task'
                 : activeView === 'map' && currentMapId === 'hotel'
                   ? 'hotel_task'
+                : activeView === 'map' && currentMapId === 'cavern'
+                  ? 'cavern_task'
                 : activeView === 'map' && currentMapId === 'observatory'
                   ? 'observatory_task'
                 : activeView === 'map' && currentMapId === 'airport'
                   ? 'airport_task'
+                : activeView === 'map' && currentMapId === 'mountain'
+                  ? 'mountain_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'
