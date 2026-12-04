@@ -48,7 +48,7 @@ export const MOUNTAIN_ROCKS: readonly (readonly [number, number, number])[] = [
   [-10.2, -2.9, 0.7], [-7.4, -2.9, 0.5], [-5.8, -2.95, 0.6], [-2.6, -2.95, 0.45], [2.6, -2.95, 0.5], [5.8, -2.95, 0.55],
 ];
 
-/** Decorative cave in the north-east corner. Issue #4 puts a PortalTrigger on `trigger`. */
+/** Cave in the north-east corner: the way into the Echo Cavern is on `trigger`. */
 export const MOUNTAIN_CAVE_MOUTH = {
   position: [8.6, 0, -2.5] as [number, number, number],
   trigger: [8.6, 0.08, -1.4] as [number, number, number],

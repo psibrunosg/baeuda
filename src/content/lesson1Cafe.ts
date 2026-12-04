@@ -277,6 +277,20 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   view: { id: 'view', color: '#38bdf8', position3D: [-0.6, -6.4, 0.2], iconSymbol: '🏞️' },
   high: { id: 'high', color: '#a78bfa', position3D: [-0.3, -6.4, 0.2], iconSymbol: '⬆️' },
   windy: { id: 'windy', color: '#bae6fd', position3D: [0.0, -6.4, 0.2], iconSymbol: '🌬️' },
+  // Cavern visit (two more bottom rows)
+  dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
+  light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔦' },
+  shine: { id: 'shine', color: '#fef9c3', position3D: [-0.6, -6.75, 0.2], iconSymbol: '✨' },
+  glow: { id: 'glow', color: '#a7f3d0', position3D: [-0.3, -6.75, 0.2], iconSymbol: '🌟' },
+  blue: { id: 'blue', color: '#3b82f6', position3D: [0.0, -6.75, 0.2], iconSymbol: '🔵' },
+  green: { id: 'green', color: '#22c55e', position3D: [0.3, -6.75, 0.2], iconSymbol: '🟢' },
+  purple: { id: 'purple', color: '#a855f7', position3D: [0.6, -6.75, 0.2], iconSymbol: '🟣' },
+  red: { id: 'red', color: '#ef4444', position3D: [0.9, -6.75, 0.2], iconSymbol: '🔴' },
+  under: { id: 'under', color: '#94a3b8', position3D: [1.2, -6.75, 0.2], iconSymbol: '⬇️' },
+  behind: { id: 'behind', color: '#a8a29e', position3D: [-1.2, -7.1, 0.2], iconSymbol: '🙈' },
+  inside: { id: 'inside', color: '#d97706', position3D: [-0.9, -7.1, 0.2], iconSymbol: '📥' },
+  across: { id: 'across', color: '#38bdf8', position3D: [-0.6, -7.1, 0.2], iconSymbol: '🌉' },
+  echo: { id: 'echo', color: '#c4b5fd', position3D: [-0.3, -7.1, 0.2], iconSymbol: '🗣️' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

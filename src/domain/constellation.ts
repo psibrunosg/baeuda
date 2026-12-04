@@ -164,6 +164,19 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'view',
   'high',
   'windy',
+  'dark',
+  'light',
+  'shine',
+  'glow',
+  'blue',
+  'green',
+  'purple',
+  'red',
+  'under',
+  'behind',
+  'inside',
+  'across',
+  'echo',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

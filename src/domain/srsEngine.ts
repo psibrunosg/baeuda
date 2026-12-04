@@ -147,6 +147,19 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   view: { icon: '🏞️', label: 'View', hint: 'What you can see from a place' },
   high: { icon: '⬆️', label: 'High', hint: 'Far above the ground' },
   windy: { icon: '🌬️', label: 'Windy', hint: 'The air moves a lot' },
+  dark: { icon: '🌑', label: 'Dark', hint: 'There is no light' },
+  light: { icon: '🔦', label: 'Light', hint: 'It helps you see' },
+  shine: { icon: '✨', label: 'Shine', hint: 'To send out bright light' },
+  glow: { icon: '🌟', label: 'Glow', hint: 'A soft light in the dark' },
+  blue: { icon: '🔵', label: 'Blue', hint: 'The color of the sky' },
+  green: { icon: '🟢', label: 'Green', hint: 'The color of leaves' },
+  purple: { icon: '🟣', label: 'Purple', hint: 'Blue and red together' },
+  red: { icon: '🔴', label: 'Red', hint: 'The color of a strawberry' },
+  under: { icon: '⬇️', label: 'Under', hint: 'Below something' },
+  behind: { icon: '🙈', label: 'Behind', hint: 'At the back of something' },
+  inside: { icon: '📥', label: 'Inside', hint: 'In something' },
+  across: { icon: '🌉', label: 'Across', hint: 'On the other side' },
+  echo: { icon: '🗣️', label: 'Echo', hint: 'A sound that comes back' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

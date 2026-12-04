@@ -9,7 +9,7 @@ import {
 } from '../../domain/mountainVisit';
 import type { AvatarStyle, SpeechKey, WorldMapId } from '../../domain/types';
 import { playRewardFanfare } from '../../services/soundEngine';
-import { MOUNTAIN_EXIT, MOUNTAIN_OBSTACLES, MOUNTAIN_TARGETS, MOUNTAIN_TOWN_RETURN, mountainBlocked } from '../mountainLayout';
+import { MOUNTAIN_CAVE_MOUTH, MOUNTAIN_EXIT, MOUNTAIN_OBSTACLES, MOUNTAIN_TARGETS, MOUNTAIN_TOWN_RETURN, mountainBlocked } from '../mountainLayout';
 import { Binoculars, Campfire, MountainProp, MountainStructure, TrailSign } from '../mountainProps';
 import { PortalTrigger } from '../PortalTrigger';
 import { StylizedHumanoid } from '../StylizedCharacters';
@@ -144,6 +144,15 @@ export const MountainBiomeMap = memo(function MountainBiomeMap({
 
             {hint && marked && <HintMarker {...MOUNTAIN_TARGETS[marked]} />}
 
+            <PortalTrigger
+              position={MOUNTAIN_CAVE_MOUTH.trigger}
+              radius={0.5}
+              proximityRadius={0.5}
+              color="#fbbf24"
+              avatarPoseRef={avatarPoseRef}
+              enableProximity
+              onEnter={() => onTravelToMap('cavern')}
+            />
             <PortalTrigger
               {...MOUNTAIN_EXIT}
               color="#84cc16"

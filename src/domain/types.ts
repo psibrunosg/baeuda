@@ -17,6 +17,7 @@ import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
 import type { HotelSpeechKey } from '../content/speech/hotel';
+import type { CavernSpeechKey } from '../content/speech/cavern';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -160,7 +161,20 @@ export type ConceptId =
   | 'floor'
   | 'elevator'
   | 'check_in'
-  | 'check_out';
+  | 'check_out'
+  | 'dark'
+  | 'light'
+  | 'shine'
+  | 'glow'
+  | 'blue'
+  | 'green'
+  | 'purple'
+  | 'red'
+  | 'under'
+  | 'behind'
+  | 'inside'
+  | 'across'
+  | 'echo';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -601,6 +615,7 @@ export type SpeechKey =
   | HospitalSpeechKey
   | MuseumSpeechKey
   | HotelSpeechKey
+  | CavernSpeechKey
   | BarberSpeechKey
   | SchoolSpeechKey
   | FamilyHomeSpeechKey
