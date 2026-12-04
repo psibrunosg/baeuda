@@ -681,6 +681,7 @@ export default function App() {
         museum_done: { id: 'postcard', toast: '🎒 +1 🖼️ Postcard in backpack!' },
         hotel_done: { id: 'hotel_key', toast: '🎒 +1 🔑 Hotel key in backpack!' },
         cavern_done: { id: 'crystal', toast: '🎒 +1 💎 Crystal in backpack!' },
+        observatory_done: { id: 'star_chart', toast: '🎒 +1 🗺️ Star map in backpack!' },
         airport_done: { id: 'boarding_pass', toast: '🎒 +1 🎟️ Boarding pass in backpack!' },
         mountain_done: { id: 'trail_badge', toast: '🎒 +1 🏅 Trail badge in backpack!' },
       };
@@ -1028,6 +1029,8 @@ export default function App() {
                   ? 'hotel_task'
                 : activeView === 'map' && currentMapId === 'cavern'
                   ? 'cavern_task'
+                : activeView === 'map' && currentMapId === 'observatory'
+                  ? 'observatory_task'
                 : activeView === 'map' && currentMapId === 'airport'
                   ? 'airport_task'
                 : activeView === 'map' && currentMapId === 'mountain'

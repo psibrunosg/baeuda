@@ -168,6 +168,16 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   safe: { icon: '🛟', label: 'Safe', hint: 'Nothing bad can happen' },
   far: { icon: '🔭', label: 'Far', hint: 'A long way from here' },
   near: { icon: '📍', label: 'Near', hint: 'Close to here' },
+  planet: { icon: '🪐', label: 'Planet', hint: 'It goes around a star' },
+  star: { icon: '⭐', label: 'Star', hint: 'It shines at night' },
+  telescope: { icon: '🔭', label: 'Telescope', hint: 'You see far with it' },
+  seed: { icon: '🌰', label: 'Seed', hint: 'A plant starts here' },
+  leaf: { icon: '🍃', label: 'Leaf', hint: 'Green part of a plant' },
+  grow: { icon: '🌱', label: 'Grow', hint: 'To get bigger' },
+  discover: { icon: '🧭', label: 'Discover', hint: 'You find something new' },
+  wonder: { icon: '🤔', label: 'Wonder', hint: 'You want to know' },
+  will: { icon: '🔮', label: 'Will', hint: 'It happens later' },
+  going_to: { icon: '📅', label: 'Going to', hint: 'Your plan' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

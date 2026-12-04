@@ -19,6 +19,7 @@ import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
 import type { HotelSpeechKey } from '../content/speech/hotel';
 import type { CavernSpeechKey } from '../content/speech/cavern';
+import type { ObservatorySpeechKey } from '../content/speech/observatory';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -183,7 +184,17 @@ export type ConceptId =
   | 'sand'
   | 'safe'
   | 'far'
-  | 'near';
+  | 'near'
+  | 'planet'
+  | 'star'
+  | 'telescope'
+  | 'seed'
+  | 'leaf'
+  | 'grow'
+  | 'discover'
+  | 'wonder'
+  | 'will'
+  | 'going_to';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -319,7 +330,7 @@ export type BiomeMapId =
   | 'airport'
   | 'festival';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -630,7 +641,8 @@ export type SpeechKey =
   | SchoolSpeechKey
   | FamilyHomeSpeechKey
   | HomeSpeechKey
-  | FarmSpeechKey;
+  | FarmSpeechKey
+  | ObservatorySpeechKey;
 
 export type HomeSpeechKey =
   | 'home_sofa'

@@ -300,6 +300,17 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   safe: { id: 'safe', color: '#4ade80', position3D: [0.45, -7.45, 0.2], iconSymbol: '🛟' },
   far: { id: 'far', color: '#818cf8', position3D: [0.75, -7.45, 0.2], iconSymbol: '🔭' },
   near: { id: 'near', color: '#f59e0b', position3D: [1.05, -7.45, 0.2], iconSymbol: '📍' },
+  // Observatory task
+  planet: { id: 'planet', color: '#f97316', position3D: [-1.35, -7.8, 0.2], iconSymbol: '🪐' },
+  star: { id: 'star', color: '#fde047', position3D: [-1.05, -7.8, 0.2], iconSymbol: '⭐' },
+  telescope: { id: 'telescope', color: '#b45309', position3D: [-0.75, -7.8, 0.2], iconSymbol: '🔭' },
+  seed: { id: 'seed', color: '#a3744a', position3D: [-0.45, -7.8, 0.2], iconSymbol: '🌰' },
+  leaf: { id: 'leaf', color: '#22c55e', position3D: [-0.15, -7.8, 0.2], iconSymbol: '🍃' },
+  grow: { id: 'grow', color: '#84cc16', position3D: [0.15, -7.8, 0.2], iconSymbol: '🌱' },
+  discover: { id: 'discover', color: '#06b6d4', position3D: [0.45, -7.8, 0.2], iconSymbol: '🧭' },
+  wonder: { id: 'wonder', color: '#a78bfa', position3D: [0.75, -7.8, 0.2], iconSymbol: '🤔' },
+  will: { id: 'will', color: '#818cf8', position3D: [1.05, -7.8, 0.2], iconSymbol: '🔮' },
+  going_to: { id: 'going_to', color: '#f472b6', position3D: [1.35, -7.8, 0.2], iconSymbol: '📅' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

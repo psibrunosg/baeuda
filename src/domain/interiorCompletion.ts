@@ -84,6 +84,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['blue', 'purple', 'green', 'red'],
     heard: ['dark', 'light', 'shine', 'glow', 'under', 'behind', 'inside', 'across', 'echo'],
   },
+  observatory_done: {
+    activityId: 'observatory',
+    concepts: ['seed', 'water', 'leaf', 'telescope', 'planet', 'star'],
+    heard: ['grow', 'discover', 'wonder', 'will', 'going_to'],
+  },
   airport_done: {
     activityId: 'map_airport',
     concepts: ['passport', 'boarding_pass', 'luggage', 'window_seat', 'gate'],
