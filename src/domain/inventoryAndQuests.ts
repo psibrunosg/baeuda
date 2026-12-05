@@ -44,6 +44,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   flashlight: { id: 'flashlight', icon: '🔦', label: 'Flashlight', speechKey: 'camp_word_flashlight' },
   turtle_badge: { id: 'turtle_badge', icon: '🐢', label: 'Turtle badge', speechKey: 'wild_word_turtle' },
   harvest_basket: { id: 'harvest_basket', icon: '🧺', label: 'Harvest basket', speechKey: 'orchard_word_basket' },
+  house_key: { id: 'house_key', icon: '🔑', label: 'House key', speechKey: 'hotel_word_key' },
 };
 
 export interface NpcQuest {

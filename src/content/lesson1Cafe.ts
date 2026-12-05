@@ -309,6 +309,12 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   spring: { id: 'spring', color: '#f9a8d4', position3D: [0.3, -9.2, 0.2], iconSymbol: '🌸' },
   pick: { id: 'pick', color: '#84cc16', position3D: [0.6, -9.2, 0.2], iconSymbol: '🤏' },
   basket: { id: 'basket', color: '#9a6534', position3D: [0.9, -9.2, 0.2], iconSymbol: '🧺' },
+  // City Services (own bottom row)
+  receipt: { id: 'receipt', color: '#e2e8f0', position3D: [-1.2, -9.55, 0.2], iconSymbol: '🧾' },
+  refund: { id: 'refund', color: '#16a34a', position3D: [-0.9, -9.55, 0.2], iconSymbol: '💸' },
+  rent: { id: 'rent', color: '#0f766e', position3D: [-0.6, -9.55, 0.2], iconSymbol: '🏘️' },
+  contract: { id: 'contract', color: '#64748b', position3D: [-0.3, -9.55, 0.2], iconSymbol: '📝' },
+  appointment: { id: 'appointment', color: '#f59e0b', position3D: [0.0, -9.55, 0.2], iconSymbol: '📅' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },
