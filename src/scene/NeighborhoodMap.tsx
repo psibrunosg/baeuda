@@ -17,6 +17,8 @@ import { WILDLIFE_TOWN_DOOR } from './wildlifeLayout';
 import { WildlifeTownGate } from './wildlifeProps';
 import { ORCHARD_TOWN_DOOR } from './orchardLayout';
 import { OrchardTownGate } from './orchardProps';
+import { NEWS_TOWN_DOOR } from './newsStudioLayout';
+import { NewsStudioGate } from './NewsStudioGate';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -1072,6 +1074,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('orchard_valley')}
+        />
+      )}
+      {/* North of the supermarket lane, at the head of the river: the radio studio */}
+      <NewsStudioGate isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...NEWS_TOWN_DOOR}
+          color="#38bdf8"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('news_studio')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />

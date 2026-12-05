@@ -17,6 +17,7 @@ import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
 import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
 import { ORCHARD_AUDIO_LINES } from './speech/orchard';
+import { NEWS_AUDIO_LINES } from './speech/news';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1205,6 +1206,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CAMPSITE_AUDIO_LINES,
   ...WILDLIFE_AUDIO_LINES,
   ...ORCHARD_AUDIO_LINES,
+  ...NEWS_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1420,4 +1422,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   wonder: 'observatory_word_wonder',
   will: 'observatory_word_will',
   going_to: 'observatory_word_going_to',
+  headphones: 'news_word_headphones',
+  microphone: 'news_word_microphone',
+  camera: 'news_word_camera',
+  weather: 'news_word_weather',
+  news: 'news_word_news',
+  interview: 'news_word_interview',
+  headline: 'news_word_headline',
+  live: 'news_word_live',
 };

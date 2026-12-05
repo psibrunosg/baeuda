@@ -63,6 +63,7 @@ const EcoParkMap = lazy(() => import('./maps/EcoParkMap'));
 const CampsiteMap = lazy(() => import('./maps/CampsiteMap'));
 const WildlifeParkMap = lazy(() => import('./maps/WildlifeParkMap'));
 const OrchardValleyMap = lazy(() => import('./maps/OrchardValleyMap'));
+const InteriorNewsStudio = lazy(() => import('./maps/InteriorNewsStudio'));
 const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
@@ -81,6 +82,7 @@ export interface ExperienceCanvasProps {
   locations?: Record<LocationId, LocationStatus>;
   timeOfDay?: 'day' | 'night';
   weather?: 'sunny' | 'rainy';
+  completedLessonIds?: readonly string[];
   phase: LessonPhase;
   leoAnim: LeoAnimation;
   speechRef: SpeechClockRef;
@@ -892,6 +894,21 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
           <OrchardValleyMap
             visible={isMap}
             weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'news_studio' && (
+        <Suspense fallback={null}>
+          <InteriorNewsStudio
+            visible={isMap}
+            weather={props.weather}
+            completedLessonIds={props.completedLessonIds}
             avatarStyle={props.avatarStyle}
             avatarPoseRef={avatarPoseRef}
             teleportRequest={props.teleportRequest}

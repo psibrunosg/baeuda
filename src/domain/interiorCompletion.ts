@@ -120,6 +120,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  news_done: {
+    activityId: 'interior_news_studio',
+    concepts: ['headphones', 'microphone', 'camera'],
+    heard: ['weather', 'news', 'interview', 'headline', 'live'],
+  },
 };
 
 /**
