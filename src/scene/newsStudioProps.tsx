@@ -68,14 +68,14 @@ function furnitureParts() {
     // frame of the recording booth window
     ...[0.72, 1.88].map((y) => paint(box(1.64, 0.07, 0.09), METAL, { at: [-1.95, y, -2.04] })),
     ...[-2.74, -1.95, -1.16].map((x) => paint(box(0.07, 1.16, 0.09), METAL, { at: [x, 1.3, -2.04] })),
-    // frame and sill of the street window
+    // dark frame of the weather screen
     ...[-1, 1].map((s) =>
-      paint(box(NEWS_WINDOW.width + 0.12, 0.07, 0.1), '#f1f5f9', {
+      paint(box(NEWS_WINDOW.width + 0.12, 0.07, 0.1), BLACK, {
         at: [NEWS_WINDOW.at[0], NEWS_WINDOW.at[1] + (s * NEWS_WINDOW.height) / 2, -2.04],
       }),
     ),
-    ...[-0.5, 0, 0.5].map((k) =>
-      paint(box(0.05, NEWS_WINDOW.height, 0.08), '#f1f5f9', {
+    ...[-0.5, 0.5].map((k) =>
+      paint(box(0.05, NEWS_WINDOW.height, 0.08), BLACK, {
         at: [NEWS_WINDOW.at[0] + k * NEWS_WINDOW.width, NEWS_WINDOW.at[1], -2.04],
       }),
     ),
@@ -112,6 +112,23 @@ const microphoneParts = () => [
   paint(cyl(0.085, 0.085, 0.2, 18), BLACK, { at: [0.04, 0.45, 0.09] }),
   paint(ball(0.085, 16, 12), METAL, { at: [0.04, 0.35, 0.09] }),
   paint(ring(0.09, 0.012, Math.PI * 2, 20), '#f59e0b', { rot: [HALF, 0, 0], at: [0.04, 0.42, 0.09] }),
+];
+
+/** Second jointed microphone on a floor stand, decoration only; origin on the floor. */
+const spareMicParts = () => [
+  paint(cyl(0.11, 0.13, 0.03, 18), BLACK, { at: [0, 0.015, 0] }),
+  rod([0, 0.03, 0], [0, 0.62, 0], 0.018, METAL),
+  rod([0, 0.62, 0], [0.05, 0.9, 0], 0.016, METAL),
+  rod([0.05, 0.9, 0], [-0.07, 0.99, 0.02], 0.014, METAL),
+  ...(
+    [
+      [0, 0.62, 0],
+      [0.05, 0.9, 0],
+    ] as const
+  ).map((at) => paint(ball(0.03, 10, 8), BLACK, { at })),
+  paint(cyl(0.055, 0.055, 0.13, 16), BLACK, { at: [-0.07, 0.93, 0.02] }),
+  paint(ball(0.055, 14, 10), METAL, { at: [-0.07, 0.865, 0.02] }),
+  paint(ring(0.06, 0.01, Math.PI * 2, 18), '#f59e0b', { rot: [HALF, 0, 0], at: [-0.07, 0.91, 0.02] }),
 ];
 
 /** Big red push button in its box. */
@@ -195,6 +212,7 @@ export const NEWS_GEOMETRY = {
   furniture: furnitureParts,
   headphones: headphonesParts,
   microphone: microphoneParts,
+  spareMic: spareMicParts,
   button: buttonParts,
   camera: cameraParts,
   globe: globeParts,

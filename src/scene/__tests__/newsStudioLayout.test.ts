@@ -8,6 +8,7 @@ import { newsStudioFacadeGeometry } from '../NewsStudioGate';
 import {
   NEWS_EXIT,
   NEWS_OBSTACLES,
+  NEWS_SPARE_MIC_AT,
   NEWS_TARGETS,
   NEWS_TOWN_BUILDING,
   NEWS_TOWN_DOOR,
@@ -111,6 +112,24 @@ describe('radio studio interior', () => {
     expect(clearance(path, NEWS_OBSTACLES)).toBeGreaterThanOrEqual(0.6);
   });
 
+  it.each([
+    [375, 812],
+    [1366, 768],
+  ])('keeps the spare microphone out of every target at %ix%i', (width, height) => {
+    const geometry = merge(NEWS_GEOMETRY.spareMic());
+    geometry.computeBoundingBox();
+    const mic = geometry.boundingBox!.clone().translate(new THREE.Vector3(...NEWS_SPARE_MIC_AT));
+    const camera = spawnCamera(width, height);
+    for (const id of targets) {
+      const box = hitBox(id);
+      expect(mic.intersectsBox(box), id).toBe(false);
+      const centre = box.getCenter(new THREE.Vector3());
+      const ray = new THREE.Ray(camera.position, centre.clone().sub(camera.position).normalize());
+      const point = ray.intersectBox(mic, new THREE.Vector3());
+      expect(point !== null && camera.position.distanceTo(point) < camera.position.distanceTo(centre), id).toBe(false);
+    }
+  });
+
   it('gives each target its own space', () => {
     for (const [i, a] of targets.entries()) {
       for (const b of targets.slice(i + 1)) expect(hitBox(a).intersectsBox(hitBox(b)), `${a}/${b}`).toBe(false);
@@ -201,6 +220,10 @@ describe('radio studio in the town', () => {
     for (const { npcPosition: npc } of CITY_QUESTS) {
       if (npc) expect(dist(back, [npc.x, npc.z])).toBeGreaterThan(1);
     }
+  });
+
+  it('keeps the area that opens the door north of the pavement', () => {
+    expect(door[1] + reach).toBeLessThanOrEqual(-10.0);
   });
 
   it('is reached on foot from the town spawn, round the east of the lake and along the supermarket lane', () => {

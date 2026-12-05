@@ -19,7 +19,7 @@ import {
 import type { AvatarStyle, SpeechKey, WorldMapId } from '../../domain/types';
 import { playRewardFanfare } from '../../services/soundEngine';
 import { getCafeTextures } from '../cafeTextures';
-import { NEWS_EXIT, NEWS_OBSTACLES, NEWS_TARGETS, NEWS_TOWN_RETURN } from '../newsStudioLayout';
+import { NEWS_EXIT, NEWS_OBSTACLES, NEWS_SPARE_MIC_AT, NEWS_TARGETS, NEWS_TOWN_RETURN } from '../newsStudioLayout';
 import { Booth, HeadlineCard, MixerLights, NewsProp, OnAirSign, StreetWindow, WeatherGlobe } from '../newsStudioProps';
 import { PortalTrigger } from '../PortalTrigger';
 import { StylizedHumanoid } from '../StylizedCharacters';
@@ -192,6 +192,7 @@ export const InteriorNewsStudio = memo(function InteriorNewsStudio({
               blinkOffset={1.3}
             />
             {target('anchor')}
+            <NewsProp kind="spareMic" position={NEWS_SPARE_MIC_AT} gloss />
 
             {card('card_a')}
             {card('card_b')}

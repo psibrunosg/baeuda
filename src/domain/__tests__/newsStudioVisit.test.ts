@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CONCEPT_AUDIO_KEY } from '../../content/audioManifest';
 import { NEWS_AUDIO_LINES } from '../../content/speech/news';
-import { INTERIOR_TASKS } from '../interiorCompletion';
+import { getEffectiveCoins } from '../avatarShop';
+import { INTERIOR_TASK_REWARD_COINS, INTERIOR_TASKS, recordInteriorCompletion } from '../interiorCompletion';
 import { INVENTORY_CATALOG } from '../inventoryAndQuests';
+import { createInitialProfile } from '../learnerMemory';
+import type { ConceptId } from '../types';
 import {
   cardsDated,
   cardsFor,
@@ -137,6 +140,20 @@ describe('newsStudioVisit', () => {
     }
   });
 
+  it('answers anything tapped after the show with the goodbye, never as a mistake', () => {
+    for (const bulletin of BULLETINS) {
+      for (const target of TARGETS) {
+        expect(tap(DONE, target, bulletin), target).toEqual({ state: DONE, say: 'news_done', wrong: false });
+      }
+    }
+  });
+
+  it('names each found object right after it is found', () => {
+    expect(NEWS_AUDIO_LINES.news_ask_weather.phrase).toMatch(/^Yes, the headphones!/);
+    expect(NEWS_AUDIO_LINES.news_ask_quote.phrase).toMatch(/^Yes, the microphone!/);
+    expect(NEWS_AUDIO_LINES.news_ask_onair.phrase).toMatch(/^Yes, the camera!/);
+  });
+
   it('ignores a double tap, for longer once the show is over', () => {
     const last = { target: 'sun' as const, at: 1000 };
     expect(isRepeatTap(last, 'sun', false, 1699)).toBe(true);
@@ -157,7 +174,13 @@ describe('newsStudioVisit', () => {
   it('asks in riddles and still lets the learner hear the newsroom words', () => {
     for (const bulletin of BULLETINS) {
       const spoken = missionKeys(bulletin).map((key) => NEWS_AUDIO_LINES[key].phrase.toLowerCase());
-      for (const phrase of spoken) expect(phrase).not.toMatch(/headphone|microphone|camera/);
+      // a request never names its own object (it may name the one just found)
+      for (const state of STATES) {
+        const expected = expectedTarget(state, bulletin);
+        if (expected === 'headphones' || expected === 'microphone' || expected === 'camera') {
+          expect(spoken[state.step], expected).not.toContain(expected.replace(/s$/, ''));
+        }
+      }
       for (const word of ['weather', 'news', 'interview', 'headline', 'live']) expect(spoken.join(' ')).toContain(word);
     }
     // the same question for both skies, giving neither away
@@ -167,13 +190,20 @@ describe('newsStudioVisit', () => {
     }
   });
 
-  it('records the newsroom words and hands out the press pass', () => {
+  it('records the newsroom words as heard only and hands out the press pass', () => {
     const { concepts, heard = [] } = INTERIOR_TASKS.news_done!;
-    expect(concepts).toEqual(['headphones', 'microphone', 'camera']);
-    expect(heard).toEqual(['weather', 'news', 'interview', 'headline', 'live']);
+    expect(concepts).toEqual([]);
     expect([...concepts, ...heard]).toEqual(WORDS);
     for (const id of [...concepts, ...heard]) expect(CONCEPT_AUDIO_KEY[id]).toBe(`news_word_${id}`);
     expect(INVENTORY_CATALOG[NEWS_REWARD_ID]?.speechKey).toBe('news_word_news');
+  });
+
+  it('completes the activity and pays the coins with no required word', () => {
+    const start = createInitialProfile();
+    const done = recordInteriorCompletion(start, 'news_done', '2026-12-05T12:00:00.000Z');
+    expect(done.completedLessonIds).toContain('interior_news_studio');
+    expect(getEffectiveCoins(done)).toBe(getEffectiveCoins(start) + INTERIOR_TASK_REWARD_COINS);
+    for (const id of WORDS) expect(done.constellation[id as ConceptId]?.stage, id).toBe('seed');
   });
 
   it('has a headline line that tells the new story apart from yesterday', () => {

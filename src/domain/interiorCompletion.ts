@@ -122,8 +122,9 @@ export const INTERIOR_TASKS: Partial<
   },
   news_done: {
     activityId: 'interior_news_studio',
-    concepts: ['headphones', 'microphone', 'camera'],
-    heard: ['weather', 'news', 'interview', 'headline', 'live'],
+    // the riddles never require these words: each is only heard, after its object was found
+    concepts: [],
+    heard: ['headphones', 'microphone', 'camera', 'weather', 'news', 'interview', 'headline', 'live'],
   },
 };
 

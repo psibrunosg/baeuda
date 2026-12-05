@@ -33,6 +33,9 @@ export const NEWS_OBSTACLES: readonly Aabb[] = [
   lotBox(2.3, 1.45, 0.35, 0.35), // plant
 ];
 
+/** Decorative second jointed microphone, on the floor at the presenter's side; not a target. */
+export const NEWS_SPARE_MIC_AT: [number, number, number] = [-1.07, 0, -1.4];
+
 /** Doormat inside the studio. */
 export const NEWS_EXIT = {
   position: [0, 0.04, 2.8] as [number, number, number],
@@ -41,15 +44,15 @@ export const NEWS_EXIT = {
 };
 
 /** Studio building in the town: north of the supermarket lane, east of the way along the lake's north shore to the camp. */
-export const NEWS_TOWN_BUILDING: [number, number] = [9.9, -10.7];
+export const NEWS_TOWN_BUILDING: [number, number] = [9.9, -10.85];
 
-export const NEWS_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(NEWS_TOWN_BUILDING[0], NEWS_TOWN_BUILDING[1], 0.85, 0.7)];
+export const NEWS_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(NEWS_TOWN_BUILDING[0], NEWS_TOWN_BUILDING[1], 0.85, 0.5)];
 
 export const NEWS_TOWN_DOOR = {
-  // short of z = -9.3: walking the supermarket lane never enters the studio
-  position: [9.7, 0.04, -9.8] as [number, number, number],
-  radius: 0.26,
-  proximityRadius: 0.26,
+  // north of the pavement (z -10 to -8.6): walking the supermarket lane never enters the studio
+  position: [9.7, 0.04, -10.25] as [number, number, number],
+  radius: 0.22,
+  proximityRadius: 0.22,
 };
 
 export const NEWS_TOWN_RETURN: AvatarPose = { x: 9.7, y: 0.06, z: -8.8, yaw: 0 };

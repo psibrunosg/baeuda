@@ -9,19 +9,19 @@ const CREAM = '#f3ead8';
 const METAL = '#aab4c0';
 
 /**
- * Fits the half-box of NEWS_TOWN_OBSTACLES (0.85 x 0.7), front on +z, origin at the centre of the footprint.
+ * Fits the half-box of NEWS_TOWN_OBSTACLES (0.85 x 0.5), front on +z, origin at the centre of the footprint.
  * The door sits 0.2 west of the centre, where NEWS_TOWN_DOOR is.
  */
 export function newsStudioFacadeGeometry() {
   return once('newsStudioFacade', () => ({
     solid: merge([
-      paint(rbox(1.7, 0.12, 1.4, 0.03), '#cbd5e1', { at: [0, 0.06, 0], shade: 0.3 }),
-      paint(rbox(1.6, 1.16, 1.28, 0.05, 2), CREAM, { at: [0, 0.7, 0], shade: 0.2 }),
-      paint(box(1.64, 0.28, 1.32), NAVY, { at: [0, 1.17, 0], shade: 0.15 }),
-      paint(box(1.7, 0.09, 1.38), '#e2e8f0', { at: [0, 1.355, 0] }),
+      paint(rbox(1.7, 0.12, 1, 0.03), '#cbd5e1', { at: [0, 0.06, 0], shade: 0.3 }),
+      paint(rbox(1.6, 1.16, 0.88, 0.05, 2), CREAM, { at: [0, 0.7, 0], shade: 0.2 }),
+      paint(box(1.64, 0.28, 0.92), NAVY, { at: [0, 1.17, 0], shade: 0.15 }),
+      paint(box(1.7, 0.09, 0.98), '#e2e8f0', { at: [0, 1.355, 0] }),
       // door and window frames
-      paint(rbox(0.5, 0.82, 0.04, 0.012), NAVY, { at: [-0.2, 0.53, 0.645] }),
-      paint(rbox(0.46, 0.5, 0.04, 0.012), '#f8fafc', { at: [0.42, 0.66, 0.645] }),
+      paint(rbox(0.5, 0.82, 0.04, 0.012), NAVY, { at: [-0.2, 0.53, 0.445] }),
+      paint(rbox(0.46, 0.5, 0.04, 0.012), '#f8fafc', { at: [0.42, 0.66, 0.445] }),
       // antenna mast on the roof, with its waves and a red lamp
       paint(cyl(0.12, 0.16, 0.08, 12), NAVY, { at: [0.35, 1.44, -0.15] }),
       paint(cyl(0.018, 0.035, 0.9, 8), METAL, { at: [0.35, 1.9, -0.15] }),
@@ -33,8 +33,8 @@ export function newsStudioFacadeGeometry() {
       paint(cyl(0.025, 0.025, 0.16, 8), METAL, { at: [-0.4, 1.46, -0.1] }),
     ]),
     glow: merge([
-      paint(box(0.38, 0.68, 0.015), '#e6f6ff', { at: [-0.2, 0.52, 0.672], shade: 0.2 }),
-      paint(box(0.38, 0.42, 0.015), '#e6f6ff', { at: [0.42, 0.66, 0.672], shade: 0.3 }),
+      paint(box(0.38, 0.68, 0.015), '#e6f6ff', { at: [-0.2, 0.52, 0.472], shade: 0.2 }),
+      paint(box(0.38, 0.42, 0.015), '#e6f6ff', { at: [0.42, 0.66, 0.472], shade: 0.3 }),
     ]),
   }));
 }
@@ -51,7 +51,7 @@ export function NewsStudioGate({ isNight }: { isNight: boolean }) {
     <group position={[NEWS_TOWN_BUILDING[0], 0, NEWS_TOWN_BUILDING[1]]}>
       <mesh geometry={solid} material={toyMaterial()} castShadow receiveShadow />
       <mesh geometry={glow} material={houseGlassMaterial(isNight)} />
-      <Sign texture={sign} size={[1.3, 0.25]} fallback={NAVY} position={[0, 1.17, 0.672]} />
+      <Sign texture={sign} size={[1.3, 0.25]} fallback={NAVY} position={[0, 1.17, 0.472]} />
     </group>
   );
 }

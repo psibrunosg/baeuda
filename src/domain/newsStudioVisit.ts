@@ -58,7 +58,10 @@ const ACTIVITY_HEADLINES: Record<string, HeadlineId> = {
   map_station: 'station',
 };
 
-/** `completedLessonIds` grows at the end, so the last recognised one is what has just happened. */
+/**
+ * The last recognised activity in `completedLessonIds` makes the headline. The list keeps the order of
+ * FIRST completion only: doing an activity again does not change the headline.
+ */
 export function latestHeadline(completedLessonIds: readonly string[]): HeadlineId {
   for (let i = completedLessonIds.length - 1; i >= 0; i--) {
     const headline = ACTIVITY_HEADLINES[completedLessonIds[i]!];
@@ -131,12 +134,14 @@ function recast(state: NewsState, target: Exclude<NewsTarget, 'anchor'>): NewsSp
 
 export function tap(state: NewsState, target: NewsTarget, bulletin: NewsBulletin): NewsTap {
   const expected = expectedTarget(state, bulletin);
+  // the show is over: anything tapped just hears the goodbye again, with no "not yet"
+  if (expected === null) return { state, say: 'news_done', wrong: false };
   if (target === expected) {
     const next = { step: state.step + 1 };
     return { state: next, say: promptKey(next, bulletin), wrong: false };
   }
   if (target === 'anchor') return { state, say: promptKey(state, bulletin), wrong: false };
-  return { state, say: recast(state, target), wrong: expected !== null };
+  return { state, say: recast(state, target), wrong: true };
 }
 
 /** A double tap must not count as a mistake, nor talk over the final line. */
