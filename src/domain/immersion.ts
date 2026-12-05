@@ -61,6 +61,7 @@ export type GuidanceContext =
   | 'campsite_task'
   | 'wildlife_task'
   | 'orchard_task'
+  | 'town_hall_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -692,6 +693,28 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'farmer', highlight: true },
       { text: ' asks for · tap the farmer to listen again' },
+    ],
+  },
+  town_hall_task: {
+    onboarding: [{ text: 'Fale com a prefeita · ouça os moradores · vote · peça com educação' }],
+    blended: [
+      { text: 'Fale com a ' },
+      { text: 'mayor', highlight: true },
+      { text: ' · ouça cada ' },
+      { text: 'opinion', highlight: true },
+      { text: ' · ' },
+      { text: 'vote', highlight: true },
+      { text: ' · peça com ' },
+      { text: 'Could we…?', highlight: true },
+    ],
+    immersive: [
+      { text: 'Talk to the ' },
+      { text: 'mayor', highlight: true },
+      { text: ' · hear each ' },
+      { text: 'opinion', highlight: true },
+      { text: ' · ' },
+      { text: 'vote', highlight: true },
+      { text: ' · ask politely' },
     ],
   },
   eco_park_task: {
