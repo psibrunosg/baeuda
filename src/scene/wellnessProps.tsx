@@ -8,9 +8,11 @@ import { Sign, signTexture, write } from './maps/stationSigns';
 import { ball, box, cyl, lathe, merge, once, paint, ring, toyMaterial } from './toyKit';
 import { treeCanopyGeometry, treeTrunkGeometry } from './toyProps';
 import {
+  WELLNESS_BANKS,
   WELLNESS_DECK,
   WELLNESS_PAVILION_AT,
   WELLNESS_POOL,
+  WELLNESS_RIM,
   WELLNESS_ROOF_Y,
   WELLNESS_STONES,
   WELLNESS_TARGETS,
@@ -76,8 +78,12 @@ const rimGeometry = () =>
   geo('poolRim', () => {
     const [w, d] = WELLNESS_POOL.size;
     return [
-      ...[-d / 2, d / 2].map((z) => paint(box(w + 0.16, 0.06, 0.16), STONE, { at: [0, 0.03, z] })),
-      ...[-w / 2, w / 2].map((x) => paint(box(0.16, 0.06, d - 0.16), STONE, { at: [x, 0.03, 0] })),
+      paint(box(w + WELLNESS_RIM, 0.06, WELLNESS_RIM), STONE, { at: [0, 0.03, -d / 2] }),
+      // the front edge stops at the deck, which would be cut by it
+      ...WELLNESS_BANKS.map(([x0, x1]) =>
+        paint(box(x1 - x0, 0.06, WELLNESS_RIM), STONE, { at: [(x0 + x1) / 2 - WELLNESS_POOL.at[0], 0.03, d / 2] }),
+      ),
+      ...[-w / 2, w / 2].map((x) => paint(box(WELLNESS_RIM, 0.06, d - WELLNESS_RIM), STONE, { at: [x, 0.03, 0] })),
     ];
   });
 
@@ -222,14 +228,22 @@ export function ProgressLotus({ count }: { count: number }) {
 
 // ------------------------------------------------------------------ yoga mat
 
+/** [z, mat, inset, roll, roll core]: two mats side by side, one violet and one orange. */
+const MATS = [
+  [-0.26, '#8b5cf6', '#a78bfa', '#7c3aed', '#c4b5fd'],
+  [0.26, '#ea580c', '#fb923c', '#c2410c', '#fdba74'],
+] as const;
+
 const matGeometry = () =>
-  geo('mat', () => [
-    paint(box(0.98, 0.025, 0.62), '#8b5cf6', { at: [-0.08, 0.013, 0], shade: 0 }),
-    paint(box(0.84, 0.008, 0.48), '#a78bfa', { at: [-0.08, 0.027, 0], shade: 0 }),
-    // the rolled end
-    paint(cyl(0.08, 0.08, 0.64, 14), '#7c3aed', { rot: [HALF, 0, 0], at: [0.46, 0.08, 0] }),
-    paint(cyl(0.035, 0.035, 0.65, 10), '#c4b5fd', { rot: [HALF, 0, 0], at: [0.46, 0.08, 0] }),
-  ]);
+  geo('mat', () =>
+    MATS.flatMap(([z, mat, inset, roll, core]) => [
+      paint(box(0.98, 0.025, 0.46), mat, { at: [-0.08, 0.013, z], shade: 0 }),
+      paint(box(0.84, 0.008, 0.34), inset, { at: [-0.08, 0.027, z], shade: 0 }),
+      // the rolled end
+      paint(cyl(0.08, 0.08, 0.47, 14), roll, { rot: [HALF, 0, 0], at: [0.46, 0.08, z] }),
+      paint(cyl(0.035, 0.035, 0.48, 10), core, { rot: [HALF, 0, 0], at: [0.46, 0.08, z] }),
+    ]),
+  );
 
 export function YogaMat() {
   return <Toy geometry={matGeometry()} />;

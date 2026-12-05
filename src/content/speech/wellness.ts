@@ -52,13 +52,13 @@ const line = (key: WellnessSpeechKey, phrase: string, ms: number): SpeechLine =>
 
 export const WELLNESS_AUDIO_LINES: Record<WellnessSpeechKey, SpeechLine> = {
   wellness_welcome: line('wellness_welcome', "Welcome to the Wellness Garden! I'm Robin. Tap me to start.", 4500),
-  wellness_ask_stressed: line('wellness_ask_stressed', 'I feel stressed today. Have you tried yoga? Touch the place where we can stretch.', 6000),
-  wellness_ask_tired: line('wellness_ask_tired', 'That helps! But now I am tired. If I were you, I would make something warm to drink.', 6000),
+  wellness_ask_stressed: line('wellness_ask_stressed', 'You look stressed. Have you tried yoga? Touch the place where we can stretch.', 5600),
+  wellness_ask_tired: line('wellness_ask_tired', 'That helps! Are you tired now? If I were you, I would make something warm to drink.', 6000),
   wellness_ask_worried: line('wellness_ask_worried', 'Thank you. My friend is worried. They should talk to someone. Where can two people sit and talk?', 6600),
   wellness_ask_sound: line('wellness_ask_sound', 'Good idea. Take a break and listen. What rings softly in the wind?', 4800),
   wellness_ask_calm: line('wellness_ask_calm', 'Lovely. To feel calm, you should watch the fish. Where are they?', 4600),
   wellness_ask_grateful: line('wellness_ask_grateful', "I feel calm now. I am grateful for our garden. Let's pick some mint for the tea.", 5600),
-  wellness_done: line('wellness_done', 'Thank you! I am grateful for your good advice. Remember to take a break.', 5000),
+  wellness_done: line('wellness_done', 'Thank you for your help! I am grateful. Remember to take a break.', 4500),
   wellness_that_mat: line('wellness_that_mat', 'That is the yoga mat.', 1600),
   wellness_that_teapot: line('wellness_that_teapot', 'That is the teapot.', 1400),
   wellness_that_bench: line('wellness_that_bench', 'That is the bench.', 1300),

@@ -25,7 +25,7 @@ export interface WellnessSpot extends TapSpot {
 /** A ring around the open garden, so every straight walk between stands of the mission is free. */
 export const WELLNESS_TARGETS: Record<WellnessTarget, WellnessSpot> = {
   guide: { at: [-1.6, 0, 4.4], hit: [0.9, 1.35, 0.6], stand: [-0.5, 4.1] },
-  mat: { at: [-1.4, 0.05, -0.9], hit: [1.2, 0.6, 0.9], stand: [-0.6, 0.9] },
+  mat: { at: [-1.4, 0.05, -0.9], hit: [1.2, 0.6, 1.05], stand: [-0.6, 0.9] },
   teapot: { at: [1.8, 0.05, -0.7], hit: [1.0, 1.0, 0.7], stand: [0.4, 0.3] },
   bench: { at: [2.2, 0, 0.9], hit: [1.2, 1.0, 0.6], stand: [0.8, 1.2] },
   chimes: { at: [-2.3, 0, 1.1], hit: [0.9, 1.7, 0.6], stand: [-0.9, 1.5] },
@@ -42,6 +42,16 @@ export const WELLNESS_ROOF_Y = 1.25;
 /** Flat walkable deck under the mat and the teapot; its top stays at the mat's and teapot's `at` height. */
 export const WELLNESS_DECK = { at: [0.2, -0.85] as [number, number], size: [5.2, 2.2] as [number, number] };
 export const WELLNESS_POOL = { at: [0.2, -2.7] as [number, number], size: [7.6, 2.4] as [number, number] };
+/** Width of the stone rim around the pool. */
+export const WELLNESS_RIM = 0.16;
+
+const rimMinX = WELLNESS_POOL.at[0] - (WELLNESS_POOL.size[0] + WELLNESS_RIM) / 2;
+const rimMaxX = WELLNESS_POOL.at[0] + (WELLNESS_POOL.size[0] + WELLNESS_RIM) / 2;
+/** [minX, maxX] of the two stretches of the pool front that the deck does not cover. */
+export const WELLNESS_BANKS: readonly (readonly [number, number])[] = [
+  [rimMinX, WELLNESS_DECK.at[0] - WELLNESS_DECK.size[0] / 2],
+  [WELLNESS_DECK.at[0] + WELLNESS_DECK.size[0] / 2, rimMaxX],
+];
 /** Where the cup of mint tea shows up once the visit is done, beside the teapot. */
 export const WELLNESS_TEA_AT: [number, number, number] = [1.45, 0.55, -0.55];
 
@@ -62,10 +72,22 @@ export const WELLNESS_TREES: readonly (readonly [number, number, number])[] = [
 const at = (id: WellnessTarget, halfW: number, halfD: number): Aabb =>
   lotBox(WELLNESS_TARGETS[id].at[0], WELLNESS_TARGETS[id].at[2], halfW, halfD);
 
+/** Reflecting pool and pergola. The boxes overlap, so no seam between them is walkable. */
+export const WELLNESS_WATER: readonly Aabb[] = [
+  { minX: -8, maxX: 8, minZ: -8, maxZ: WELLNESS_BACK_Z },
+  // beside the deck the water and its rim come further forward
+  ...WELLNESS_BANKS.map(([minX, maxX]) => ({
+    minX,
+    maxX,
+    minZ: -8,
+    maxZ: WELLNESS_POOL.at[1] + (WELLNESS_POOL.size[1] + WELLNESS_RIM) / 2,
+  })),
+];
+
 export const WELLNESS_OBSTACLES: readonly Aabb[] = [
-  { minX: -8, maxX: 8, minZ: -8, maxZ: WELLNESS_BACK_Z }, // reflecting pool and pergola
+  ...WELLNESS_WATER,
   at('guide', 0.35, 0.25),
-  at('mat', 0.6, 0.45),
+  at('mat', 0.6, 0.53),
   at('teapot', 0.55, 0.4),
   at('bench', 0.6, 0.35),
   at('chimes', 0.45, 0.35),

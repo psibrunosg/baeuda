@@ -8,16 +8,20 @@ import { SCHOOL_TOWN_DOOR } from '../schoolLayout';
 import { isWaterBlocked, TOWN_OBSTACLES } from '../townObstacles';
 import {
   WELLNESS_BACK_Z,
+  WELLNESS_BANKS,
+  WELLNESS_DECK,
   WELLNESS_EXIT,
   WELLNESS_MAP_CONFIG as config,
   WELLNESS_OBSTACLES,
   WELLNESS_PAVILION_AT,
+  WELLNESS_POOL,
   WELLNESS_ROOF_Y,
   WELLNESS_TARGETS,
   WELLNESS_TEA_AT,
   WELLNESS_TOWN_DOOR,
   WELLNESS_TOWN_RETURN,
   WELLNESS_TREES,
+  WELLNESS_WATER,
   wellnessBlocked,
   type WellnessSpot,
 } from '../wellnessLayout';
@@ -137,10 +141,35 @@ describe('wellness garden map', () => {
   it('keeps obstacles apart so none can trap the avatar', () => {
     for (const [i, a] of WELLNESS_OBSTACLES.entries()) {
       for (const b of WELLNESS_OBSTACLES.slice(i + 1)) {
+        // the water boxes are one area and overlap on purpose
+        if (WELLNESS_WATER.includes(a) && WELLNESS_WATER.includes(b)) continue;
         const apart = a.maxX < b.minX || b.maxX < a.minX || a.maxZ < b.minZ || b.maxZ < a.minZ;
         expect(apart, `${JSON.stringify(a)} ${JSON.stringify(b)}`).toBe(true);
       }
     }
+  });
+
+  it('keeps the avatar out of all the water the deck does not cover', () => {
+    const [px, pz] = WELLNESS_POOL.at;
+    const [pw, pd] = WELLNESS_POOL.size;
+    const [dx] = WELLNESS_DECK.at;
+    const [dw] = WELLNESS_DECK.size;
+    const inWater = ([x, z]: Pt) => Math.abs(x - px) < pw / 2 && Math.abs(z - pz) < pd / 2 && Math.abs(x - dx) > dw / 2;
+    for (let x = px - pw / 2 + 0.01; x < px + pw / 2; x += 0.05) {
+      for (let z = pz - pd / 2 + 0.01; z < pz + pd / 2; z += 0.05) {
+        if (inWater([x, z])) expect(wellnessBlocked(x, z), `${x} ${z}`).toBe(true);
+      }
+    }
+    for (const tapped of [[-3.2, -1.7], [3.5, -1.7]] as const) {
+      expect(inWater(tapped)).toBe(true);
+      for (const from of [spawn, ...spots.map(([, s]) => s.stand)]) {
+        for (const p of walk(from, tapped).path) expect(inWater(p), `${from} to ${tapped}`).toBe(false);
+      }
+    }
+    // the front rim leaves the whole deck clear
+    const [[, west], [east]] = WELLNESS_BANKS as [[number, number], [number, number]];
+    expect(west).toBeCloseTo(dx - dw / 2);
+    expect(east).toBeCloseTo(dx + dw / 2);
   });
 
   it('walks the mission by tapping, clear of everything', () => {

@@ -310,7 +310,7 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   pick: { id: 'pick', color: '#84cc16', position3D: [0.6, -9.2, 0.2], iconSymbol: '🤏' },
   basket: { id: 'basket', color: '#9a6534', position3D: [0.9, -9.2, 0.2], iconSymbol: '🧺' },
   // Wellness Garden (own bottom row)
-  stressed: { id: 'stressed', color: '#f87171', position3D: [-1.2, -9.55, 0.2], iconSymbol: '😣' },
+  stressed: { id: 'stressed', color: '#f87171', position3D: [-1.2, -9.55, 0.2], iconSymbol: '🤯' },
   calm: { id: 'calm', color: '#67e8f9', position3D: [-0.9, -9.55, 0.2], iconSymbol: '😌' },
   worried: { id: 'worried', color: '#a78bfa', position3D: [-0.6, -9.55, 0.2], iconSymbol: '😟' },
   grateful: { id: 'grateful', color: '#fbbf24', position3D: [-0.3, -9.55, 0.2], iconSymbol: '🙏' },
