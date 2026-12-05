@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { getCafeGeometries } from './cafeGeometries';
 import { getCafeTextures } from './cafeTextures';
 import { useMapFrame } from './mapVisibility';
+import { Sign, signTexture, write } from './maps/stationSigns';
 import { ball, box, cyl, lathe, merge, once, paint, ring, toyMaterial } from './toyKit';
 import { treeCanopyGeometry, treeTrunkGeometry } from './toyProps';
 import {
@@ -14,6 +15,7 @@ import {
   WELLNESS_STONES,
   WELLNESS_TARGETS,
   WELLNESS_TEA_AT,
+  WELLNESS_TOWN_DOOR,
   WELLNESS_TREES,
 } from './wellnessLayout';
 import { Scatter } from './wildlifeProps';
@@ -505,5 +507,31 @@ export function HerbBed() {
         <Scatter geometry={sprigGeometry()} spots={SPRIGS} />
       </group>
     </>
+  );
+}
+
+// ------------------------------------------------------------------ the garden gate, in town
+
+const gateParts = () => [
+  ...[-0.62, 0.62].map((x) => paint(box(0.12, 1.2, 0.12), DARK_WOOD, { at: [x, 0.6, 0] })),
+  paint(box(1.5, 0.36, 0.1), LEAF, { at: [0, 1.28, 0] }),
+  // a pot of mint on the side away from the street
+  paint(cyl(0.2, 0.15, 0.24, 12), POT, { at: [0.95, 0.12, 0] }),
+  ...[-0.08, 0.08].map((x) => sprigGeometry().clone().translate(0.95 + x, 0.22, 0)),
+];
+
+/** Arch and mint pot behind the town portal. Decoration only: no collider. */
+export function WellnessTownGate() {
+  const [x, , z] = WELLNESS_TOWN_DOOR.position;
+  const texture = signTexture('wellness:town', 512, 112, (c) => {
+    c.fillStyle = LEAF;
+    c.fillRect(0, 0, 512, 112);
+    write(c, 'WELLNESS 🌿', 256, 58, 60, '#fff7e6');
+  });
+  return (
+    <group position={[x, 0.04, z - 0.55]}>
+      <mesh geometry={geo('townGate', gateParts)} material={toyMaterial()} castShadow raycast={noRaycast} />
+      <Sign texture={texture} size={[1.4, 0.3]} fallback={LEAF} position={[0, 1.28, 0.056]} />
+    </group>
   );
 }

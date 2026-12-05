@@ -16,7 +16,6 @@ import { PortalTrigger } from '../PortalTrigger';
 import { StylizedHumanoid } from '../StylizedCharacters';
 import {
   WELLNESS_EXIT,
-  WELLNESS_MAP_CONFIG,
   WELLNESS_OBSTACLES,
   WELLNESS_TARGETS,
   WELLNESS_TOWN_RETURN,
@@ -34,14 +33,12 @@ import {
   YogaMat,
 } from '../wellnessProps';
 import { WorldMapBase, type WorldMapBaseRenderApi } from '../WorldMapBase';
-import type { AvatarPose, WorldMapConfig } from '../worldNavigation';
+import { WORLD_MAP_REGISTRY, type AvatarPose } from '../worldNavigation';
 import { HintMarker } from './bakeryProps';
 import { Target } from './InteriorTarget';
 
 const HINT_MS = 5000;
 const WELCOME_MS = 600;
-// TODO(#35, wiring): use WORLD_MAP_REGISTRY.wellness_garden and drop the casts once the id and speech keys are registered.
-const CONFIG: WorldMapConfig = { ...WELLNESS_MAP_CONFIG, id: WELLNESS_MAP_CONFIG.id as string as WorldMapId };
 
 export interface WellnessGardenMapProps {
   visible: boolean;
@@ -77,7 +74,7 @@ export const WellnessGardenMap = memo(function WellnessGardenMap({
   useEffect(() => {
     welcomeRef.current = window.setTimeout(() => {
       waveRef.current = 1.6;
-      exploreRef.current?.('wellness_welcome' as string as SpeechKey);
+      exploreRef.current?.('wellness_welcome');
     }, WELCOME_MS);
     return () => window.clearTimeout(welcomeRef.current);
     // Once per visit; only refs are read.
@@ -115,7 +112,7 @@ export const WellnessGardenMap = memo(function WellnessGardenMap({
     }
     const finished = !wasDone && teaReady(result.state);
     waveRef.current = finished ? 2.8 : 1.6;
-    api.onTriggerExplore(result.say as string as SpeechKey, [at[0], at[1] + 0.08, at[2]]);
+    api.onTriggerExplore(result.say, [at[0], at[1] + 0.08, at[2]]);
     if (finished) playRewardFanfare();
   };
 
@@ -123,7 +120,7 @@ export const WellnessGardenMap = memo(function WellnessGardenMap({
 
   return (
     <WorldMapBase
-      config={CONFIG}
+      config={WORLD_MAP_REGISTRY.wellness_garden}
       obstacles={WELLNESS_OBSTACLES}
       customBlocker={wellnessBlocked}
       visible={visible}

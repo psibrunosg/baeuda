@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { CONCEPT_AUDIO_KEY } from '../../content/audioManifest';
 import { WELLNESS_AUDIO_LINES } from '../../content/speech/wellness';
+import { WELLNESS_MAP_CONFIG } from '../../scene/wellnessLayout';
+import { WORLD_MAP_REGISTRY } from '../../scene/worldNavigation';
+import { INTERIOR_TASKS } from '../interiorCompletion';
+import { INVENTORY_CATALOG } from '../inventoryAndQuests';
+import { PLACES } from '../neighborhoodGraph';
 import {
   expectedTarget,
   INITIAL,
@@ -7,6 +13,7 @@ import {
   promptKey,
   tap,
   teaReady,
+  WELLNESS_REWARD_ID,
   WELLNESS_STEPS,
   type WellnessItem,
 } from '../wellnessVisit';
@@ -87,5 +94,19 @@ describe('wellnessVisit', () => {
       expect(spoken, word).toContain(word);
       expect(WELLNESS_AUDIO_LINES[`wellness_word_${word}`].phrase.toLowerCase()).toContain(word);
     }
+  });
+
+  it('rewards the mint tea and records the feelings as only heard', () => {
+    expect(INVENTORY_CATALOG[WELLNESS_REWARD_ID]?.speechKey).toBe('wellness_word_tea');
+    expect(PLACES.wellness_garden?.grants).toEqual([WELLNESS_REWARD_ID]);
+    const { concepts, heard = [] } = INTERIOR_TASKS.wellness_done!;
+    expect(concepts).toEqual([]);
+    expect(heard).toEqual(['stressed', 'calm', 'worried', 'grateful', 'tired']);
+    for (const id of heard) expect(CONCEPT_AUDIO_KEY[id]).toBe(`wellness_word_${id}`);
+  });
+
+  it('registers the same map config as the layout', () => {
+    // the registry cannot import the layout, which imports it back for lotBox
+    expect(WORLD_MAP_REGISTRY.wellness_garden).toEqual(WELLNESS_MAP_CONFIG);
   });
 });
