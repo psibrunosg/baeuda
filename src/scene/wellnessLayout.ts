@@ -30,7 +30,7 @@ export const WELLNESS_TARGETS: Record<WellnessTarget, WellnessSpot> = {
   bench: { at: [2.2, 0, 0.9], hit: [1.2, 1.0, 0.6], stand: [0.8, 1.2] },
   chimes: { at: [-2.3, 0, 1.1], hit: [0.9, 1.7, 0.6], stand: [-0.9, 1.5] },
   pond: { at: [2.0, 0, 2.7], hit: [1.3, 0.6, 1.0], stand: [0.5, 2.5] },
-  herbs: { at: [-2.3, 0, 2.8], hit: [1.1, 0.7, 0.8], stand: [-0.9, 2.8] },
+  herbs: { at: [-2.1, 0, 2.4], hit: [1.1, 0.7, 0.8], stand: [-0.8, 2.4] },
 };
 
 /** The garden ends here; the reflecting pool and the pergola are behind. No fish in this water. */
@@ -45,12 +45,13 @@ export const WELLNESS_POOL = { at: [0.2, -2.7] as [number, number], size: [7.6, 
 /** Where the cup of mint tea shows up once the visit is done, beside the teapot. */
 export const WELLNESS_TEA_AT: [number, number, number] = [1.45, 0.55, -0.55];
 
-/** [x, z, scale]. Stepping stones from the exit (west) into the middle and up to the deck. */
-export const WELLNESS_STONES: readonly (readonly [number, number, number])[] = Array.from({ length: 12 }, (_, i) => {
-  const z = 6.2 - i * 0.54;
-  const x = -1.7 * Math.min(Math.max((z - 3.2) / 2.2, 0), 1) + (i % 2 ? 0.12 : -0.12);
-  return [x, z, 0.9 + (i % 3) * 0.1] as const;
-});
+/** [x, z, scale]. Stepping stones from the exit (east of the spawn) into the middle and up to the deck. */
+export const WELLNESS_STONES: readonly (readonly [number, number, number])[] = [
+  [1.15, 4.1, 1],
+  [0.72, 3.8, 0.9],
+  [0.32, 3.45, 1.1],
+  ...Array.from({ length: 6 }, (_, i) => [i % 2 ? 0.12 : -0.12, 3 - i * 0.54, 0.9 + (i % 3) * 0.1] as const),
+];
 
 /** [x, z, scale]. Garden trees past the side bounds and behind the pool. */
 export const WELLNESS_TREES: readonly (readonly [number, number, number])[] = [
@@ -75,9 +76,12 @@ export const WELLNESS_OBSTACLES: readonly Aabb[] = [
 export const wellnessBlocked = (x: number, z: number): boolean =>
   WELLNESS_OBSTACLES.some((o) => x > o.minX && x < o.maxX && z > o.minZ && z < o.maxZ);
 
-/** South end of the stone path, back to town. The spawn stays out of its reach. */
+/**
+ * Start of the stone path, back to town. Beside the spawn, not south of it, so the whole ring shows above
+ * the guidance pill; east of every stand, so no walk of the mission reaches it.
+ */
 export const WELLNESS_EXIT = {
-  position: [-1.7, 0.08, 5.28] as [number, number, number],
+  position: [1.6, 0.08, 4.25] as [number, number, number],
   radius: 0.42,
   proximityRadius: 0.42,
 };

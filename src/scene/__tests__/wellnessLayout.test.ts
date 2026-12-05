@@ -59,11 +59,65 @@ function walk(from: Pt, to: Pt, obstacles = WELLNESS_OBSTACLES, bounds = config.
 
 const ROUTE = WELLNESS_STEPS.map((s) => s.target);
 
+/** The follow camera of ExperienceCanvas for a fixed 2.5D map, with the avatar at [x, z]. */
+function cameraAt(width: number, height: number, [x, z]: Pt) {
+  const aspect = width / height;
+  const fov = aspect < 1 ? Math.min(42, Math.round(27 / Math.pow(aspect, 0.45))) : 27;
+  const k = aspect < 1 ? 1 + (1 - aspect) * (config.portraitPullback ?? 0) : 1;
+  const camera = new THREE.PerspectiveCamera(fov, aspect, 0.1, 200);
+  const { cameraOffset: o, cameraTargetOffset: t } = config;
+  camera.position.set(x + o[0] * k, o[1] * k, z + o[2] * k);
+  camera.lookAt(x + t[0], t[1], z + t[2]);
+  camera.updateMatrixWorld();
+  return camera;
+}
+const project = (camera: THREE.Camera, width: number, height: number, x: number, y: number, z: number) => {
+  const n = new THREE.Vector3(x, y, z).project(camera);
+  return { x: ((n.x + 1) / 2) * width, y: ((1 - n.y) / 2) * height };
+};
+
 describe('wellness garden map', () => {
   it('has the way back out of reach of the spawn and the stands', () => {
     expect(config.kind).toBe('exterior');
     expect(dist(spawn, exit)).toBeGreaterThan(WELLNESS_EXIT.proximityRadius);
     for (const [id, { stand }] of spots) expect(dist(stand, exit), id).toBeGreaterThan(WELLNESS_EXIT.proximityRadius);
+  });
+
+  it('never crosses the way back on a straight walk between the spawn and any stands', () => {
+    const stops = [spawn, ...spots.map(([, s]) => s.stand)];
+    for (const from of stops) {
+      for (const to of stops) {
+        for (const p of walk(from, to).path) expect(dist(p, exit), `${from} to ${to}`).toBeGreaterThan(WELLNESS_EXIT.proximityRadius);
+      }
+    }
+  });
+
+  it.each([
+    // width, height, top of the guidance pill as seen in the browser
+    [375, 812, 593],
+    [800, 600, 450],
+  ])('shows the whole exit ring above the guidance pill at the spawn, %ix%i', (width, height, pillTop) => {
+    const camera = cameraAt(width, height, spawn);
+    const reach = WELLNESS_EXIT.radius * 1.12; // the ring pulses
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2;
+      const [x, y, z] = WELLNESS_EXIT.position;
+      const p = project(camera, width, height, x + Math.cos(a) * reach, y + 0.04, z + Math.sin(a) * reach);
+      expect(p.x).toBeGreaterThan(0);
+      expect(p.x).toBeLessThan(width);
+      expect(p.y).toBeGreaterThan(height / 3);
+      expect(p.y).toBeLessThan(pillTop);
+    }
+  });
+
+  it('keeps the herb bed above the guidance pill when it is the next request, at 800x600', () => {
+    const camera = cameraAt(800, 600, WELLNESS_TARGETS.pond.stand);
+    const { at, hit } = WELLNESS_TARGETS.herbs;
+    for (const dx of [-0.5, 0.5]) {
+      for (const dz of [-0.5, 0.5]) {
+        expect(project(camera, 800, 600, at[0] + dx * hit[0], at[1], at[2] + dz * hit[2]).y).toBeLessThan(450);
+      }
+    }
   });
 
   it('keeps the targets near the middle and the scenery out of reach', () => {
@@ -107,21 +161,8 @@ describe('wellness garden map', () => {
     [375, 812, 200, 190],
     [1366, 768, 100, 130],
   ])('keeps targets on screen and clear of the HUD at %ix%i', (width, height, top, bottom) => {
-    const cameraAt = ([x, z]: Pt) => {
-      const aspect = width / height;
-      const fov = aspect < 1 ? Math.min(42, Math.round(27 / Math.pow(aspect, 0.45))) : 27;
-      const k = aspect < 1 ? 1 + (1 - aspect) * (config.portraitPullback ?? 0) : 1;
-      const camera = new THREE.PerspectiveCamera(fov, aspect, 0.1, 200);
-      const { cameraOffset: o, cameraTargetOffset: t } = config;
-      camera.position.set(x + o[0] * k, o[1] * k, z + o[2] * k);
-      camera.lookAt(x + t[0], t[1], z + t[2]);
-      camera.updateMatrixWorld();
-      return camera;
-    };
-    const toScreen = (camera: THREE.Camera, x: number, y: number, z: number) => {
-      const n = new THREE.Vector3(x, y, z).project(camera);
-      return { x: ((n.x + 1) / 2) * width, y: ((1 - n.y) / 2) * height };
-    };
+    const eye = (at: Pt) => cameraAt(width, height, at);
+    const toScreen = (camera: THREE.Camera, x: number, y: number, z: number) => project(camera, width, height, x, y, z);
     const rectOf = (camera: THREE.Camera, { at, hit }: WellnessSpot) => {
       const corners = [-0.5, 0.5].flatMap((dx) =>
         [0, 1].flatMap((dy) => [-0.5, 0.5].map((dz) => toScreen(camera, at[0] + dx * hit[0], at[1] + dy * hit[1], at[2] + dz * hit[2]))),
@@ -142,33 +183,33 @@ describe('wellness garden map', () => {
     const centre = (camera: THREE.Camera, { at, hit }: WellnessSpot) => toScreen(camera, at[0], at[1] + hit[1] / 2, at[2]);
 
     for (const [id, spot] of spots) {
-      const rect = rectOf(cameraAt(spot.stand), spot);
+      const rect = rectOf(eye(spot.stand), spot);
       onScreen({ x: (rect.x0 + rect.x1) / 2, y: (rect.y0 + rect.y1) / 2 }, id);
       expect(rect.x1 - rect.x0, id).toBeGreaterThanOrEqual(30);
       expect(rect.y1 - rect.y0, id).toBeGreaterThanOrEqual(30);
     }
     const [ex, ey, ez] = WELLNESS_EXIT.position;
-    onScreen(toScreen(cameraAt(spawn), ex, ey, ez), 'exit');
+    onScreen(toScreen(eye(spawn), ex, ey, ez), 'exit');
 
     // The pergola shows from the way in, and the tea from where the visit ends.
-    onScreen(toScreen(cameraAt(spawn), WELLNESS_PAVILION_AT[0], WELLNESS_ROOF_Y, WELLNESS_PAVILION_AT[2]), 'pergola');
-    onScreen(toScreen(cameraAt(WELLNESS_TARGETS.herbs.stand), ...WELLNESS_TEA_AT), 'tea');
+    onScreen(toScreen(eye(spawn), WELLNESS_PAVILION_AT[0], WELLNESS_ROOF_Y, WELLNESS_PAVILION_AT[2]), 'pergola');
+    onScreen(toScreen(eye(WELLNESS_TARGETS.herbs.stand), ...WELLNESS_TEA_AT), 'tea');
 
     // Each next target shows from where the learner already is.
     let from = spawn;
     for (const id of ROUTE) {
-      onScreen(centre(cameraAt(from), WELLNESS_TARGETS[id]), `${id} from ${from}`);
+      onScreen(centre(eye(from), WELLNESS_TARGETS[id]), `${id} from ${from}`);
       from = WELLNESS_TARGETS[id].stand;
     }
     // No target's centre lands inside another's box, so a tap is never stolen.
-    for (const eye of [spawn, ...spots.map(([, s]) => s.stand)]) {
-      const camera = cameraAt(eye);
+    for (const stop of [spawn, ...spots.map(([, s]) => s.stand)]) {
+      const camera = eye(stop);
       for (const [a, sa] of spots) {
         const p = centre(camera, sa);
         for (const [b, sb] of spots) {
           if (a === b) continue;
           const r = rectOf(camera, sb);
-          expect(p.x > r.x0 && p.x < r.x1 && p.y > r.y0 && p.y < r.y1, `${a} under ${b} from ${eye}`).toBe(false);
+          expect(p.x > r.x0 && p.x < r.x1 && p.y > r.y0 && p.y < r.y1, `${a} under ${b} from ${stop}`).toBe(false);
         }
       }
     }
