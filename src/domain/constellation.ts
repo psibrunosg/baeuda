@@ -223,6 +223,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'spring',
   'pick',
   'basket',
+  'vote',
+  'agree',
+  'could',
+  'opinion',
+  'however',
+  'actually',
+  'would',
+  'council',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [
