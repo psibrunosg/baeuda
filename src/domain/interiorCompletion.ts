@@ -125,6 +125,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['broken', 'receipt', 'contract', 'key'],
     heard: ['refund', 'rent', 'appointment'],
   },
+  wellness_done: {
+    activityId: 'map_wellness_garden',
+    // the riddles ask for places and things: the feelings are only heard
+    concepts: [],
+    heard: ['stressed', 'calm', 'worried', 'grateful', 'tired'],
+  },
 };
 
 /**

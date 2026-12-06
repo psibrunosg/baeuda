@@ -103,6 +103,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'wildlife_park',
   'orchard_valley',
   'city_services',
+  'wellness_garden',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -504,6 +505,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     contactShadowScale: 10,
     portraitPullback: 0.25,
     bgColor: '#12302c',
+  },
+  wellness_garden: {
+    id: 'wellness_garden',
+    icon: '🌿',
+    label: 'Wellness Garden',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 4.4, yaw: Math.PI },
+    bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
+    cameraOffset: [0, 14, 11.5],
+    cameraTargetOffset: [0, 0.35, -2.3],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
+    portraitPullback: 0.7,
   },
   festival: {
     id: 'festival',

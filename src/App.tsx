@@ -689,6 +689,7 @@ export default function App() {
         wild_done: { id: 'turtle_badge', toast: '🎒 +1 🐢 Turtle badge in backpack!' },
         orchard_done: { id: 'harvest_basket', toast: '🎒 +1 🧺 Harvest basket in backpack!' },
         services_done: { id: 'house_key', toast: '🎒 +1 🔑 House key in backpack!' },
+        wellness_done: { id: 'mint_tea', toast: '🎒 +1 🍵 Mint tea in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1050,6 +1051,8 @@ export default function App() {
                   ? 'orchard_task'
                 : activeView === 'map' && currentMapId === 'city_services'
                   ? 'city_services_task'
+                : activeView === 'map' && currentMapId === 'wellness_garden'
+                  ? 'wellness_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'
