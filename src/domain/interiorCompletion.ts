@@ -120,6 +120,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  wellness_done: {
+    activityId: 'map_wellness_garden',
+    // the riddles ask for places and things: the feelings are only heard
+    concepts: [],
+    heard: ['stressed', 'calm', 'worried', 'grateful', 'tired'],
+  },
 };
 
 /**

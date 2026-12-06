@@ -17,6 +17,8 @@ import { WILDLIFE_TOWN_DOOR } from './wildlifeLayout';
 import { WildlifeTownGate } from './wildlifeProps';
 import { ORCHARD_TOWN_DOOR } from './orchardLayout';
 import { OrchardTownGate } from './orchardProps';
+import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
+import { WellnessTownGate } from './wellnessProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -1072,6 +1074,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('orchard_valley')}
+        />
+      )}
+      {/* South promenade, below the end of West Street: the wellness garden */}
+      <WellnessTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...WELLNESS_TOWN_DOOR}
+          color="#34d399"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('wellness_garden')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
