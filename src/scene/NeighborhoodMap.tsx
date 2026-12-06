@@ -17,6 +17,8 @@ import { WILDLIFE_TOWN_DOOR } from './wildlifeLayout';
 import { WildlifeTownGate } from './wildlifeProps';
 import { ORCHARD_TOWN_DOOR } from './orchardLayout';
 import { OrchardTownGate } from './orchardProps';
+import { NEWS_TOWN_DOOR } from './newsStudioLayout';
+import { NewsStudioGate } from './NewsStudioGate';
 import { CITY_SERVICES_TOWN_BUILDING, CITY_SERVICES_TOWN_DOOR } from './cityServicesLayout';
 import { CityServicesTownGate } from './CityServicesFacade';
 import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
@@ -1076,6 +1078,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('orchard_valley')}
+        />
+      )}
+      {/* North of the supermarket lane, at the head of the river: the radio studio */}
+      <NewsStudioGate isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...NEWS_TOWN_DOOR}
+          color="#38bdf8"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('news_studio')}
         />
       )}
       {/* South promenade, east end: City Services & Real Estate */}

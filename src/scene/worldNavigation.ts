@@ -102,6 +102,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'campsite',
   'wildlife_park',
   'orchard_valley',
+  'news_studio',
   'city_services',
   'wellness_garden',
 ];
@@ -491,6 +492,20 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
     contactShadowScale: 18,
     portraitPullback: 0.7,
+  },
+  news_studio: {
+    id: 'news_studio',
+    icon: '🎙️',
+    label: 'Baeuda Radio & Newsroom',
+    kind: 'interior',
+    defaultSpawn: { x: 0, y: 0.06, z: 1.7, yaw: Math.PI },
+    bounds: { minX: -3.1, maxX: 3.1, minZ: -1.9, maxZ: 3.8 },
+    cameraOffset: [0, 11.8, 6.7],
+    cameraTargetOffset: [0, 0.5, -1.6],
+    shadowFrustum: { left: -6, right: 6, top: 5.5, bottom: -5.5, far: 28 },
+    contactShadowScale: 10,
+    portraitPullback: 0.25,
+    bgColor: '#1a2030',
   },
   city_services: {
     id: 'city_services',

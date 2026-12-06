@@ -18,6 +18,7 @@ import type { EcoParkSpeechKey } from '../content/speech/ecoPark';
 import type { CampsiteSpeechKey } from '../content/speech/campsite';
 import type { WildlifeSpeechKey } from '../content/speech/wildlife';
 import type { OrchardSpeechKey } from '../content/speech/orchard';
+import type { NewsSpeechKey } from '../content/speech/news';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
 import type { WellnessSpeechKey } from '../content/speech/wellness';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
@@ -229,6 +230,14 @@ export type ConceptId =
   | 'spring'
   | 'pick'
   | 'basket'
+  | 'headphones'
+  | 'microphone'
+  | 'camera'
+  | 'weather'
+  | 'news'
+  | 'interview'
+  | 'headline'
+  | 'live'
   | 'receipt'
   | 'refund'
   | 'rent'
@@ -380,7 +389,8 @@ export type BiomeMapId =
   | 'wellness_garden';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
-  | 'city_services';
+  | 'city_services'
+  | 'news_studio';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -686,6 +696,7 @@ export type SpeechKey =
   | CampsiteSpeechKey
   | WildlifeSpeechKey
   | OrchardSpeechKey
+  | NewsSpeechKey
   | CityServicesSpeechKey
   | WellnessSpeechKey
   | SupermarketSpeechKey

@@ -309,6 +309,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   spring: { id: 'spring', color: '#f9a8d4', position3D: [0.3, -9.2, 0.2], iconSymbol: '🌸' },
   pick: { id: 'pick', color: '#84cc16', position3D: [0.6, -9.2, 0.2], iconSymbol: '🤏' },
   basket: { id: 'basket', color: '#9a6534', position3D: [0.9, -9.2, 0.2], iconSymbol: '🧺' },
+  // Radio & Newsroom (own bottom row)
+  headphones: { id: 'headphones', color: '#f97316', position3D: [-1.2, -10.25, 0.2], iconSymbol: '🎧' },
+  microphone: { id: 'microphone', color: '#334155', position3D: [-0.9, -10.25, 0.2], iconSymbol: '🎙️' },
+  camera: { id: 'camera', color: '#475569', position3D: [-0.6, -10.25, 0.2], iconSymbol: '🎥' },
+  weather: { id: 'weather', color: '#38bdf8', position3D: [-0.3, -10.25, 0.2], iconSymbol: '🌦️' },
+  news: { id: 'news', color: '#e2e8f0', position3D: [0.0, -10.25, 0.2], iconSymbol: '📰' },
+  interview: { id: 'interview', color: '#a78bfa', position3D: [0.3, -10.25, 0.2], iconSymbol: '🗣️' },
+  headline: { id: 'headline', color: '#facc15', position3D: [0.6, -10.25, 0.2], iconSymbol: '🗞️' },
+  live: { id: 'live', color: '#dc2626', position3D: [0.9, -10.25, 0.2], iconSymbol: '🔴' },
   // City Services (own bottom row)
   receipt: { id: 'receipt', color: '#e2e8f0', position3D: [-1.2, -9.9, 0.2], iconSymbol: '🧾' },
   refund: { id: 'refund', color: '#16a34a', position3D: [-0.9, -9.9, 0.2], iconSymbol: '💸' },

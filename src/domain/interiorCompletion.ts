@@ -120,6 +120,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  news_done: {
+    activityId: 'interior_news_studio',
+    // the riddles never require these words: each is only heard, after its object was found
+    concepts: [],
+    heard: ['headphones', 'microphone', 'camera', 'weather', 'news', 'interview', 'headline', 'live'],
+  },
   services_done: {
     activityId: 'interior_city_services',
     concepts: ['broken', 'receipt', 'contract', 'key'],
