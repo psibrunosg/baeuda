@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { HALL_IDEAS, INITIAL, tap, validTargets, type HallTarget } from '../../domain/townHallDebate';
 import { CAMPSITE_TOWN_DOOR } from '../campsiteLayout';
+import { NEWS_TOWN_DOOR } from '../newsStudioLayout';
 import { ECO_PARK_TOWN_DOOR, ECO_PARK_TOWN_RETURN } from '../ecoParkLayout';
 import { SUPERMARKET_TOWN_DOOR, SUPERMARKET_TOWN_RETURN } from '../supermarketLayout';
 import {
@@ -222,10 +223,12 @@ describe('town hall door in the town', () => {
   const door: Pt = [HALL_TOWN_DOOR.position[0], HALL_TOWN_DOOR.position[2]];
   const back: Pt = [HALL_TOWN_RETURN.x, HALL_TOWN_RETURN.z];
   const start: Pt = [town.defaultSpawn.x, town.defaultSpawn.z];
-  const others = [SUPERMARKET_TOWN_DOOR, ECO_PARK_TOWN_DOOR, CAMPSITE_TOWN_DOOR];
+  const others = [SUPERMARKET_TOWN_DOOR, ECO_PARK_TOWN_DOOR, CAMPSITE_TOWN_DOOR, NEWS_TOWN_DOOR];
   const at2 = (p: readonly [number, number, number]): Pt => [p[0], p[2]];
-  // Avenue, up the riverside street, along the lane round the head of the river, then north to the door.
-  const way: Pt[] = [start, [8.3, start[1]], [8.3, -9.3], back, [door[0], -9.3], door];
+  // Avenue, up the riverside street, round the head of the river, south-east of it east along the
+  // lane north of the Tech shop, then up the strip at x 17 (east of the supermarket) to the door.
+  const strip = 17.0;
+  const way: Pt[] = [start, [8.3, start[1]], [8.3, -9.3], [12.7, -9.3], [12.7, -5.9], [strip, -5.9], [strip, back[1]], back, door];
 
   const walkTown = (stops: readonly Pt[], avoid: readonly { position: [number, number, number]; proximityRadius: number }[]) => {
     let at = stops[0]!;
@@ -249,6 +252,15 @@ describe('town hall door in the town', () => {
     }
     expect(dist(back, door)).toBeGreaterThan(HALL_TOWN_DOOR.proximityRadius);
     for (const other of others) expect(dist(back, at2(other.position))).toBeGreaterThan(other.proximityRadius);
+  });
+
+  it('has a free strip east of the supermarket up to the door and the return', () => {
+    for (let z = -5.9; z >= back[1]; z -= 0.1) {
+      for (const o of TOWN_OBSTACLES) expect(distToBox(strip, z, o), `z ${z}`).toBeGreaterThanOrEqual(0.6);
+      expect(isWaterBlocked(strip, z)).toBe(false);
+    }
+    // the return and the door stay east of the supermarket's roof line
+    expect(Math.min(door[0], back[0])).toBeGreaterThan(Math.max(...TOWN_OBSTACLES.filter((o) => o.minX < 14 && o.maxX > 16 && o.minZ > -9.5 && o.maxZ < -7).map((o) => o.maxX)));
   });
 
   it('keeps its lot off the river and the other buildings', () => {

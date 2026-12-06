@@ -18,6 +18,9 @@ import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
 import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
 import { ORCHARD_AUDIO_LINES } from './speech/orchard';
 import { HALL_AUDIO_LINES } from './speech/townHall';
+import { NEWS_AUDIO_LINES } from './speech/news';
+import { CITY_SERVICES_AUDIO_LINES } from './speech/cityServices';
+import { WELLNESS_AUDIO_LINES } from './speech/wellness';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1207,6 +1210,9 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...WILDLIFE_AUDIO_LINES,
   ...ORCHARD_AUDIO_LINES,
   ...HALL_AUDIO_LINES,
+  ...NEWS_AUDIO_LINES,
+  ...CITY_SERVICES_AUDIO_LINES,
+  ...WELLNESS_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1368,6 +1374,16 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   actually: 'hall_word_actually',
   would: 'hall_word_would',
   council: 'hall_word_council',
+  receipt: 'services_word_receipt',
+  refund: 'services_word_refund',
+  rent: 'services_word_rent',
+  contract: 'services_word_contract',
+  appointment: 'services_word_appointment',
+  stressed: 'wellness_word_stressed',
+  calm: 'wellness_word_calm',
+  worried: 'wellness_word_worried',
+  grateful: 'wellness_word_grateful',
+  tired: 'wellness_word_tired',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',
@@ -1430,4 +1446,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   wonder: 'observatory_word_wonder',
   will: 'observatory_word_will',
   going_to: 'observatory_word_going_to',
+  headphones: 'news_word_headphones',
+  microphone: 'news_word_microphone',
+  camera: 'news_word_camera',
+  weather: 'news_word_weather',
+  news: 'news_word_news',
+  interview: 'news_word_interview',
+  headline: 'news_word_headline',
+  live: 'news_word_live',
 };

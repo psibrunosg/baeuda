@@ -64,6 +64,9 @@ const CampsiteMap = lazy(() => import('./maps/CampsiteMap'));
 const WildlifeParkMap = lazy(() => import('./maps/WildlifeParkMap'));
 const OrchardValleyMap = lazy(() => import('./maps/OrchardValleyMap'));
 const TownHallMap = lazy(() => import('./maps/TownHallMap'));
+const InteriorNewsStudio = lazy(() => import('./maps/InteriorNewsStudio'));
+const InteriorCityServices = lazy(() => import('./maps/InteriorCityServices'));
+const WellnessGardenMap = lazy(() => import('./maps/WellnessGardenMap'));
 const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
@@ -82,6 +85,7 @@ export interface ExperienceCanvasProps {
   locations?: Record<LocationId, LocationStatus>;
   timeOfDay?: 'day' | 'night';
   weather?: 'sunny' | 'rainy';
+  completedLessonIds?: readonly string[];
   phase: LessonPhase;
   leoAnim: LeoAnimation;
   speechRef: SpeechClockRef;
@@ -891,6 +895,47 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'orchard_valley' && (
         <Suspense fallback={null}>
           <OrchardValleyMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'news_studio' && (
+        <Suspense fallback={null}>
+          <InteriorNewsStudio
+            visible={isMap}
+            weather={props.weather}
+            completedLessonIds={props.completedLessonIds}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'city_services' && (
+        <Suspense fallback={null}>
+          <InteriorCityServices
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+      {isMap && currentMapId === 'wellness_garden' && (
+        <Suspense fallback={null}>
+          <WellnessGardenMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}

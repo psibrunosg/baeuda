@@ -90,17 +90,17 @@ export const HALL_EXIT = {
 };
 
 /**
- * The small facade in town: north of the lane round the river head, east of the park lake.
- * Set back far enough that walking the lane to the Eco-Park never enters the door.
+ * The small facade in town: in the north-east corner, east of the supermarket's line, so its roof
+ * never hides the door. The way up is the strip at x 17 (0.75 m from the supermarket).
  */
-export const HALL_TOWN_BUILDING: [number, number] = [10.4, -11.15];
+export const HALL_TOWN_BUILDING: [number, number] = [16.6, -11.15];
 export const HALL_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(HALL_TOWN_BUILDING[0], HALL_TOWN_BUILDING[1], 1.2, 0.5)];
 
 export const HALL_TOWN_DOOR = {
-  position: [10.4, 0.04, -10.0] as [number, number, number],
+  position: [16.6, 0.04, -10.0] as [number, number, number],
   radius: 0.3,
   proximityRadius: 0.4,
 };
 
-/** South-west of the door, on the lane, out of its reach. */
-export const HALL_TOWN_RETURN: AvatarPose = { x: 9.4, y: 0.06, z: -9.1, yaw: 0 };
+/** East of the door, on the strip, out of its reach. */
+export const HALL_TOWN_RETURN: AvatarPose = { x: 17.4, y: 0.06, z: -9.85, yaw: 0 };

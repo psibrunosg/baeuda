@@ -62,6 +62,9 @@ export type GuidanceContext =
   | 'wildlife_task'
   | 'orchard_task'
   | 'town_hall_task'
+  | 'news_task'
+  | 'city_services_task'
+  | 'wellness_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -715,6 +718,46 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: ' · ' },
       { text: 'vote', highlight: true },
       { text: ' · ask politely' },
+    ],
+  },
+  news_task: {
+    onboarding: [{ text: 'Faça o que a apresentadora pedir · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Faça o que a ' },
+      { text: 'radio host', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Do what the ' },
+      { text: 'radio host', highlight: true },
+      { text: ' asks · tap the host to listen again' },
+    ],
+  },
+  city_services_task: {
+    onboarding: [{ text: 'Toque no que a atendente pedir · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'attendant', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'attendant', highlight: true },
+      { text: ' asks for · tap the attendant to listen again' },
+    ],
+  },
+  wellness_task: {
+    onboarding: [{ text: 'Toque no que Robin pedir · toque em Robin para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que Robin pedir · toque em Robin para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what ' },
+      { text: 'Robin', highlight: true },
+      { text: ' asks for · tap Robin to listen again' },
     ],
   },
   eco_park_task: {

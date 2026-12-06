@@ -19,6 +19,9 @@ import type { CampsiteSpeechKey } from '../content/speech/campsite';
 import type { WildlifeSpeechKey } from '../content/speech/wildlife';
 import type { OrchardSpeechKey } from '../content/speech/orchard';
 import type { HallSpeechKey } from '../content/speech/townHall';
+import type { NewsSpeechKey } from '../content/speech/news';
+import type { CityServicesSpeechKey } from '../content/speech/cityServices'
+import type { WellnessSpeechKey } from '../content/speech/wellness';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
@@ -235,7 +238,25 @@ export type ConceptId =
   | 'however'
   | 'actually'
   | 'would'
-  | 'council';
+  | 'council'
+  | 'headphones'
+  | 'microphone'
+  | 'camera'
+  | 'weather'
+  | 'news'
+  | 'interview'
+  | 'headline'
+  | 'live'
+  | 'receipt'
+  | 'refund'
+  | 'rent'
+  | 'contract'
+  | 'appointment'
+  | 'stressed'
+  | 'calm'
+  | 'worried'
+  | 'grateful'
+  | 'tired';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -374,9 +395,12 @@ export type BiomeMapId =
   | 'campsite'
   | 'wildlife_park'
   | 'orchard_valley'
-  | 'town_hall';
+  | 'town_hall'
+  | 'wellness_garden';
 
-export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory';
+export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
+  | 'city_services'
+  | 'news_studio';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -683,6 +707,9 @@ export type SpeechKey =
   | WildlifeSpeechKey
   | OrchardSpeechKey
   | HallSpeechKey
+  | NewsSpeechKey
+  | CityServicesSpeechKey
+  | WellnessSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
