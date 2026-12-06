@@ -48,6 +48,8 @@ VOICES = [
     (r"wild_(?!word_)", "af_kore"),
     (r"orchard_(?!word_)", "af_sarah"),
     (r"news_(?!word_)", "af_bella"),
+    (r"services_(?!word_)", "af_nicole"),
+    (r"wellness_(?!word_)", "af_kore"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
     (r"family_(grandma|cookie)", "af_kore"),

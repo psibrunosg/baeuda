@@ -19,6 +19,10 @@ import { ORCHARD_TOWN_DOOR } from './orchardLayout';
 import { OrchardTownGate } from './orchardProps';
 import { NEWS_TOWN_DOOR } from './newsStudioLayout';
 import { NewsStudioGate } from './NewsStudioGate';
+import { CITY_SERVICES_TOWN_BUILDING, CITY_SERVICES_TOWN_DOOR } from './cityServicesLayout';
+import { CityServicesTownGate } from './CityServicesFacade';
+import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
+import { WellnessTownGate } from './wellnessProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -1085,6 +1089,28 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('news_studio')}
+        />
+      )}
+      {/* South promenade, east end: City Services & Real Estate */}
+      <CityServicesTownGate position={[CITY_SERVICES_TOWN_BUILDING[0], 0.06, CITY_SERVICES_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...CITY_SERVICES_TOWN_DOOR}
+          color="#2dd4bf"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('city_services')}
+        />
+      )}
+      {/* South promenade, below the end of West Street: the wellness garden */}
+      <WellnessTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...WELLNESS_TOWN_DOOR}
+          color="#34d399"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('wellness_garden')}
         />
       )}
       <StationTownGate position={[STATION_TOWN_BUILDING[0], 0.06, STATION_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />

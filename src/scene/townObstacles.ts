@@ -5,6 +5,7 @@ import { HOTEL_TOWN_OBSTACLES } from './hotelLayout';
 import { OBSERVATORY_TOWN_OBSTACLES } from './observatoryLayout';
 import { STATION_TOWN_OBSTACLES } from './stationLayout';
 import { SUPERMARKET_TOWN_OBSTACLES } from './supermarketLayout';
+import { CITY_SERVICES_TOWN_OBSTACLES } from './cityServicesLayout';
 import { lotBox, type Aabb } from './worldNavigation';
 
 /** Static 2D AABB obstacles of the town (buildings, houses, lake, street furniture). Shared by the player's collision and the NPCs' navigation. */
@@ -41,6 +42,7 @@ export const TOWN_OBSTACLES: readonly Aabb[] = [
   ...HOTEL_TOWN_OBSTACLES,
   ...OBSERVATORY_TOWN_OBSTACLES,
   ...NEWS_TOWN_OBSTACLES,
+  ...CITY_SERVICES_TOWN_OBSTACLES,
   lotBox(-17.1, 9.9, 0.75, 1.8), // Car park bays (left and right of the aisle; see parkingLogic.ts)
   lotBox(-14.1, 9.9, 0.75, 1.8),
   // Z5: Street Furniture along South Promenade
