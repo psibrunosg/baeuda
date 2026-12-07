@@ -108,6 +108,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'news_studio',
   'city_services',
   'wellness_garden',
+  'lakeside_park',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -546,6 +547,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
     cameraOffset: [0, 14, 11.5],
     cameraTargetOffset: [0, 0.35, -2.3],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
+    portraitPullback: 0.7,
+  },
+  lakeside_park: {
+    id: 'lakeside_park',
+    icon: '🛶',
+    label: 'Waterfall & Kayak Park',
+    kind: 'exterior',
+    defaultSpawn: { x: -1.2, y: 0.06, z: 3.2, yaw: Math.PI },
+    bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
+    cameraOffset: [0, 15.4, 12.6],
+    cameraTargetOffset: [0, 0.35, -3.0],
     shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
     contactShadowScale: 18,
     portraitPullback: 0.7,

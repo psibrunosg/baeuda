@@ -67,6 +67,7 @@ export type GuidanceContext =
   | 'news_task'
   | 'city_services_task'
   | 'wellness_task'
+  | 'lakeside_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -788,6 +789,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what ' },
       { text: 'Robin', highlight: true },
       { text: ' asks for · tap Robin to listen again' },
+    ],
+  },
+  lakeside_task: {
+    onboarding: [{ text: 'Fale com a treinadora · toque no que a Rita pede · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'coach', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what ' },
+      { text: 'Rita', highlight: true },
+      { text: ' asks for · tap Rita to listen again' },
     ],
   },
   eco_park_task: {

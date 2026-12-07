@@ -29,6 +29,8 @@ import { CITY_SERVICES_TOWN_BUILDING, CITY_SERVICES_TOWN_DOOR } from './cityServ
 import { CityServicesTownGate } from './CityServicesFacade';
 import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
 import { WellnessTownGate } from './wellnessProps';
+import { LAKE_TOWN_DOOR } from './lakesideLayout';
+import { LakesideTownGate } from './lakesideProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -1128,6 +1130,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('wellness_garden')}
+        />
+      )}
+      {/* South promenade, east of the seaside bench: the waterfall and kayak park */}
+      <LakesideTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...LAKE_TOWN_DOOR}
+          color="#38bdf8"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('lakeside_park')}
         />
       )}
       {/* South promenade, west of the pier: the rainforest canopy walk */}

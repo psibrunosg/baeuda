@@ -694,6 +694,7 @@ export default function App() {
         news_done: { id: 'press_pass', toast: '🎒 +1 🪪 Press pass in backpack!' },
         services_done: { id: 'house_key', toast: '🎒 +1 🔑 House key in backpack!' },
         wellness_done: { id: 'mint_tea', toast: '🎒 +1 🍵 Mint tea in backpack!' },
+        lake_done: { id: 'life_jacket', toast: '🎒 +1 🦺 Life jacket in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1065,6 +1066,8 @@ export default function App() {
                   ? 'city_services_task'
                 : activeView === 'map' && currentMapId === 'wellness_garden'
                   ? 'wellness_task'
+                : activeView === 'map' && currentMapId === 'lakeside_park'
+                  ? 'lakeside_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
                   ? 'home_task'
                 : activeView === 'map'

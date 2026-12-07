@@ -23,6 +23,7 @@ import { HALL_AUDIO_LINES } from './speech/townHall';
 import { NEWS_AUDIO_LINES } from './speech/news';
 import { CITY_SERVICES_AUDIO_LINES } from './speech/cityServices';
 import { WELLNESS_AUDIO_LINES } from './speech/wellness';
+import { LAKE_AUDIO_LINES } from './speech/lakeside';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1217,6 +1218,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...NEWS_AUDIO_LINES,
   ...CITY_SERVICES_AUDIO_LINES,
   ...WELLNESS_AUDIO_LINES,
+  ...LAKE_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1400,6 +1402,14 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   worried: 'wellness_word_worried',
   grateful: 'wellness_word_grateful',
   tired: 'wellness_word_tired',
+  waterfall: 'lake_word_waterfall',
+  kayak: 'lake_word_kayak',
+  paddle: 'lake_word_paddle',
+  bridge: 'lake_word_bridge',
+  picnic: 'lake_word_picnic',
+  weekend: 'lake_word_weekend',
+  life_jacket: 'lake_word_life_jacket',
+  join: 'lake_word_join',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',

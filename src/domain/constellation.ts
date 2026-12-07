@@ -261,6 +261,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'worried',
   'grateful',
   'tired',
+  'waterfall',
+  'kayak',
+  'paddle',
+  'bridge',
+  'picnic',
+  'weekend',
+  'life_jacket',
+  'join',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

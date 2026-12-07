@@ -24,6 +24,7 @@ import type { RainforestSpeechKey } from '../content/speech/rainforest';
 import type { NewsSpeechKey } from '../content/speech/news';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
 import type { WellnessSpeechKey } from '../content/speech/wellness';
+import type { LakeSpeechKey } from '../content/speech/lakeside';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
@@ -265,6 +266,14 @@ export type ConceptId =
   | 'worried'
   | 'grateful'
   | 'tired'
+  | 'waterfall'
+  | 'kayak'
+  | 'paddle'
+  | 'bridge'
+  | 'picnic'
+  | 'weekend'
+  | 'life_jacket'
+  | 'join'
   | 'dry'
   | 'thirsty'
   | 'shade'
@@ -412,7 +421,8 @@ export type BiomeMapId =
   | 'desert_oasis'
   | 'town_hall'
   | 'rainforest_canopy'
-  | 'wellness_garden';
+  | 'wellness_garden'
+  | 'lakeside_park';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
   | 'city_services'
@@ -728,6 +738,7 @@ export type SpeechKey =
   | NewsSpeechKey
   | CityServicesSpeechKey
   | WellnessSpeechKey
+  | LakeSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
