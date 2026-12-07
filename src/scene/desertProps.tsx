@@ -7,6 +7,7 @@ import {
   DESERT_ARCH_SCALE,
   DESERT_CACTI,
   DESERT_LAGOON_AT,
+  DESERT_LAGOON_RADII,
   DESERT_PALMS,
   DESERT_ROCKS,
   DESERT_TENT_AT,
@@ -281,6 +282,7 @@ export function ExpeditionTent() {
 
 export function DesertGround({ onGroundClick }: { onGroundClick: (e: ThreeEvent<MouseEvent>) => void }) {
   const [lx, , lz] = DESERT_LAGOON_AT;
+  const [rx, rz] = DESERT_LAGOON_RADII;
   return (
     <>
       <mesh position={[0, -0.25, 0]} receiveShadow onClick={onGroundClick}>
@@ -290,12 +292,12 @@ export function DesertGround({ onGroundClick }: { onGroundClick: (e: ThreeEvent<
       <mesh geometry={trailGeometry()} material={toyMaterial()} receiveShadow onClick={onGroundClick} />
       <mesh geometry={geometryOf('dunes')} material={toyMaterial()} receiveShadow raycast={noRaycast} />
       {/* the lagoon: a wet sand rim and the turquoise water */}
-      <mesh position={[lx, 0.005, lz]} scale={[1.25, 1, 1]} receiveShadow raycast={noRaycast}>
-        <cylinderGeometry args={[2.1, 2.1, 0.01, 40]} />
+      <mesh position={[lx, 0.005, lz]} scale={[rx / rz, 1, 1]} receiveShadow raycast={noRaycast}>
+        <cylinderGeometry args={[rz * 1.1, rz * 1.1, 0.01, 40]} />
         <meshStandardMaterial color={DARK_SAND} roughness={0.9} />
       </mesh>
-      <mesh material={waterMaterial()} position={[lx, 0.02, lz]} scale={[1.25, 1, 1]} receiveShadow raycast={noRaycast}>
-        <cylinderGeometry args={[1.85, 1.85, 0.02, 40]} />
+      <mesh material={waterMaterial()} position={[lx, 0.02, lz]} scale={[rx / rz, 1, 1]} receiveShadow raycast={noRaycast}>
+        <cylinderGeometry args={[rz, rz, 0.02, 40]} />
       </mesh>
       <Scatter geometry={geometryOf('palm')} spots={DESERT_PALMS} />
       <Scatter geometry={geometryOf('cactus')} spots={DESERT_CACTI} />

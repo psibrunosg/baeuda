@@ -23,12 +23,14 @@ export const DESERT_ARCH_AT: [number, number, number] = [0.2, 0, -2.45];
 /** Low enough for the opening to show under the top bar from the way in. */
 export const DESERT_ARCH_SCALE = 0.7;
 export const DESERT_TENT_AT: [number, number, number] = [-3.0, 0, -2.9];
-/** The big turquoise lagoon, east of the bounds. */
-export const DESERT_LAGOON_AT: [number, number, number] = [6.6, 0, 2.2];
+/** The turquoise lagoon beside the spring, on the east edge so a phone in portrait still frames its west half. */
+export const DESERT_LAGOON_AT: [number, number, number] = [4.4, 0, 3.6];
+/** Half axes [x, z] of the water. */
+export const DESERT_LAGOON_RADII: [number, number] = [1.8, 1.5];
 
-/** [x, z, scale]. Palms ring the lagoon and line the west edge; all past the bounds. */
+/** [x, z, scale]. Palms ring the east side of the lagoon and line the west edge; all past the bounds. */
 export const DESERT_PALMS: readonly (readonly [number, number, number])[] = [
-  ...[[5.1, -0.4], [8.2, 0.1], [5.0, 4.9], [8.4, 4.6], [6.6, -0.9], [6.9, 5.6]].map(([x, z], i) => [x!, z!, 1 + (i % 3) * 0.12] as const),
+  ...[[4.9, 1.6], [6.7, 2.6], [5.2, 6.0], [6.9, 4.9], [7.6, 0.6], [5.4, -0.6]].map(([x, z], i) => [x!, z!, 1 + (i % 3) * 0.12] as const),
   ...[0.4, 3.6, 6.4].map((z, i) => [-5.6 - (i % 2) * 0.5, z, 0.95] as const),
 ];
 
@@ -44,7 +46,7 @@ export const DESERT_ROCKS: readonly (readonly [number, number, number])[] = Arra
   const spot: [number, number] =
     side === 0 ? [-5.0 - (i % 4) * 0.6, -1.5 + t] : side === 1 ? [4.9 + (i % 4) * 0.7, -2.5 + t] : [-4 + t, -2.4 - (i % 3) * 0.9];
   return [spot[0], spot[1], 0.6 + (i % 5) * 0.18] as const;
-}).filter(([x, z]) => !inLagoon(x, z, 2.6, 2.1));
+}).filter(([x, z]) => !inLagoon(x, z, 2.3, 2.0));
 
 /** Inside the ellipse of the lagoon, grown to the given half axes. */
 export function inLagoon(x: number, z: number, rx: number, rz: number): boolean {
@@ -62,6 +64,7 @@ export const DESERT_OBSTACLES: readonly Aabb[] = [
   at('ruins', 0.5, 0.35),
   at('palm', 0.6, 0.4),
   at('oasis', 0.55, 0.45),
+  lotBox(DESERT_LAGOON_AT[0], DESERT_LAGOON_AT[2], DESERT_LAGOON_RADII[0] + 0.05, DESERT_LAGOON_RADII[1] + 0.05), // the water
 ];
 
 export const desertBlocked = (x: number, z: number): boolean =>

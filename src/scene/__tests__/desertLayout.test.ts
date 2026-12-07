@@ -9,6 +9,8 @@ import {
   DESERT_BACK_Z,
   DESERT_CACTI,
   DESERT_EXIT,
+  DESERT_LAGOON_AT,
+  DESERT_LAGOON_RADII,
   DESERT_OBSTACLES,
   DESERT_PALMS,
   DESERT_ROCKS,
@@ -85,7 +87,7 @@ describe('desert oasis map', () => {
       expect(Math.abs(x) > config.bounds.maxX || z < DESERT_BACK_Z, `${x} ${z}`).toBe(true);
     }
     // nothing stands in the lagoon
-    for (const [x, z] of [...DESERT_PALMS, ...DESERT_ROCKS]) expect(inLagoon(x, z, 2.5, 2.0), `${x} ${z}`).toBe(false);
+    for (const [x, z] of [...DESERT_PALMS, ...DESERT_ROCKS]) expect(inLagoon(x, z, 2.2, 1.9), `${x} ${z}`).toBe(false);
   });
 
   it('keeps the spawn, every stand and the exit 0.6 m clear', () => {
@@ -166,6 +168,8 @@ describe('desert oasis map', () => {
 
     // The canyon arch shows from the way in, its opening clear of the top bar.
     onScreen(toScreen(cameraAt(spawn), DESERT_ARCH_AT[0], 1.6 * DESERT_ARCH_SCALE, DESERT_ARCH_AT[2]), 'arch');
+    // The lagoon shows from the way in, at least its west half.
+    onScreen(toScreen(cameraAt(spawn), DESERT_LAGOON_AT[0] - DESERT_LAGOON_RADII[0] / 2, 0, DESERT_LAGOON_AT[2]), 'lagoon');
 
     // Each next target shows from where the learner already is.
     let from = spawn;
