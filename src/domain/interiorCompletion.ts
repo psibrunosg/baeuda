@@ -120,6 +120,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  hall_done: {
+    activityId: 'map_town_hall',
+    concepts: ['vote', 'could'],
+    heard: ['agree', 'opinion', 'however', 'actually', 'would', 'council'],
+  },
   news_done: {
     activityId: 'interior_news_studio',
     // the riddles never require these words: each is only heard, after its object was found

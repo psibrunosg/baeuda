@@ -3,6 +3,7 @@ import { MUSEUM_TOWN_OBSTACLES } from './museumLayout';
 import { NEWS_TOWN_OBSTACLES } from './newsStudioLayout';
 import { HOTEL_TOWN_OBSTACLES } from './hotelLayout';
 import { OBSERVATORY_TOWN_OBSTACLES } from './observatoryLayout';
+import { HALL_TOWN_OBSTACLES } from './townHallLayout';
 import { STATION_TOWN_OBSTACLES } from './stationLayout';
 import { SUPERMARKET_TOWN_OBSTACLES } from './supermarketLayout';
 import { CITY_SERVICES_TOWN_OBSTACLES } from './cityServicesLayout';
@@ -41,6 +42,7 @@ export const TOWN_OBSTACLES: readonly Aabb[] = [
   ...MUSEUM_TOWN_OBSTACLES,
   ...HOTEL_TOWN_OBSTACLES,
   ...OBSERVATORY_TOWN_OBSTACLES,
+  ...HALL_TOWN_OBSTACLES,
   ...NEWS_TOWN_OBSTACLES,
   ...CITY_SERVICES_TOWN_OBSTACLES,
   lotBox(-17.1, 9.9, 0.75, 1.8), // Car park bays (left and right of the aisle; see parkingLogic.ts)

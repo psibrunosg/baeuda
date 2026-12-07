@@ -688,6 +688,7 @@ export default function App() {
         campsite_done: { id: 'flashlight', toast: '🎒 +1 🔦 Flashlight in backpack!' },
         wild_done: { id: 'turtle_badge', toast: '🎒 +1 🐢 Turtle badge in backpack!' },
         orchard_done: { id: 'harvest_basket', toast: '🎒 +1 🧺 Harvest basket in backpack!' },
+        hall_done: { id: 'council_badge', toast: '🎒 +1 🗳️ Council badge in backpack!' },
         news_done: { id: 'press_pass', toast: '🎒 +1 🪪 Press pass in backpack!' },
         services_done: { id: 'house_key', toast: '🎒 +1 🔑 House key in backpack!' },
         wellness_done: { id: 'mint_tea', toast: '🎒 +1 🍵 Mint tea in backpack!' },
@@ -1050,6 +1051,8 @@ export default function App() {
                   ? 'wildlife_task'
                 : activeView === 'map' && currentMapId === 'orchard_valley'
                   ? 'orchard_task'
+                : activeView === 'map' && currentMapId === 'town_hall'
+                  ? 'town_hall_task'
                 : activeView === 'map' && currentMapId === 'news_studio'
                   ? 'news_task'
                 : activeView === 'map' && currentMapId === 'city_services'

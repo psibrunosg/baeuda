@@ -309,6 +309,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   spring: { id: 'spring', color: '#f9a8d4', position3D: [0.3, -9.2, 0.2], iconSymbol: '🌸' },
   pick: { id: 'pick', color: '#84cc16', position3D: [0.6, -9.2, 0.2], iconSymbol: '🤏' },
   basket: { id: 'basket', color: '#9a6534', position3D: [0.9, -9.2, 0.2], iconSymbol: '🧺' },
+  // Town Hall (own bottom row)
+  vote: { id: 'vote', color: '#1d4ed8', position3D: [-1.2, -10.6, 0.2], iconSymbol: '🗳️' },
+  agree: { id: 'agree', color: '#16a34a', position3D: [-0.9, -10.6, 0.2], iconSymbol: '🤝' },
+  could: { id: 'could', color: '#d97706', position3D: [-0.6, -10.6, 0.2], iconSymbol: '🙏' },
+  opinion: { id: 'opinion', color: '#a855f7', position3D: [-0.3, -10.6, 0.2], iconSymbol: '💭' },
+  however: { id: 'however', color: '#64748b', position3D: [0.0, -10.6, 0.2], iconSymbol: '↔️' },
+  actually: { id: 'actually', color: '#0ea5e9', position3D: [0.3, -10.6, 0.2], iconSymbol: '☝️' },
+  would: { id: 'would', color: '#f472b6', position3D: [0.6, -10.6, 0.2], iconSymbol: '✨' },
+  council: { id: 'council', color: '#b45309', position3D: [0.9, -10.6, 0.2], iconSymbol: '🏛️' },
   // Radio & Newsroom (own bottom row)
   headphones: { id: 'headphones', color: '#f97316', position3D: [-1.2, -10.25, 0.2], iconSymbol: '🎧' },
   microphone: { id: 'microphone', color: '#334155', position3D: [-0.9, -10.25, 0.2], iconSymbol: '🎙️' },
