@@ -120,6 +120,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  rainforest_done: {
+    activityId: 'map_rainforest_canopy',
+    concepts: ['rainforest', 'species', 'oxygen', 'climate', 'endangered', 'because'],
+    heard: ['protect'],
+  },
   hall_done: {
     activityId: 'map_town_hall',
     concepts: ['vote', 'could'],
