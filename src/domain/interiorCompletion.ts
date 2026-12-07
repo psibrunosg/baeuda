@@ -120,6 +120,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  rainforest_done: {
+    activityId: 'map_rainforest_canopy',
+    // the climate sign has only pictures and the monkey no label: these two words are the task
+    concepts: ['climate', 'endangered'],
+    heard: ['rainforest', 'species', 'oxygen', 'because_of', 'protect'],
+  },
   desert_done: {
     activityId: 'map_desert_oasis',
     // the water step asks for water, so thirsty is only heard
