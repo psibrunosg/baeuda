@@ -12,6 +12,8 @@ export type LakeSpeechKey =
   | 'lake_ask_friend'
   | 'lake_invite'
   | 'lake_done'
+  | 'lake_max_thanks'
+  | 'lake_coach_bye'
   | 'lake_not_safe'
   | 'lake_recast'
   | 'lake_that_jacket'
@@ -62,7 +64,7 @@ export const LAKE_AUDIO_LINES: Record<LakeSpeechKey, SpeechLine> = {
   // Coach Rita is friendly and clear
   lake_welcome: line('lake_welcome', "Hi! I'm Coach Rita. It's the weekend. Do you want to rent a kayak? Tap me to start.", 5300),
   lake_ask_safety: line('lake_ask_safety', 'Great! Safety first. What do you need on the water?', 3300),
-  lake_ask_rent: line('lake_ask_rent', "Yes, put on a life jacket! Now rent a kayak. Say: I'd like to rent a kayak, please.", 5400),
+  lake_ask_rent: line('lake_ask_rent', "Yes, put on a life jacket! Now let's rent a kayak. I'd like to rent a kayak, please!", 5400),
   lake_ask_paddle: line('lake_ask_paddle', 'Here is your kayak. Now take a paddle.', 2600),
   lake_ask_waterfall: line('lake_ask_waterfall', "Good! Let's paddle on the lake. Where is the waterfall?", 3500),
   lake_ask_bridge: line('lake_ask_bridge', 'Look! The waterfall! Now paddle under the bridge.', 3300),
@@ -70,8 +72,11 @@ export const LAKE_AUDIO_LINES: Record<LakeSpeechKey, SpeechLine> = {
   // Max is casual
   lake_invite: line('lake_invite', 'Hi! Would you like to join our picnic?', 2500),
   lake_done: line('lake_done', 'Great! Sit down and have a sandwich. Happy weekend!', 3300),
+  lake_max_thanks: line('lake_max_thanks', 'Thanks for coming! See you next weekend!', 2600),
+  // Coach Rita, once the outing is over
+  lake_coach_bye: line('lake_coach_bye', 'Great job today! Enjoy the picnic with Max.', 2800),
   lake_not_safe: line('lake_not_safe', 'Not that one! On the water, you need a life jacket.', 3200),
-  lake_recast: line('lake_recast', "To say yes to a friend, we say: Yes, I'd love to!", 3200),
+  lake_recast: line('lake_recast', "Almost! To say yes to a friend, we say: Yes, I'd love to!", 3500),
   lake_that_jacket: line('lake_that_jacket', 'That is a life jacket.', 1500),
   lake_that_sunglasses: line('lake_that_sunglasses', 'Those are sunglasses.', 1400),
   lake_that_sandwich: line('lake_that_sandwich', 'That is a sandwich.', 1300),

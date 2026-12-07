@@ -37,8 +37,6 @@ export interface LakeTap {
 
 export const INITIAL: LakeState = { step: 0 };
 
-export const LAKE_REWARD_ID = 'life_jacket';
-
 export function expectedTarget({ step }: LakeState): LakeTarget | null {
   return LAKE_STEPS[step]?.target ?? null;
 }
@@ -61,6 +59,9 @@ export function hasDone(state: LakeState, target: LakeTarget): boolean {
   return i >= 0 && i < state.step;
 }
 
+/** Max voices these (scripts/generate_audio.py); Coach Rita every other line. */
+export const isMaxLine = (key: LakeSpeechKey): boolean => /^lake_(invite|done|max_thanks)$/.test(key);
+
 const friendStep = LAKE_STEPS.findIndex((s) => s.target === 'friend');
 
 export function tap(state: LakeState, target: LakeTarget): LakeTap {
@@ -71,8 +72,9 @@ export function tap(state: LakeState, target: LakeTarget): LakeTap {
     return { state: next, say: promptKey(next), wrong: false };
   }
   // Talking to someone is never a mistake: the coach repeats the task, Max invites again once met.
-  if (target === 'coach') return stay(promptKey(state));
-  if (target === 'friend') return stay(state.step > friendStep ? 'lake_invite' : 'lake_that_friend');
+  // Once done, each answers in their own voice instead of replaying the last line (Max's).
+  if (target === 'coach') return stay(current ? promptKey(state) : 'lake_coach_bye');
+  if (target === 'friend') return stay(!current ? 'lake_max_thanks' : state.step > friendStep ? 'lake_invite' : 'lake_that_friend');
   if (current === 'jacket' && (target === 'sunglasses' || target === 'sandwich')) return stay('lake_not_safe', true);
   if (current === 'love' && target === 'want') return stay('lake_recast', true);
   const say: LakeSpeechKey = target === 'love' || target === 'want' ? 'lake_that_card' : `lake_that_${target}`;

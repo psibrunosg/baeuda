@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { CONCEPT_AUDIO_KEY } from '../../content/audioManifest';
 import { LAKE_AUDIO_LINES, type LakeSpeechKey } from '../../content/speech/lakeside';
+import { INTERIOR_TASKS } from '../interiorCompletion';
+import { INVENTORY_CATALOG } from '../inventoryAndQuests';
 import {
   expectedTarget,
   hasDone,
   INITIAL,
   isDone,
+  isMaxLine,
   isRepeatTap,
   LAKE_STEPS,
   promptKey,
@@ -78,20 +82,35 @@ describe('lakeside outing', () => {
     for (const state of STATES) {
       const coach = tap(state, 'coach');
       expect(coach.wrong).toBe(false);
-      if (state.step > 0) expect(coach).toEqual({ state, say: promptKey(state), wrong: false });
+      if (state.step > 0 && !isDone(state)) expect(coach).toEqual({ state, say: promptKey(state), wrong: false });
       const friend = tap(state, 'friend');
       expect(friend.wrong).toBe(false);
     }
     expect(tap({ step: 2 }, 'friend').say).toBe('lake_that_friend');
-    // once met, Max repeats his invitation
+    // once met, Max repeats his invitation; once done, he only thanks
     expect(tap({ step: LAKE_STEPS.length - 1 }, 'friend').say).toBe('lake_invite');
-    expect(tap({ step: LAKE_STEPS.length }, 'friend').say).toBe('lake_invite');
+    expect(tap({ step: LAKE_STEPS.length }, 'friend').say).toBe('lake_max_thanks');
   });
 
   it('is calm once done: nothing is a mistake any more', () => {
     const done = { step: LAKE_STEPS.length };
     for (const target of TARGETS) expect(tap(done, target).wrong, target).toBe(false);
-    expect(tap(done, 'coach').say).toBe('lake_done');
+    // the coach answers in her own voice, never with Max's last line
+    expect(tap(done, 'coach').say).toBe('lake_coach_bye');
+  });
+
+  it('gives Max only his own lines, as the voices are generated', () => {
+    const max = (Object.keys(LAKE_AUDIO_LINES) as LakeSpeechKey[]).filter(isMaxLine);
+    expect(max).toEqual(['lake_invite', 'lake_done', 'lake_max_thanks']);
+    expect(isMaxLine(tap({ step: LAKE_STEPS.length - 1 }, 'want').say)).toBe(false);
+  });
+
+  it('records the water words as learned and the rest as only heard, and rewards a life jacket', () => {
+    const { concepts, heard = [] } = INTERIOR_TASKS.lake_done!;
+    expect(concepts).toEqual(['kayak', 'paddle', 'waterfall', 'bridge']);
+    expect(heard).toEqual(['life_jacket', 'join', 'weekend', 'picnic', 'rent']);
+    for (const id of [...concepts, ...heard]) expect(CONCEPT_AUDIO_KEY[id], id).toBeTruthy();
+    expect(INVENTORY_CATALOG.life_jacket).toMatchObject({ label: 'Life jacket', speechKey: 'lake_word_life_jacket' });
   });
 
   it('knows which steps are behind the learner', () => {

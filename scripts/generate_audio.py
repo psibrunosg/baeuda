@@ -54,7 +54,7 @@ VOICES = [
     (r"news_(?!word_)", "af_bella"),
     (r"services_(?!word_)", "af_nicole"),
     (r"wellness_(?!word_)", "af_kore"),
-    (r"lake_(invite|done)", "am_michael"),
+    (r"lake_(invite|done|max_)", "am_michael"),
     (r"lake_(?!word_)", "af_river"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),

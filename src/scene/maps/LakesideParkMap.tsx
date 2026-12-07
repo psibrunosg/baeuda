@@ -1,10 +1,10 @@
 import { memo, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { LAKE_AUDIO_LINES, type LakeSpeechKey } from '../../content/speech/lakeside';
-import { expectedTarget, INITIAL, isDone, isRepeatTap, tap, type LakeState, type LakeTarget } from '../../domain/lakesideOuting';
+import { expectedTarget, hasDone, INITIAL, isDone, isMaxLine, isRepeatTap, tap, type LakeState, type LakeTarget } from '../../domain/lakesideOuting';
 import type { AvatarStyle, SpeechKey, WorldMapId } from '../../domain/types';
 import { playRewardFanfare } from '../../services/soundEngine';
 import { LAKE_EXIT, LAKE_OBSTACLES, LAKE_TARGETS, LAKE_TOWN_RETURN, lakeBlocked } from '../lakesideLayout';
-import { AnswerCard, Kayaks, LakeGround, LakeProp, LifeVest } from '../lakesideProps';
+import { AnswerCard, Kayaks, LakeGround, LakeProp, LifeVest, RentedKayak } from '../lakesideProps';
 import { PortalTrigger } from '../PortalTrigger';
 import { StylizedHumanoid, type StylizedHumanoidProps } from '../StylizedCharacters';
 import { NamePlate } from '../townHallProps';
@@ -26,8 +26,8 @@ const LOOKS: Record<Speaker, StylizedHumanoidProps & { blinkOffset: number }> = 
   friend: { shirtColor: '#e11d48', hat: 'sunhat', hatColor: '#fef3c7', hairColor: '#111827', skinColor: '#f3c6a5', blinkOffset: 1.3 },
 };
 
-/** Max and his two answer cards speak for him; everything else is the coach's. */
-const speakerOf = (target: LakeTarget): Speaker => (target === 'friend' || target === 'love' || target === 'want' ? 'friend' : 'coach');
+/** Whoever's voice says the line waves. */
+const speakerOf = (say: LakeSpeechKey): Speaker => (isMaxLine(say) ? 'friend' : 'coach');
 
 export interface LakesideParkMapProps {
   visible: boolean;
@@ -105,7 +105,7 @@ export const LakesideParkMap = memo(function LakesideParkMap({
       setRetold((n) => n + 1);
     }
     const finished = !wasDone && isDone(result.state);
-    waves[speakerOf(target)].current = finished ? 2.8 : 1.6;
+    waves[speakerOf(result.say)].current = finished ? 2.8 : 1.6;
     if (finished) for (const wave of Object.values(waves)) wave.current = 2.8;
     api.onTriggerExplore(result.say, [at[0], 0.08, at[2]]);
     if (finished) playRewardFanfare();
@@ -146,15 +146,17 @@ export const LakesideParkMap = memo(function LakesideParkMap({
             <LifeVest position={LAKE_TARGETS.coach.at} scale={SCALE} />
             {person('friend', 'Max')}
 
-            {target('jacket', <LakeProp kind="jacket" />)}
+            {/* each step done shows in the park: the jacket leaves the bench, a kayak the deck, a paddle the rack */}
+            {!hasDone(game, 'jacket') && target('jacket', <LakeProp kind="jacket" />)}
             {target('sunglasses', <LakeProp kind="sunglasses" />)}
             {target('sandwich', <LakeProp kind="sandwich" />)}
-            {target('kayak', <Kayaks />)}
-            {target('paddle')}
+            {target('kayak', <Kayaks rented={hasDone(game, 'kayak')} />)}
+            {hasDone(game, 'kayak') && <RentedKayak />}
+            {target('paddle', !hasDone(game, 'paddle') && <LakeProp kind="loosePaddle" />)}
             {target('waterfall')}
             {target('bridge')}
             {target('love', <AnswerCard id="love" lines={["Yes, I'd", 'love to!']} />)}
-            {target('want', <AnswerCard id="want" lines={['Give me', 'food!']} />)}
+            {target('want', <AnswerCard id="want" lines={['Yes,', 'I want!']} />)}
 
             {hint && next && <HintMarker {...LAKE_TARGETS[next]} />}
 

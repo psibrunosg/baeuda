@@ -144,8 +144,8 @@ export const INTERIOR_TASKS: Partial<
   },
   lake_done: {
     activityId: 'map_lakeside_park',
-    concepts: ['life_jacket', 'kayak', 'paddle', 'waterfall', 'bridge', 'join'],
-    heard: ['weekend', 'picnic'],
+    concepts: ['kayak', 'paddle', 'waterfall', 'bridge'],
+    heard: ['life_jacket', 'join', 'weekend', 'picnic', 'rent'],
   },
 };
 

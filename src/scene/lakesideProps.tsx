@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
@@ -7,6 +7,7 @@ import {
   LAKE_BUSHES,
   LAKE_DECK,
   LAKE_FALL_TIERS,
+  LAKE_RENTED_KAYAK,
   LAKE_ROCKS,
   LAKE_SHORE_Z,
   LAKE_TARGETS,
@@ -126,27 +127,33 @@ const deckParts = () => {
 
 const KAYAK_COLORS = ['#ef4444', '#facc15', '#14b8a6'] as const;
 
-/** Three kayaks moored side by side, pointing into the lake. Local to the kayak target. */
-const kayaksParts = () =>
-  KAYAK_COLORS.flatMap((color, i) => {
-    const x = (i - 1) * 0.45;
-    return [
-      paint(ball(0.5, 16, 10), color, { scale: [0.4, 0.18, 1.6], at: [x, 0.04, 0], shade: 0.25 }),
-      paint(ring(0.1, 0.022, Math.PI * 2, 16), INK, { scale: [1, 1.6, 1], rot: [HALF, 0, 0], at: [x, 0.12, 0.05] }),
-      paint(cyl(0.09, 0.09, 0.02, 12), '#374151', { scale: [1, 1, 1.5], at: [x, 0.11, 0.05], shade: 0 }),
-    ];
-  });
+const kayakParts = (color: string, x: number) => [
+  paint(ball(0.5, 16, 10), color, { scale: [0.4, 0.18, 1.6], at: [x, 0.04, 0], shade: 0.25 }),
+  paint(ring(0.1, 0.022, Math.PI * 2, 16), INK, { scale: [1, 1.6, 1], rot: [HALF, 0, 0], at: [x, 0.12, 0.05] }),
+  paint(cyl(0.09, 0.09, 0.02, 12), '#374151', { scale: [1, 1, 1.5], at: [x, 0.11, 0.05], shade: 0 }),
+];
+
+/** Kayaks moored side by side, pointing into the lake, local to the kayak target; the red one (west) is rented. */
+const KAYAK_XS = [-0.45, 0, 0.45] as const;
+const kayaksParts = () => KAYAK_COLORS.slice(1).flatMap((color, i) => kayakParts(color, KAYAK_XS[i + 1]));
+const rentedKayakParts = () => kayakParts(KAYAK_COLORS[0], 0);
 
 const paddle = (color: string) => [
   paint(cyl(0.02, 0.02, 1.3, 6), '#e5e7eb', {}),
   ...[-0.62, 0.62].map((y) => paint(box(0.13, 0.28, 0.025), color, { at: [0, y, 0] })),
 ];
 
+/** On the rack, local to the paddle target: `i` -1, 0 or 1 from west to east. */
+const rackPaddle = (i: number) => paddle(KAYAK_COLORS[i + 1]).map((p) => p.rotateX(-0.12).translate(i * 0.2, 0.68, 0.02));
+
+/** The rack and two paddles; the third (west), taken by the learner, is its own geometry. */
 const paddleRackParts = () => [
   ...[-0.32, 0.32].map((x) => paint(box(0.07, 1.05, 0.07), DARK_WOOD, { at: [x, 0.525, -0.08] })),
   paint(box(0.78, 0.06, 0.08), DARK_WOOD, { at: [0, 1.0, -0.08] }),
-  ...KAYAK_COLORS.flatMap((color, i) => paddle(color).map((p) => p.rotateX(-0.12).translate((i - 1) * 0.2, 0.68, 0.02))),
+  ...rackPaddle(0),
+  ...rackPaddle(1),
 ];
+const loosePaddleParts = () => rackPaddle(-1);
 
 // ------------------------------------------------------------------ the gear bench
 
@@ -221,12 +228,12 @@ const gateParts = () => [
   paint(box(1.5, 0.36, 0.1), PARK_GREEN, { at: [0, 1.28, 0] }),
 ];
 
-/** A kayak on a stand and a paddle, local to LAKE_TOWN_BUILDING. */
+/** A kayak on a stand and a paddle, local to LAKE_TOWN_BUILDING; as wide and deep as its collider (±0.55, ±0.2). */
 const townKayakParts = () => [
-  ...[-0.3, 0.3].map((x) => paint(box(0.08, 0.36, 0.4), DARK_WOOD, { at: [x, 0.18, 0] })),
-  paint(ball(0.5, 16, 10), '#ef4444', { scale: [1.7, 0.2, 0.4], at: [0, 0.42, 0], shade: 0.25 }),
+  ...[-0.3, 0.3].map((x) => paint(box(0.08, 0.36, 0.38), DARK_WOOD, { at: [x, 0.18, 0] })),
+  paint(ball(0.5, 16, 10), '#ef4444', { scale: [1.1, 0.2, 0.4], at: [0, 0.42, 0], shade: 0.25 }),
   paint(ring(0.1, 0.022, Math.PI * 2, 16), INK, { scale: [1.6, 1, 1], rot: [HALF, 0, 0], at: [0.05, 0.5, 0] }),
-  ...paddle('#facc15').map((p) => p.rotateZ(1.2).translate(0, 0.62, 0.12)),
+  ...paddle('#facc15').map((p) => p.rotateZ(0.6).translate(0, 0.66, 0.12)),
 ];
 
 const treeParts = () => [treeTrunkGeometry().clone(), treeCanopyGeometry().clone()];
@@ -239,7 +246,9 @@ export const LAKE_GEOMETRY = {
   bridge: bridgeParts,
   deck: deckParts,
   kayaks: kayaksParts,
+  rentedKayak: rentedKayakParts,
   paddleRack: paddleRackParts,
+  loosePaddle: loosePaddleParts,
   bench: benchParts,
   jacket: jacketParts,
   sunglasses: sunglassesParts,
@@ -264,17 +273,39 @@ export function LifeVest(props: { position: [number, number, number]; scale: num
   return <mesh geometry={geometryOf('vest')} material={toyMaterial()} position={props.position} scale={props.scale} castShadow raycast={noRaycast} />;
 }
 
-/** The kayaks rock gently on the water. */
-export function Kayaks() {
+/** Rocks its children gently on the water. */
+function Bob({ phase = 0, children }: { phase?: number; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null);
   useMapFrame(({ clock }) => {
     if (!ref.current) return;
-    ref.current.position.y = Math.sin(clock.elapsedTime * 1.6) * 0.02;
-    ref.current.rotation.z = Math.sin(clock.elapsedTime * 1.2) * 0.03;
+    const t = clock.elapsedTime + phase;
+    ref.current.position.y = Math.sin(t * 1.6) * 0.02;
+    ref.current.rotation.z = Math.sin(t * 1.2) * 0.03;
   });
+  return <group ref={ref}>{children}</group>;
+}
+
+/** The kayaks at the deck; once `rented`, the red one waits on the water near the waterfall (and is not a target). */
+export function Kayaks({ rented }: { rented: boolean }) {
   return (
-    <group ref={ref}>
+    <Bob>
       <LakeProp kind="kayaks" />
+      {!rented && (
+        <group position={[KAYAK_XS[0], 0, 0]}>
+          <LakeProp kind="rentedKayak" />
+        </group>
+      )}
+    </Bob>
+  );
+}
+
+export function RentedKayak() {
+  const [x, z, yaw] = LAKE_RENTED_KAYAK;
+  return (
+    <group position={[x, 0, z]} rotation={[0, yaw, 0]}>
+      <Bob phase={1.1}>
+        <mesh geometry={geometryOf('rentedKayak')} material={toyMaterial()} castShadow receiveShadow raycast={noRaycast} />
+      </Bob>
     </group>
   );
 }
@@ -340,7 +371,7 @@ export function LakeGround({ onGroundClick }: { onGroundClick: (e: ThreeEvent<Mo
   );
 }
 
-/** Arch behind the town portal and a red kayak on its stand beside it (that one has a collider). */
+/** Arch south of the town portal and a red kayak on its stand beside it (that one has a collider). */
 export function LakesideTownGate() {
   const [x, , z] = LAKE_TOWN_DOOR.position;
   const texture = signTexture('lake:town', 512, 112, (c) => {
@@ -350,7 +381,7 @@ export function LakesideTownGate() {
   });
   return (
     <>
-      <group position={[x, 0.04, z - 0.5]}>
+      <group position={[x, 0.04, z + 0.45]}>
         <mesh geometry={geometryOf('gate')} material={toyMaterial()} castShadow raycast={noRaycast} />
         <Sign texture={texture} size={[1.4, 0.3]} fallback={PARK_GREEN} position={[0, 1.28, 0.056]} />
       </group>

@@ -4,6 +4,7 @@ import { INITIAL, LAKE_STEPS, tap, validTargets, type LakeTarget } from '../../d
 import { BEACH_TOWN_DOOR } from '../beachLayout';
 import { CITY_SERVICES_TOWN_DOOR } from '../cityServicesLayout';
 import {
+  LAKE_BLANKET,
   LAKE_BUSHES,
   LAKE_EXIT,
   LAKE_FALL_TIERS,
@@ -147,7 +148,10 @@ describe('lakeside park map', () => {
     // width, height, top bars, bottom guidance pill and buttons
     [375, 812, 200, 190],
     [1366, 768, 100, 130],
+    // a narrower desktop: the map name pill (bottom ~62 px) sits right over the waterfall
+    [1024, 768, 100, 130],
   ])('keeps targets on screen and clear of the HUD at %ix%i', (width, height, top, bottom) => {
+    const side = 12;
     const cameraAt = ([x, z]: Pt) => {
       const aspect = width / height;
       const fov = aspect < 1 ? Math.min(42, Math.round(27 / Math.pow(aspect, 0.45))) : 27;
@@ -175,8 +179,8 @@ describe('lakeside park map', () => {
       };
     };
     const onScreen = (p: { x: number; y: number }, what: string) => {
-      expect(p.x, what).toBeGreaterThan(0);
-      expect(p.x, what).toBeLessThan(width);
+      expect(p.x, what).toBeGreaterThan(side);
+      expect(p.x, what).toBeLessThan(width - side);
       expect(p.y, what).toBeGreaterThan(top);
       expect(p.y, what).toBeLessThan(height - bottom);
     };
@@ -185,21 +189,37 @@ describe('lakeside park map', () => {
     for (const [id, spot] of spots) {
       const rect = rectOf(cameraAt(spot.stand), spot);
       onScreen({ x: (rect.x0 + rect.x1) / 2, y: (rect.y0 + rect.y1) / 2 }, id);
+      // whole, not cut by a side of the screen
+      expect(rect.x0, id).toBeGreaterThan(side);
+      expect(rect.x1, id).toBeLessThan(width - side);
       expect(rect.x1 - rect.x0, id).toBeGreaterThanOrEqual(30);
       expect(rect.y1 - rect.y0, id).toBeGreaterThanOrEqual(30);
     }
     const [ex, ey, ez] = LAKE_EXIT.position;
     onScreen(toScreen(cameraAt(spawn), ex, ey, ez), 'exit');
+    // the picnic shows whole from the spawn: Max, his cards and the blanket's far corners
+    for (const id of ['friend', 'love', 'want'] as const) {
+      const rect = rectOf(cameraAt(spawn), LAKE_TARGETS[id]);
+      expect(rect.x0, id).toBeGreaterThan(side);
+      expect(rect.x1, id).toBeLessThan(width - side);
+    }
+    const [bx, bz] = LAKE_BLANKET.at;
+    const [bw, bd] = LAKE_BLANKET.size;
+    for (const sx of [-1, 1]) onScreen(toScreen(cameraAt(spawn), bx + (sx * bw) / 2, 0, bz + bd / 2), 'blanket');
 
     // Each next target shows from where the learner already is, and so do the wrong choices beside it.
     for (const { from, to } of missionMoves()) onScreen(centre(cameraAt(from), LAKE_TARGETS[to]), `${to} from ${from}`);
     for (const item of ['sunglasses', 'sandwich'] as const) onScreen(centre(cameraAt(LAKE_TARGETS.coach.stand), LAKE_TARGETS[item]), item);
     onScreen(centre(cameraAt(LAKE_TARGETS.friend.stand), LAKE_TARGETS.want), 'want');
-    // the top of the waterfall (its highest step, at the back of the cliff) shows whole from where it is asked for
+    // the top of the waterfall (its highest step, at the back of the cliff) shows whole on arrival and from where it is asked for
     const [wx, , wz] = LAKE_TARGETS.waterfall.at;
-    for (const eye of [LAKE_TARGETS.paddle.stand, LAKE_TARGETS.waterfall.stand]) {
+    for (const eye of [spawn, LAKE_TARGETS.paddle.stand, LAKE_TARGETS.waterfall.stand]) {
       const [{ z, top: y, d }] = LAKE_FALL_TIERS;
-      onScreen(toScreen(cameraAt(eye), wx, y, wz + z - d / 2), 'falls top');
+      const p = toScreen(cameraAt(eye), wx, y, wz + z - d / 2);
+      onScreen(p, 'falls top');
+      // and a tap on it is a tap on the waterfall
+      const r = rectOf(cameraAt(eye), LAKE_TARGETS.waterfall);
+      expect(p.y > r.y0 && p.y < r.y1 && p.x > r.x0 && p.x < r.x1, 'falls top in its box').toBe(true);
     }
 
     // No target's centre lands inside another's box, so a tap is never stolen.
@@ -290,7 +310,7 @@ describe('lakeside park gate in the town', () => {
   });
 
   it('is not entered by accident on the way out of the Post & Bank and down the street', () => {
-    const post: Pt[] = [[POST_BANK_TOWN_RETURN.x, POST_BANK_TOWN_RETURN.z], [2.05, 10.6], [5.6, 10.6], [5.6, 9.9], [street, 9.6], [street, 5.0]];
+    const post: Pt[] = [[POST_BANK_TOWN_RETURN.x, POST_BANK_TOWN_RETURN.z], [5.6, 10.7], [5.6, 9.9], [street, 9.6], [street, 5.0]];
     walkTown(post, [LAKE_TOWN_DOOR]);
   });
 });
