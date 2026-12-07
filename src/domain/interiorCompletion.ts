@@ -142,6 +142,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: [],
     heard: ['stressed', 'calm', 'worried', 'grateful', 'tired'],
   },
+  lake_done: {
+    activityId: 'map_lakeside_park',
+    concepts: ['life_jacket', 'kayak', 'paddle', 'waterfall', 'bridge', 'join'],
+    heard: ['weekend', 'picnic'],
+  },
 };
 
 /**

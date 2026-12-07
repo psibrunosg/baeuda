@@ -80,7 +80,7 @@ function missionMoves() {
 describe('lakeside park map', () => {
   it('is registered as an active exterior with this config', () => {
     expect(ACTIVE_WORLD_MAPS).toContain('lakeside_park');
-    expect(WORLD_MAP_REGISTRY['lakeside_park' as keyof typeof WORLD_MAP_REGISTRY]).toEqual(config);
+    expect(WORLD_MAP_REGISTRY.lakeside_park).toEqual(config);
   });
 
   it('has the way back out of reach of the spawn and the stands', () => {
@@ -290,7 +290,7 @@ describe('lakeside park gate in the town', () => {
   });
 
   it('is not entered by accident on the way out of the Post & Bank and down the street', () => {
-    const post: Pt[] = [[POST_BANK_TOWN_RETURN.x, POST_BANK_TOWN_RETURN.z], [5.6, 10.7], [5.6, 9.9], [street, 9.6], [street, 5.0]];
+    const post: Pt[] = [[POST_BANK_TOWN_RETURN.x, POST_BANK_TOWN_RETURN.z], [2.05, 10.6], [5.6, 10.6], [5.6, 9.9], [street, 9.6], [street, 5.0]];
     walkTown(post, [LAKE_TOWN_DOOR]);
   });
 });

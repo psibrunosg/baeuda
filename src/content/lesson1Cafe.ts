@@ -339,6 +339,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   worried: { id: 'worried', color: '#a78bfa', position3D: [-0.6, -9.55, 0.2], iconSymbol: '😟' },
   grateful: { id: 'grateful', color: '#fbbf24', position3D: [-0.3, -9.55, 0.2], iconSymbol: '🙏' },
   tired: { id: 'tired', color: '#94a3b8', position3D: [0.0, -9.55, 0.2], iconSymbol: '🥱' },
+  // Waterfall & Kayak Park (own bottom row)
+  waterfall: { id: 'waterfall', color: '#38bdf8', position3D: [-1.2, -11.3, 0.2], iconSymbol: '🏞️' },
+  kayak: { id: 'kayak', color: '#f97316', position3D: [-0.9, -11.3, 0.2], iconSymbol: '🛶' },
+  paddle: { id: 'paddle', color: '#a16207', position3D: [-0.6, -11.3, 0.2], iconSymbol: '🚣' },
+  bridge: { id: 'bridge', color: '#78716c', position3D: [-0.3, -11.3, 0.2], iconSymbol: '🌉' },
+  picnic: { id: 'picnic', color: '#ef4444', position3D: [0.0, -11.3, 0.2], iconSymbol: '🧺' },
+  weekend: { id: 'weekend', color: '#a855f7', position3D: [0.3, -11.3, 0.2], iconSymbol: '📅' },
+  life_jacket: { id: 'life_jacket', color: '#fb923c', position3D: [0.6, -11.3, 0.2], iconSymbol: '🦺' },
+  join: { id: 'join', color: '#22c55e', position3D: [0.9, -11.3, 0.2], iconSymbol: '🙌' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },
