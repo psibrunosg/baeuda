@@ -20,6 +20,7 @@ import type { WildlifeSpeechKey } from '../content/speech/wildlife';
 import type { OrchardSpeechKey } from '../content/speech/orchard';
 import type { DesertSpeechKey } from '../content/speech/desert';
 import type { HallSpeechKey } from '../content/speech/townHall';
+import type { RainforestSpeechKey } from '../content/speech/rainforest';
 import type { NewsSpeechKey } from '../content/speech/news';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
 import type { WellnessSpeechKey } from '../content/speech/wellness';
@@ -233,6 +234,12 @@ export type ConceptId =
   | 'spring'
   | 'pick'
   | 'basket'
+  | 'rainforest'
+  | 'species'
+  | 'oxygen'
+  | 'climate'
+  | 'endangered'
+  | 'because_of'
   | 'vote'
   | 'agree'
   | 'could'
@@ -413,6 +420,7 @@ export type BiomeMapId =
   | 'orchard_valley'
   | 'desert_oasis'
   | 'town_hall'
+  | 'rainforest_canopy'
   | 'wellness_garden'
   | 'lakeside_park';
 
@@ -726,6 +734,7 @@ export type SpeechKey =
   | OrchardSpeechKey
   | DesertSpeechKey
   | HallSpeechKey
+  | RainforestSpeechKey
   | NewsSpeechKey
   | CityServicesSpeechKey
   | WellnessSpeechKey

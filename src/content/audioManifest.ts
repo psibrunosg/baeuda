@@ -17,6 +17,7 @@ import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
 import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
 import { ORCHARD_AUDIO_LINES } from './speech/orchard';
+import { RAINFOREST_AUDIO_LINES } from './speech/rainforest';
 import { DESERT_AUDIO_LINES } from './speech/desert';
 import { HALL_AUDIO_LINES } from './speech/townHall';
 import { NEWS_AUDIO_LINES } from './speech/news';
@@ -1211,6 +1212,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CAMPSITE_AUDIO_LINES,
   ...WILDLIFE_AUDIO_LINES,
   ...ORCHARD_AUDIO_LINES,
+  ...RAINFOREST_AUDIO_LINES,
   ...DESERT_AUDIO_LINES,
   ...HALL_AUDIO_LINES,
   ...NEWS_AUDIO_LINES,
@@ -1370,6 +1372,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   spring: 'orchard_word_spring',
   pick: 'orchard_word_pick',
   basket: 'orchard_word_basket',
+  rainforest: 'rainforest_word_rainforest',
+  species: 'rainforest_word_species',
+  oxygen: 'rainforest_word_oxygen',
+  climate: 'rainforest_word_climate',
+  endangered: 'rainforest_word_endangered',
+  because_of: 'rainforest_word_because_of',
   dry: 'desert_word_dry',
   thirsty: 'desert_word_thirsty',
   shade: 'desert_word_shade',

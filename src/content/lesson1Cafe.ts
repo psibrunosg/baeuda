@@ -309,6 +309,13 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   spring: { id: 'spring', color: '#f9a8d4', position3D: [0.3, -9.2, 0.2], iconSymbol: '🌸' },
   pick: { id: 'pick', color: '#84cc16', position3D: [0.6, -9.2, 0.2], iconSymbol: '🤏' },
   basket: { id: 'basket', color: '#9a6534', position3D: [0.9, -9.2, 0.2], iconSymbol: '🧺' },
+  // Rainforest Canopy Walk (own bottom row)
+  rainforest: { id: 'rainforest', color: '#15803d', position3D: [-1.2, -11.65, 0.2], iconSymbol: '🌴' },
+  species: { id: 'species', color: '#f97316', position3D: [-0.9, -11.65, 0.2], iconSymbol: '🦜' },
+  oxygen: { id: 'oxygen', color: '#38bdf8', position3D: [-0.6, -11.65, 0.2], iconSymbol: '🫧' },
+  climate: { id: 'climate', color: '#f59e0b', position3D: [-0.3, -11.65, 0.2], iconSymbol: '🌡️' },
+  endangered: { id: 'endangered', color: '#dc2626', position3D: [0.0, -11.65, 0.2], iconSymbol: '⚠️' },
+  because_of: { id: 'because_of', color: '#8b5cf6', position3D: [0.3, -11.65, 0.2], iconSymbol: '🔗' },
   // Desert Oasis & Canyon (own bottom row)
   dry: { id: 'dry', color: '#eab308', position3D: [-1.2, -10.95, 0.2], iconSymbol: '🏜️' },
   thirsty: { id: 'thirsty', color: '#38bdf8', position3D: [-0.9, -10.95, 0.2], iconSymbol: '🥵' },
