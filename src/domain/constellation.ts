@@ -228,7 +228,7 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'oxygen',
   'climate',
   'endangered',
-  'because',
+  'because_of',
   'vote',
   'agree',
   'could',

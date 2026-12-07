@@ -1,9 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { RAINFOREST_STEPS, type RainforestTarget } from '../../domain/rainforestWalk';
-import { BAKERY_TOWN_DOOR } from '../bakeryLayout';
-import { PET_SHOP_TOWN_DOOR } from '../petShopLayout';
-import { POST_BANK_TOWN_DOOR } from '../postBankLayout';
 import {
   bridgeSpan,
   onWalkway,
@@ -22,10 +19,8 @@ import {
   type RainforestSpot,
 } from '../rainforestLayout';
 import { RAINFOREST_GEOMETRY } from '../rainforestProps';
-import { STATION_TOWN_DOOR } from '../stationLayout';
 import { merge } from '../toyKit';
 import { isWaterBlocked, TOWN_OBSTACLES } from '../townObstacles';
-import { WELLNESS_TOWN_DOOR } from '../wellnessLayout';
 import { ACTIVE_WORLD_MAPS, resolveObstacleCollision, WORLD_MAP_REGISTRY, type Aabb } from '../worldNavigation';
 
 const config = WORLD_MAP_REGISTRY.rainforest_canopy;
@@ -107,6 +102,10 @@ describe('rainforest canopy map', () => {
     for (const [id, [x, z]] of [...spots.map(([id, s]) => [id, s.stand] as const), ['spawn', spawn] as const, ['exit', exit] as const]) {
       for (const o of RAINFOREST_OBSTACLES) expect(distToBox(x, z, o), `${id} ${JSON.stringify(o)}`).toBeGreaterThanOrEqual(0.6);
     }
+  });
+
+  it('never lets the avatar walk into a target', () => {
+    for (const [id, { at }] of spots) expect(rainforestBlocked(at[0], at[2]), id).toBe(true);
   });
 
   it('keeps obstacles apart so none can trap the avatar', () => {
@@ -225,9 +224,28 @@ describe('rainforest door in the town', () => {
   const door = at2(RAINFOREST_TOWN_DOOR.position);
   const back: Pt = [RAINFOREST_TOWN_RETURN.x, RAINFOREST_TOWN_RETURN.z];
   const start: Pt = [town.defaultSpawn.x, town.defaultSpawn.z];
-  const others = [POST_BANK_TOWN_DOOR, PET_SHOP_TOWN_DOOR, BAKERY_TOWN_DOOR, WELLNESS_TOWN_DOOR, STATION_TOWN_DOOR];
-  // Main avenue east to the east-centre street, down it to its south end, then onto the sand.
-  const way: Pt[] = [start, [door[0], start[1]], back, door];
+  type Door = { position: [number, number, number]; proximityRadius: number };
+  // every other town door, so a new one cannot slip in unnoticed
+  const layouts = import.meta.glob<Record<string, unknown>>('../*Layout.ts', { eager: true });
+  const others: Door[] = [
+    ...Object.values(layouts).flatMap((m) =>
+      Object.entries(m)
+        .filter(([name]) => name.endsWith('_TOWN_DOOR') && name !== 'RAINFOREST_TOWN_DOOR')
+        .map(([, d]) => d as Door),
+    ),
+    { position: [-17.2, 0.04, -0.5], proximityRadius: 0.56 }, // farm, not a named layout constant
+    // doors of open PRs, not on master yet: lakeside (#43) and desert (#41)
+    { position: [6.2, 0.04, 11.4], proximityRadius: 0.7 },
+    { position: [-17.0, 0.04, -11.3], proximityRadius: 0.7 },
+  ];
+  // Main avenue west, down the west street, east along the south avenue,
+  // then down the gap beside the post office onto the sand.
+  const way: Pt[] = [start, [-6.6, start[1]], [-6.6, 6.5], [door[0], 6.5], back, door];
+
+  it('stands 3 m or more from every other door in town', () => {
+    expect(others.length).toBeGreaterThan(25);
+    for (const other of others) expect(dist(door, at2(other.position)), `${other.position}`).toBeGreaterThanOrEqual(3);
+  });
 
   it('has the door and the return on open ground off the streets, out of reach of the portals around', () => {
     for (const p of [door, back]) {
@@ -235,8 +253,8 @@ describe('rainforest door in the town', () => {
       for (const o of TOWN_OBSTACLES) expect(distToBox(p[0], p[1], o), `${p}`).toBeGreaterThanOrEqual(0.6);
       expect(isWaterBlocked(p[0], p[1])).toBe(false);
     }
-    // south of the end of the east-centre street (z 9.7) and of the south avenue, short of the sea
-    expect(door[1] - RAINFOREST_TOWN_DOOR.proximityRadius).toBeGreaterThan(9.7);
+    // south of the post office and of the south avenue, short of the sea
+    expect(door[1] - RAINFOREST_TOWN_DOOR.proximityRadius).toBeGreaterThan(9.8);
     expect(door[1] + RAINFOREST_TOWN_DOOR.radius).toBeLessThan(12.2);
     expect(dist(back, door)).toBeGreaterThan(RAINFOREST_TOWN_DOOR.proximityRadius);
     for (const other of others) expect(dist(back, at2(other.position))).toBeGreaterThan(other.proximityRadius);
@@ -254,5 +272,4 @@ describe('rainforest door in the town', () => {
       from = end;
     }
   });
-
 });

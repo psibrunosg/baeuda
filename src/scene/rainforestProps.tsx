@@ -480,14 +480,13 @@ export function Stump() {
   return <mesh geometry={geometryOf('stump')} material={barkMaterial()} castShadow receiveShadow />;
 }
 
-/** Sun, 30 °C and rain: the climate of the rainforest, in pictures and a few words. */
+/** Sun, 30 °C and rain: the climate of the rainforest, with no words, so the listening stays the task. */
 export function ClimateSign() {
   const texture = signTexture('rainforest:climate', 256, 184, (c) => {
     c.fillStyle = '#fef3c7';
     c.fillRect(0, 0, 256, 184);
-    write(c, 'CLIMATE', 128, 40, 36, '#7c2d12');
-    write(c, '☀️ 30°C', 128, 104, 44, '#1f2937');
-    write(c, '🌧️ 🌧️ 🌧️', 128, 160, 40, '#1f2937');
+    write(c, '☀️ 30°C', 128, 58, 48, '#1f2937');
+    write(c, '🌧️ 🌧️ 🌧️', 128, 134, 44, '#1f2937');
   });
   return (
     <>

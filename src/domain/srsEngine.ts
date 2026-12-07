@@ -180,7 +180,7 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   oxygen: { icon: '🫧', label: 'Oxygen', hint: 'Trees make it, and we breathe it' },
   climate: { icon: '🌡️', label: 'Climate', hint: 'The usual weather of a place' },
   endangered: { icon: '⚠️', label: 'Endangered', hint: 'Only a few are left: it may disappear' },
-  because: { icon: '🔗', label: 'Because of', hint: 'It gives the reason: because of the rain' },
+  because_of: { icon: '🔗', label: 'Because of', hint: 'It gives the reason: because of the rain' },
   vote: { icon: '🗳️', label: 'Vote', hint: 'To choose an idea with everyone' },
   agree: { icon: '🤝', label: 'Agree', hint: 'To think the same as someone' },
   could: { icon: '🙏', label: 'Could', hint: 'A polite way to ask: Could we...?' },

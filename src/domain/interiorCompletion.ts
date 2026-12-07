@@ -122,8 +122,9 @@ export const INTERIOR_TASKS: Partial<
   },
   rainforest_done: {
     activityId: 'map_rainforest_canopy',
-    concepts: ['rainforest', 'species', 'oxygen', 'climate', 'endangered', 'because'],
-    heard: ['protect'],
+    // the climate sign has only pictures and the monkey no label: these two words are the task
+    concepts: ['climate', 'endangered'],
+    heard: ['rainforest', 'species', 'oxygen', 'because_of', 'protect'],
   },
   hall_done: {
     activityId: 'map_town_hall',

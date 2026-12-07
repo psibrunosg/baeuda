@@ -78,6 +78,8 @@ export const RAINFOREST_OBSTACLES: readonly Aabb[] = [
   at('guide', 0.35, 0.25),
   at('binoculars', 0.3, 0.25),
   at('climate', 0.35, 0.2),
+  // the monkey's perch stands on the east deck
+  at('monkey', 0.3, 0.3),
   lotBox(RAINFOREST_TABLE_AT[0], RAINFOREST_TABLE_AT[2], 0.5, 0.5),
 ];
 
@@ -166,12 +168,12 @@ export const RAINFOREST_CANOPY: readonly (readonly [number, number, number])[] =
   return [x, z, 0.7 + (i % 3) * 0.2] as const;
 }).filter(([x, z]) => !onWalkway(x, z, -0.9 - DECK_EDGE));
 
-/** On the sand of the south promenade, below the end of the east-centre street, short of the sea (z 12.2). */
+/** On the sand of the south promenade, west of the pier, below the gap beside the post office, short of the sea (z 12.2). */
 export const RAINFOREST_TOWN_DOOR = {
-  position: [7.4, 0.04, 10.9] as [number, number, number],
+  position: [-2.2, 0.04, 11.2] as [number, number, number],
   radius: 0.5,
   proximityRadius: 0.7,
 };
 
-/** North of the door, out of its reach, at the end of the east-centre street: facing back into town. */
-export const RAINFOREST_TOWN_RETURN: AvatarPose = { x: 7.4, y: 0.06, z: 9.75, yaw: Math.PI };
+/** North of the door, out of its reach, in the gap beside the post office: facing back into town. */
+export const RAINFOREST_TOWN_RETURN: AvatarPose = { x: -2.2, y: 0.06, z: 10.1, yaw: Math.PI };

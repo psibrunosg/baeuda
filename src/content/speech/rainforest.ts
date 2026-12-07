@@ -22,7 +22,7 @@ export type RainforestSpeechKey =
   | 'rainforest_word_oxygen'
   | 'rainforest_word_climate'
   | 'rainforest_word_endangered'
-  | 'rainforest_word_because';
+  | 'rainforest_word_because_of';
 
 /** Mouth shapes from the vowels of each word, spread over the line; a pause between words. */
 function cuesFor(phrase: string, ms: number): VisemeCue[] {
@@ -55,8 +55,8 @@ export const RAINFOREST_AUDIO_LINES: Record<RainforestSpeechKey, SpeechLine> = {
   rainforest_ask_binoculars: line('rainforest_ask_binoculars', 'I study the animals here. First, take the binoculars.', 3500),
   rainforest_ask_species: line('rainforest_ask_species', 'Great! Many bird species live here. Which one has a big orange beak?', 4050),
   rainforest_ask_oxygen: line('rainforest_ask_oxygen', 'Yes, a toucan! Now find the giant tree. Its leaves give us oxygen.', 4400),
-  rainforest_ask_climate: line('rainforest_ask_climate', 'Right! Trees make the oxygen we breathe. Now find the sign about the climate.', 4650),
-  rainforest_ask_endangered: line('rainforest_ask_endangered', 'Yes! The climate is hot and rainy. Now find an endangered animal. Only a few are left.', 5650),
+  rainforest_ask_climate: line('rainforest_ask_climate', 'Right! Trees make the oxygen we breathe. Now show me the climate here.', 4000),
+  rainforest_ask_endangered: line('rainforest_ask_endangered', 'Yes! The climate is hot and rainy. Now find an endangered animal.', 4300),
   rainforest_ask_because: line('rainforest_ask_because', 'The golden monkey is endangered. We must protect it! Why are so few left? Find the cut tree.', 5400),
   rainforest_done: line('rainforest_done', "Yes! They are in danger because of the cut trees. Let's protect the rainforest. Thank you!", 5200),
   rainforest_that_binoculars: line('rainforest_that_binoculars', 'Those are the binoculars.', 1650),
@@ -70,5 +70,5 @@ export const RAINFOREST_AUDIO_LINES: Record<RainforestSpeechKey, SpeechLine> = {
   rainforest_word_oxygen: line('rainforest_word_oxygen', 'Oxygen.', 1000),
   rainforest_word_climate: line('rainforest_word_climate', 'Climate.', 850),
   rainforest_word_endangered: line('rainforest_word_endangered', 'Endangered.', 1000),
-  rainforest_word_because: line('rainforest_word_because', 'Because of.', 1000),
+  rainforest_word_because_of: line('rainforest_word_because_of', 'Because of.', 1000),
 };

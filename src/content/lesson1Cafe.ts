@@ -315,7 +315,7 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   oxygen: { id: 'oxygen', color: '#38bdf8', position3D: [-0.6, -11.65, 0.2], iconSymbol: '🫧' },
   climate: { id: 'climate', color: '#f59e0b', position3D: [-0.3, -11.65, 0.2], iconSymbol: '🌡️' },
   endangered: { id: 'endangered', color: '#dc2626', position3D: [0.0, -11.65, 0.2], iconSymbol: '⚠️' },
-  because: { id: 'because', color: '#8b5cf6', position3D: [0.3, -11.65, 0.2], iconSymbol: '🔗' },
+  because_of: { id: 'because_of', color: '#8b5cf6', position3D: [0.3, -11.65, 0.2], iconSymbol: '🔗' },
   // Town Hall (own bottom row)
   vote: { id: 'vote', color: '#1d4ed8', position3D: [-1.2, -10.6, 0.2], iconSymbol: '🗳️' },
   agree: { id: 'agree', color: '#16a34a', position3D: [-0.9, -10.6, 0.2], iconSymbol: '🤝' },

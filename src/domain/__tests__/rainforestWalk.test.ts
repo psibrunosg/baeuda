@@ -21,7 +21,7 @@ const DONE = { step: RAINFOREST_STEPS.length };
 const ITEMS: readonly RainforestItem[] = ['binoculars', 'toucan', 'tree', 'climate', 'monkey', 'stump'];
 const STEPS = RAINFOREST_STEPS.map((_, step) => ({ step }));
 const MISSION = ['guide', 'binoculars', 'toucan', 'tree', 'climate', 'monkey', 'stump'] as const;
-const NEW_WORDS = ['rainforest', 'species', 'oxygen', 'climate', 'endangered', 'because'] as const;
+const NEW_WORDS = ['rainforest', 'species', 'oxygen', 'climate', 'endangered', 'because_of'] as const;
 
 describe('rainforestWalk', () => {
   it('looks for species, finds oxygen and the climate, then an endangered animal and why', () => {
@@ -85,17 +85,22 @@ describe('rainforestWalk', () => {
       expect(key.startsWith('rainforest_'), key).toBe(true);
       expect(line.src).toBe(`/audio/lesson1/${key}.mp3`);
       expect(line.cues.at(-1)?.viseme, key).toBeNull();
+      expect(line.phrase, key).not.toMatch(/[ãõçáéíóúâêô]/i);
     }
     expect(RAINFOREST_AUDIO_LINES.rainforest_done.phrase).toMatch(/because of the cut trees/);
   });
 
-  it('records the new words, each with a line that says it, and the heard "protect"', () => {
+  it('asks for climate and endangered by ear, and only lets the other new words be heard', () => {
     const { concepts, heard = [] } = INTERIOR_TASKS.rainforest_done!;
-    expect(concepts).toEqual([...NEW_WORDS]);
-    expect(heard).toEqual(['protect']);
+    expect(concepts).toEqual(['climate', 'endangered']);
+    expect(heard).toEqual(['rainforest', 'species', 'oxygen', 'because_of', 'protect']);
+    const ask = (target: RainforestItem) => RAINFOREST_AUDIO_LINES[RAINFOREST_STEPS.find((s) => s.target === target)!.say].phrase;
+    // the request names the word and nothing else that points at the target
+    expect(ask('climate').split('. ').at(-1)).toBe('Now show me the climate here.');
+    expect(ask('monkey').split('. ').at(-1)).toBe('Now find an endangered animal.');
     const mission = [...RAINFOREST_STEPS.map((s) => s.say), 'rainforest_done' as const];
     const spoken = mission.map((key) => RAINFOREST_AUDIO_LINES[key].phrase).join(' ').toLowerCase();
-    for (const id of [...concepts, ...heard]) expect(spoken).toContain(id);
+    for (const id of [...concepts, ...heard]) expect(spoken).toContain(id.replace('_', ' '));
     for (const id of NEW_WORDS) {
       expect(CONCEPT_AUDIO_KEY[id]).toBe(`rainforest_word_${id}`);
       expect(CONCEPT_VISUALS[id].position3D[1], id).toBe(-11.65);

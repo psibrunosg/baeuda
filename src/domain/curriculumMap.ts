@@ -424,7 +424,7 @@ export const CURRICULUM_MAP: Record<CefrLevel, CurriculumLevelSpec> = {
       'oxygen',
       'climate',
       'endangered',
-      'because',
+      'because_of',
       'receipt',
       'refund',
       'rent',
