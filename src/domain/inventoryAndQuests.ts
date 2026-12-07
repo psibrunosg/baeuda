@@ -45,6 +45,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   turtle_badge: { id: 'turtle_badge', icon: '🐢', label: 'Turtle badge', speechKey: 'wild_word_turtle' },
   harvest_basket: { id: 'harvest_basket', icon: '🧺', label: 'Harvest basket', speechKey: 'orchard_word_basket' },
   field_binoculars: { id: 'field_binoculars', icon: '🔭', label: 'Field binoculars', speechKey: 'rainforest_that_binoculars' },
+  compass: { id: 'compass', icon: '🧭', label: 'Compass', speechKey: 'desert_word_compass' },
   council_badge: { id: 'council_badge', icon: '🗳️', label: 'Council badge', speechKey: 'hall_word_vote' },
   press_pass: { id: 'press_pass', icon: '🪪', label: 'Press pass', speechKey: 'news_word_news' },
   house_key: { id: 'house_key', icon: '🔑', label: 'House key', speechKey: 'hotel_word_key' },

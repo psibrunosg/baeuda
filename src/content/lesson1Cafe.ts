@@ -316,6 +316,13 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   climate: { id: 'climate', color: '#f59e0b', position3D: [-0.3, -11.65, 0.2], iconSymbol: '🌡️' },
   endangered: { id: 'endangered', color: '#dc2626', position3D: [0.0, -11.65, 0.2], iconSymbol: '⚠️' },
   because_of: { id: 'because_of', color: '#8b5cf6', position3D: [0.3, -11.65, 0.2], iconSymbol: '🔗' },
+  // Desert Oasis & Canyon (own bottom row)
+  dry: { id: 'dry', color: '#eab308', position3D: [-1.2, -10.95, 0.2], iconSymbol: '🏜️' },
+  thirsty: { id: 'thirsty', color: '#38bdf8', position3D: [-0.9, -10.95, 0.2], iconSymbol: '🥵' },
+  shade: { id: 'shade', color: '#4d7c0f', position3D: [-0.6, -10.95, 0.2], iconSymbol: '🌴' },
+  map: { id: 'map', color: '#f5e6c4', position3D: [-0.3, -10.95, 0.2], iconSymbol: '🗺️' },
+  compass: { id: 'compass', color: '#b8860b', position3D: [0.0, -10.95, 0.2], iconSymbol: '🧭' },
+  explore: { id: 'explore', color: '#c2703f', position3D: [0.3, -10.95, 0.2], iconSymbol: '🔭' },
   // Town Hall (own bottom row)
   vote: { id: 'vote', color: '#1d4ed8', position3D: [-1.2, -10.6, 0.2], iconSymbol: '🗳️' },
   agree: { id: 'agree', color: '#16a34a', position3D: [-0.9, -10.6, 0.2], iconSymbol: '🤝' },

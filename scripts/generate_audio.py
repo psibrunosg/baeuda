@@ -48,6 +48,7 @@ VOICES = [
     (r"wild_(?!word_)", "af_kore"),
     (r"orchard_(?!word_)", "af_sarah"),
     (r"rainforest_(?!word_)", "bf_emma"),
+    (r"desert_(?!word_)", "af_jessica"),
     (r"hall_sam", "am_puck"),
     (r"hall_nina", "af_bella"),
     (r"hall_omar", "am_onyx"),

@@ -18,6 +18,7 @@ import type { EcoParkSpeechKey } from '../content/speech/ecoPark';
 import type { CampsiteSpeechKey } from '../content/speech/campsite';
 import type { WildlifeSpeechKey } from '../content/speech/wildlife';
 import type { OrchardSpeechKey } from '../content/speech/orchard';
+import type { DesertSpeechKey } from '../content/speech/desert';
 import type { HallSpeechKey } from '../content/speech/townHall';
 import type { RainforestSpeechKey } from '../content/speech/rainforest';
 import type { NewsSpeechKey } from '../content/speech/news';
@@ -263,7 +264,13 @@ export type ConceptId =
   | 'calm'
   | 'worried'
   | 'grateful'
-  | 'tired';
+  | 'tired'
+  | 'dry'
+  | 'thirsty'
+  | 'shade'
+  | 'map'
+  | 'compass'
+  | 'explore';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -402,6 +409,7 @@ export type BiomeMapId =
   | 'campsite'
   | 'wildlife_park'
   | 'orchard_valley'
+  | 'desert_oasis'
   | 'town_hall'
   | 'rainforest_canopy'
   | 'wellness_garden';
@@ -714,6 +722,7 @@ export type SpeechKey =
   | CampsiteSpeechKey
   | WildlifeSpeechKey
   | OrchardSpeechKey
+  | DesertSpeechKey
   | HallSpeechKey
   | RainforestSpeechKey
   | NewsSpeechKey

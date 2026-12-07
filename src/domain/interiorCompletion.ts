@@ -126,6 +126,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['climate', 'endangered'],
     heard: ['rainforest', 'species', 'oxygen', 'because_of', 'protect'],
   },
+  desert_done: {
+    activityId: 'map_desert_oasis',
+    // the water step asks for water, so thirsty is only heard
+    concepts: ['map', 'compass', 'shade', 'ancient'],
+    heard: ['thirsty', 'dry', 'hot', 'sand', 'explore'],
+  },
   hall_done: {
     activityId: 'map_town_hall',
     concepts: ['vote', 'could'],

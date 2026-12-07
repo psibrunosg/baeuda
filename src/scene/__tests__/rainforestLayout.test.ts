@@ -234,9 +234,8 @@ describe('rainforest door in the town', () => {
         .map(([, d]) => d as Door),
     ),
     { position: [-17.2, 0.04, -0.5], proximityRadius: 0.56 }, // farm, not a named layout constant
-    // doors of open PRs, not on master yet: lakeside (#43) and desert (#41)
+    // door of an open PR, not on master yet: lakeside (#43)
     { position: [6.2, 0.04, 11.4], proximityRadius: 0.7 },
-    { position: [-17.0, 0.04, -11.3], proximityRadius: 0.7 },
   ];
   // Main avenue west, down the west street, east along the south avenue,
   // then down the gap beside the post office onto the sand.

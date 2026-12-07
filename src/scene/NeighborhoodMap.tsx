@@ -19,6 +19,8 @@ import { ORCHARD_TOWN_DOOR } from './orchardLayout';
 import { OrchardTownGate } from './orchardProps';
 import { RAINFOREST_TOWN_DOOR } from './rainforestLayout';
 import { RainforestTownGate } from './rainforestProps';
+import { DESERT_TOWN_DOOR } from './desertLayout';
+import { DesertTownGate } from './desertProps';
 import { HALL_TOWN_DOOR } from './townHallLayout';
 import { TownHallFacade } from './townHallProps';
 import { NEWS_TOWN_DOOR } from './newsStudioLayout';
@@ -1082,6 +1084,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('orchard_valley')}
+        />
+      )}
+      {/* North row, west corner past the orchard: the desert */}
+      <DesertTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...DESERT_TOWN_DOOR}
+          color="#f59e0b"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('desert_oasis')}
         />
       )}
       {/* North of the supermarket lane, at the head of the river: the radio studio */}
