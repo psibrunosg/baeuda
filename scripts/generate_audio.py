@@ -47,6 +47,7 @@ VOICES = [
     (r"camp_(?!word_)|campsite_done", "af_nova"),
     (r"wild_(?!word_)", "af_kore"),
     (r"orchard_(?!word_)", "af_sarah"),
+    (r"desert_(?!word_)", "af_jessica"),
     (r"hall_sam", "am_puck"),
     (r"hall_nina", "af_bella"),
     (r"hall_omar", "am_onyx"),

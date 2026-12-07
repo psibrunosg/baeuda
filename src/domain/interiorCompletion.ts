@@ -120,6 +120,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['basket', 'sour', 'spring'],
     heard: ['harvest', 'ripe', 'juicy', 'autumn', 'pick'],
   },
+  desert_done: {
+    activityId: 'map_desert_oasis',
+    // the water step asks for water, so thirsty is only heard
+    concepts: ['map', 'compass', 'shade', 'ancient'],
+    heard: ['thirsty', 'dry', 'hot', 'sand', 'explore'],
+  },
   hall_done: {
     activityId: 'map_town_hall',
     concepts: ['vote', 'could'],
