@@ -17,6 +17,8 @@ import { WILDLIFE_TOWN_DOOR } from './wildlifeLayout';
 import { WildlifeTownGate } from './wildlifeProps';
 import { ORCHARD_TOWN_DOOR } from './orchardLayout';
 import { OrchardTownGate } from './orchardProps';
+import { RAINFOREST_TOWN_DOOR } from './rainforestLayout';
+import { RainforestTownGate } from './rainforestProps';
 import { HALL_TOWN_DOOR } from './townHallLayout';
 import { TownHallFacade } from './townHallProps';
 import { NEWS_TOWN_DOOR } from './newsStudioLayout';
@@ -1113,6 +1115,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('wellness_garden')}
+        />
+      )}
+      {/* South promenade, west of the pier: the rainforest canopy walk */}
+      <RainforestTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...RAINFOREST_TOWN_DOOR}
+          color="#22c55e"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('rainforest_canopy')}
         />
       )}
       {/* North of the lane round the river head: the town hall */}
