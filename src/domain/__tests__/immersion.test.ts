@@ -51,6 +51,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'news_task',
   'city_services_task',
   'wellness_task',
+  'lakeside_task',
 ];
 
 const PORTUGUESE_SCAFFOLD_WORDS =

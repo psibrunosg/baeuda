@@ -42,7 +42,7 @@ export const CITY_DIRECTORY: readonly CityDirectoryEntry[] = [
 ];
 
 export const WORLD_MAP_GROUPS: readonly { title: string; maps: readonly WorldMapId[] }[] = [
-  { title: 'Around Town', maps: ['town', 'interior_house_leo', 'farm', 'mountain', 'school', 'museum', 'cavern', 'observatory', 'eco_park', 'campsite', 'wildlife_park', 'orchard_valley', 'wellness_garden', 'town_hall'] },
+  { title: 'Around Town', maps: ['town', 'interior_house_leo', 'farm', 'mountain', 'school', 'museum', 'cavern', 'observatory', 'eco_park', 'campsite', 'wildlife_park', 'orchard_valley', 'wellness_garden', 'town_hall', 'lakeside_park'] },
   {
     title: 'Shops',
     maps: ['interior_bakery', 'interior_supermarket', 'interior_boutique', 'interior_bookshop', 'interior_pet_shop', 'interior_tech_shop', 'interior_tire_shop', 'interior_barber'],

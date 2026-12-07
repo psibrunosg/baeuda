@@ -22,6 +22,7 @@ import type { HallSpeechKey } from '../content/speech/townHall';
 import type { NewsSpeechKey } from '../content/speech/news';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
 import type { WellnessSpeechKey } from '../content/speech/wellness';
+import type { LakeSpeechKey } from '../content/speech/lakeside';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
 import type { HospitalSpeechKey } from '../content/speech/hospital';
 import type { MuseumSpeechKey } from '../content/speech/museum';
@@ -256,7 +257,15 @@ export type ConceptId =
   | 'calm'
   | 'worried'
   | 'grateful'
-  | 'tired';
+  | 'tired'
+  | 'waterfall'
+  | 'kayak'
+  | 'paddle'
+  | 'bridge'
+  | 'picnic'
+  | 'weekend'
+  | 'life_jacket'
+  | 'join';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -396,7 +405,8 @@ export type BiomeMapId =
   | 'wildlife_park'
   | 'orchard_valley'
   | 'town_hall'
-  | 'wellness_garden';
+  | 'wellness_garden'
+  | 'lakeside_park';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
   | 'city_services'
@@ -710,6 +720,7 @@ export type SpeechKey =
   | NewsSpeechKey
   | CityServicesSpeechKey
   | WellnessSpeechKey
+  | LakeSpeechKey
   | SupermarketSpeechKey
   | HospitalSpeechKey
   | MuseumSpeechKey
