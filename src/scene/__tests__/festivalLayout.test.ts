@@ -237,6 +237,9 @@ describe('festival gate in the town', () => {
     { name: 'farm', position: [-17.2, 0.04, -0.5], proximityRadius: 0.56 },
   ];
   const inRect = ([x, z]: Pt, [x0, x1, z0, z1]: readonly [number, number, number, number]) => x > x0 && x < x1 && z > z0 && z < z1;
+  // our own no-plant rect is the one that holds the door
+  const ownNoPlant = NO_PLANT_RECTS.filter((r) => inRect(door, r));
+  const otherNoPlant = NO_PLANT_RECTS.filter((r) => !inRect(door, r));
 
   /** Walks the stops in order and checks no other portal (nor, with `avoidOwn`, this one) is entered on the way. */
   const walkTown = (stops: readonly Pt[], avoidOwn: boolean, minClear = 0.6) => {
@@ -261,13 +264,17 @@ describe('festival gate in the town', () => {
       for (const [x0, x1, z0, z1] of TOWN_ROADS.roads) {
         expect(distToBox(p[0], p[1], { minX: x0, maxX: x1, minZ: z0, maxZ: z1 }), `${p}`).toBeGreaterThan(0.6);
       }
-      for (const rect of NO_PLANT_RECTS) expect(inRect(p, rect), `${p} ${rect}`).toBe(false);
+      for (const rect of otherNoPlant) expect(inRect(p, rect), `${p} ${rect}`).toBe(false);
       expect(isWaterBlocked(p[0], p[1])).toBe(false);
       for (const other of others) expect(dist(p, at2(other.position)), other.name).toBeGreaterThan(other.proximityRadius + reach);
     }
     for (const poi of POIS) expect(dist(door, [poi.x, poi.z]), poi.id).toBeGreaterThan(1);
     for (const other of others) expect(dist(door, at2(other.position)), other.name).toBeGreaterThan(1.5);
     expect(dist(back, door)).toBeGreaterThan(reach);
+    // nothing grows on the gate, the door or the return
+    expect(ownNoPlant).toHaveLength(1);
+    expect(inRect(back, ownNoPlant[0]!)).toBe(true);
+    for (const dx of [-0.5, 0.5]) expect(inRect([door[0] + dx, door[1] + FESTIVAL_TOWN_GATE_DZ], ownNoPlant[0]!)).toBe(true);
     // the gate, just north of the door, stays off the clinic and the market block
     for (const o of TOWN_OBSTACLES) expect(distToBox(door[0], door[1] + FESTIVAL_TOWN_GATE_DZ, o)).toBeGreaterThanOrEqual(0.5);
   });

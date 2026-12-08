@@ -164,6 +164,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['kayak', 'paddle', 'waterfall', 'bridge'],
     heard: ['life_jacket', 'join', 'weekend', 'picnic', 'rent'],
   },
+  festival_done: {
+    activityId: 'map_festival',
+    // the stage and the lantern are found, yesterday and tonight are chosen on the cards; the rest is only heard
+    concepts: ['stage', 'lantern', 'yesterday', 'tonight'],
+    heard: ['concert', 'celebrate'],
+  },
   office_done: {
     activityId: 'interior_office_studio',
     // the riddles ask for objects: the work words are only heard, after their object was found

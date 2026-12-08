@@ -98,7 +98,7 @@ describe('festival night', () => {
     const { concepts, heard = [] } = INTERIOR_TASKS.festival_done!;
     expect(concepts).toEqual(['stage', 'lantern', 'yesterday', 'tonight']);
     expect(heard).toEqual(['concert', 'celebrate']);
-    for (const id of [...concepts, ...heard]) expect(CONCEPT_AUDIO_KEY[id], id).toBeTruthy();
+    for (const id of [...concepts, ...heard]) expect(CONCEPT_AUDIO_KEY[id], id).toBe(`festival_word_${id}`);
     expect(INVENTORY_CATALOG.paper_lantern).toMatchObject({ label: 'Paper lantern', speechKey: 'festival_word_paper_lantern' });
   });
 
@@ -116,6 +116,13 @@ describe('festival night', () => {
     expect(isRepeatTap(last, 'stage', true, 3499)).toBe(true);
     expect(isRepeatTap(last, 'host', false, 1100)).toBe(false);
     expect(isRepeatTap(null, 'host', false, 0)).toBe(false);
+  });
+
+  it('has a recorded mp3 for every festival_ line', () => {
+    const recorded = Object.keys(import.meta.glob('/public/audio/lesson1/festival_*.mp3'))
+      .map((path) => path.split('/').pop()!.replace('.mp3', ''))
+      .sort();
+    expect(recorded).toEqual(Object.keys(FESTIVAL_AUDIO_LINES).sort());
   });
 
   it('speaks with its own prefix, a cue list per line and no Portuguese', () => {

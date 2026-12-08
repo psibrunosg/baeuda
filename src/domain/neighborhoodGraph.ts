@@ -59,6 +59,7 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   city_services: { level: 'a2', grants: ['house_key'] },
   wellness_garden: { grants: ['mint_tea'] },
   lakeside_park: { grants: ['life_jacket'] },
+  festival: { level: 'a2', grants: ['paper_lantern'] },
   civic_station: { level: 'a2', grants: ['safety_badge'] },
   restaurant: { level: 'a2', grants: ['dinner_voucher'] },
   office_studio: { level: 'b1', grants: ['work_badge'] },
