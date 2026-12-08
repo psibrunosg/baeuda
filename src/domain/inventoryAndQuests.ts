@@ -51,6 +51,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   house_key: { id: 'house_key', icon: '🔑', label: 'House key', speechKey: 'hotel_word_key' },
   mint_tea: { id: 'mint_tea', icon: '🍵', label: 'Mint tea', speechKey: 'wellness_word_tea' },
   life_jacket: { id: 'life_jacket', icon: '🦺', label: 'Life jacket', speechKey: 'lake_word_life_jacket' },
+  work_badge: { id: 'work_badge', icon: '📛', label: 'Work badge', speechKey: 'office_word_teamwork' },
 };
 
 export interface NpcQuest {

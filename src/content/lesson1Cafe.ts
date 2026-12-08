@@ -362,6 +362,14 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   weekend: { id: 'weekend', color: '#a855f7', position3D: [0.3, -11.3, 0.2], iconSymbol: '📅' },
   life_jacket: { id: 'life_jacket', color: '#fb923c', position3D: [0.6, -11.3, 0.2], iconSymbol: '🦺' },
   join: { id: 'join', color: '#22c55e', position3D: [0.9, -11.3, 0.2], iconSymbol: '🙌' },
+  // Creative Co-working & Startup Studio (own bottom row)
+  meeting: { id: 'meeting', color: '#0ea5e9', position3D: [-1.2, -12.7, 0.2], iconSymbol: '👥' },
+  deadline: { id: 'deadline', color: '#ef4444', position3D: [-0.9, -12.7, 0.2], iconSymbol: '⏰' },
+  schedule: { id: 'schedule', color: '#f59e0b', position3D: [-0.6, -12.7, 0.2], iconSymbol: '🗓️' },
+  idea: { id: 'idea', color: '#facc15', position3D: [-0.3, -12.7, 0.2], iconSymbol: '💡' },
+  experience: { id: 'experience', color: '#8b5cf6', position3D: [0.0, -12.7, 0.2], iconSymbol: '🧳' },
+  teamwork: { id: 'teamwork', color: '#22c55e', position3D: [0.3, -12.7, 0.2], iconSymbol: '🧩' },
+  presentation: { id: 'presentation', color: '#6366f1', position3D: [0.6, -12.7, 0.2], iconSymbol: '📊' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },

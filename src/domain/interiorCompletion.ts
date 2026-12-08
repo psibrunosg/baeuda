@@ -159,6 +159,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['kayak', 'paddle', 'waterfall', 'bridge'],
     heard: ['life_jacket', 'join', 'weekend', 'picnic', 'rent'],
   },
+  office_done: {
+    activityId: 'interior_office_studio',
+    // the riddles ask for objects: the work words are only heard, after their object was found
+    concepts: [],
+    heard: ['meeting', 'deadline', 'schedule', 'idea', 'experience', 'teamwork', 'presentation', 'agree'],
+  },
 };
 
 /**
