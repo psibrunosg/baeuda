@@ -62,6 +62,7 @@ const AirportMap = lazy(() => import('./maps/AirportMap'));
 const MountainBiomeMap = lazy(() => import('./maps/MountainBiomeMap'));
 const EcoParkMap = lazy(() => import('./maps/EcoParkMap'));
 const CampsiteMap = lazy(() => import('./maps/CampsiteMap'));
+const SportsParkMap = lazy(() => import('./maps/SportsParkMap'));
 const WildlifeParkMap = lazy(() => import('./maps/WildlifeParkMap'));
 const OrchardValleyMap = lazy(() => import('./maps/OrchardValleyMap'));
 const RainforestCanopyMap = lazy(() => import('./maps/RainforestCanopyMap'));
@@ -886,6 +887,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'campsite' && (
         <Suspense fallback={null}>
           <CampsiteMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'sports_park' && (
+        <Suspense fallback={null}>
+          <SportsParkMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}

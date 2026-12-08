@@ -46,6 +46,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'constellation',
   'eco_park_task',
   'campsite_task',
+  'sports_park_task',
   'wildlife_task',
   'orchard_task',
   'rainforest_task',

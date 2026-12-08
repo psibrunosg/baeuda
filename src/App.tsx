@@ -686,6 +686,7 @@ export default function App() {
         mountain_done: { id: 'trail_badge', toast: '🎒 +1 🏅 Trail badge in backpack!' },
         eco_park_done: { id: 'seedling', toast: '🎒 +1 🌱 Seedling in backpack!' },
         campsite_done: { id: 'flashlight', toast: '🎒 +1 🔦 Flashlight in backpack!' },
+        sports_done: { id: 'trophy', toast: '🎒 +1 🏆 Trophy in backpack!' },
         wild_done: { id: 'turtle_badge', toast: '🎒 +1 🐢 Turtle badge in backpack!' },
         orchard_done: { id: 'harvest_basket', toast: '🎒 +1 🧺 Harvest basket in backpack!' },
         rainforest_done: { id: 'field_binoculars', toast: '🎒 +1 🔭 Field binoculars in backpack!' },
@@ -1055,6 +1056,8 @@ export default function App() {
                   ? 'eco_park_task'
                 : activeView === 'map' && currentMapId === 'campsite'
                   ? 'campsite_task'
+                : activeView === 'map' && currentMapId === 'sports_park'
+                  ? 'sports_park_task'
                 : activeView === 'map' && currentMapId === 'wildlife_park'
                   ? 'wildlife_task'
                 : activeView === 'map' && currentMapId === 'orchard_valley'

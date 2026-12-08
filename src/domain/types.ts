@@ -16,6 +16,7 @@ import type { AirportSpeechKey } from '../content/speech/airport';
 import type { MountainSpeechKey } from '../content/speech/mountain';
 import type { EcoParkSpeechKey } from '../content/speech/ecoPark';
 import type { CampsiteSpeechKey } from '../content/speech/campsite';
+import type { SportsSpeechKey } from '../content/speech/sports';
 import type { WildlifeSpeechKey } from '../content/speech/wildlife';
 import type { OrchardSpeechKey } from '../content/speech/orchard';
 import type { DesertSpeechKey } from '../content/speech/desert';
@@ -266,6 +267,14 @@ export type ConceptId =
   | 'experience'
   | 'teamwork'
   | 'presentation'
+  | 'run'
+  | 'jump'
+  | 'kick'
+  | 'throw'
+  | 'win'
+  | 'team'
+  | 'score'
+  | 'practice'
   | 'receipt'
   | 'refund'
   | 'rent'
@@ -442,6 +451,7 @@ export type BiomeMapId =
   | 'festival'
   | 'eco_park'
   | 'campsite'
+  | 'sports_park'
   | 'wildlife_park'
   | 'orchard_valley'
   | 'desert_oasis'
@@ -759,6 +769,7 @@ export type SpeechKey =
   | MountainSpeechKey
   | EcoParkSpeechKey
   | CampsiteSpeechKey
+  | SportsSpeechKey
   | WildlifeSpeechKey
   | OrchardSpeechKey
   | DesertSpeechKey
