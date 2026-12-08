@@ -13,6 +13,8 @@ import { ECO_PARK_TOWN_DOOR } from './ecoParkLayout';
 import { EcoParkTownGate } from './ecoParkProps';
 import { CAMPSITE_TOWN_DOOR } from './campsiteLayout';
 import { CampsiteTownGate } from './campsiteProps';
+import { SPORTS_TOWN_BUILDING, SPORTS_TOWN_DOOR } from './sportsParkLayout';
+import { SportsParkTownGate } from './sportsProps';
 import { WILDLIFE_TOWN_DOOR } from './wildlifeLayout';
 import { WildlifeTownGate } from './wildlifeProps';
 import { ORCHARD_TOWN_DOOR } from './orchardLayout';
@@ -35,6 +37,8 @@ import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
 import { WellnessTownGate } from './wellnessProps';
 import { LAKE_TOWN_DOOR } from './lakesideLayout';
 import { LakesideTownGate } from './lakesideProps';
+import { FESTIVAL_TOWN_DOOR } from './festivalLayout';
+import { FestivalTownGate } from './festivalProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -62,6 +66,8 @@ import { OBSERVATORY_TOWN_BUILDING, OBSERVATORY_TOWN_DOOR } from './observatoryL
 import { ObservatoryTownGate } from './ObservatoryFacade';
 import { RESTAURANT_TOWN_BUILDING, RESTAURANT_TOWN_DOOR } from './restaurantLayout';
 import { RestaurantTownGate } from './RestaurantFacade';
+import { CINEMA_TOWN_BUILDING, CINEMA_TOWN_DOOR } from './cinemaLayout';
+import { CinemaTownGate } from './CinemaFacade';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -1060,6 +1066,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           onEnter={() => onTravelToMap('restaurant')}
         />
       )}
+      <CinemaTownGate position={[CINEMA_TOWN_BUILDING[0], 0.06, CINEMA_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...CINEMA_TOWN_DOOR}
+          color="#f59e0b"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('cinema')}
+        />
+      )}
       {/* North-east corner: the gate of the Eco-Park */}
       <EcoParkTownGate />
       {onTravelToMap && (
@@ -1080,6 +1096,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('campsite')}
+        />
+      )}
+      {/* South end of the east-centre street, on the sand by the river: the sports park */}
+      <SportsParkTownGate position={[SPORTS_TOWN_BUILDING[0], 0.06, SPORTS_TOWN_BUILDING[1]]} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...SPORTS_TOWN_DOOR}
+          color="#f97316"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('sports_park')}
         />
       )}
       {/* North row, west of West Street: the wildlife sanctuary */}
@@ -1179,6 +1206,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('lakeside_park')}
+        />
+      )}
+      {/* North park, between the clinic and the fountain plaza: the festival grounds */}
+      <FestivalTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...FESTIVAL_TOWN_DOOR}
+          color="#f472b6"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('festival')}
         />
       )}
       {/* South promenade, west of the pier: the rainforest canopy walk */}

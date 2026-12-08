@@ -58,10 +58,12 @@ const MuseumInteriorMap = lazy(() => import('./maps/MuseumInteriorMap'));
 const HotelInteriorMap = lazy(() => import('./maps/HotelInteriorMap'));
 const ObservatoryMap = lazy(() => import('./maps/ObservatoryMap'));
 const RestaurantMap = lazy(() => import('./maps/RestaurantMap'));
+const CinemaMap = lazy(() => import('./maps/CinemaMap'));
 const AirportMap = lazy(() => import('./maps/AirportMap'));
 const MountainBiomeMap = lazy(() => import('./maps/MountainBiomeMap'));
 const EcoParkMap = lazy(() => import('./maps/EcoParkMap'));
 const CampsiteMap = lazy(() => import('./maps/CampsiteMap'));
+const SportsParkMap = lazy(() => import('./maps/SportsParkMap'));
 const WildlifeParkMap = lazy(() => import('./maps/WildlifeParkMap'));
 const OrchardValleyMap = lazy(() => import('./maps/OrchardValleyMap'));
 const RainforestCanopyMap = lazy(() => import('./maps/RainforestCanopyMap'));
@@ -73,6 +75,7 @@ const InteriorCityServices = lazy(() => import('./maps/InteriorCityServices'));
 const InteriorCivicStation = lazy(() => import('./maps/InteriorCivicStation'));
 const WellnessGardenMap = lazy(() => import('./maps/WellnessGardenMap'));
 const LakesideParkMap = lazy(() => import('./maps/LakesideParkMap'));
+const FestivalBiomeMap = lazy(() => import('./maps/FestivalBiomeMap'));
 const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
@@ -408,8 +411,8 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
   const isExteriorMap = isMap && mapConfig.kind === 'exterior';
   const isInteriorMap = isMap && mapConfig.kind === 'interior';
   const isOutdoor = isExteriorMap || isMarket || isPlaza;
-  // the cavern is underground and the campsite story happens at night: both borrow the night lights
-  const isNightOutdoor = (isOutdoor && props.timeOfDay === 'night') || (isMap && (currentMapId === 'cavern' || currentMapId === 'campsite'));
+  // the cavern is underground and the campsite and festival stories happen at night: they borrow the night lights
+  const isNightOutdoor = (isOutdoor && props.timeOfDay === 'night') || (isMap && (currentMapId === 'cavern' || currentMapId === 'campsite' || currentMapId === 'festival'));
   const isRainyOutdoor = isOutdoor && props.weather === 'rainy';
 
   const effectiveAnchor: CameraAnchorId = isMap
@@ -813,6 +816,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
         </Suspense>
       )}
 
+      {isMap && currentMapId === 'cinema' && (
+        <Suspense fallback={null}>
+          <CinemaMap
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
       {isMap && currentMapId === 'station' && (
         <Suspense fallback={null}>
           <StationBiomeMap
@@ -886,6 +902,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'campsite' && (
         <Suspense fallback={null}>
           <CampsiteMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'sports_park' && (
+        <Suspense fallback={null}>
+          <SportsParkMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}
@@ -1022,6 +1052,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'lakeside_park' && (
         <Suspense fallback={null}>
           <LakesideParkMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'festival' && (
+        <Suspense fallback={null}>
+          <FestivalBiomeMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}

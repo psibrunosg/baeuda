@@ -1,7 +1,9 @@
 import { awardCoins, updateDailyStreak } from './avatarShop';
+import { isMilestoneReady } from './cefrEngine';
 import { upsertConceptNode } from './constellation';
+import { CURRICULUM_MILESTONES } from './curriculumMap';
 import { recordPedagogicalEvidence } from './learnerMemory';
-import type { ConceptId, LearnerProfile, SpeechKey } from './types';
+import type { ConceptId, CurriculumMilestoneId, LearnerProfile, SpeechKey } from './types';
 
 export const INTERIOR_TASK_REWARD_COINS = 20;
 
@@ -9,7 +11,13 @@ export const INTERIOR_TASK_REWARD_COINS = 20;
 export const INTERIOR_TASKS: Partial<
   Record<
     SpeechKey,
-    { activityId: string; concepts: readonly ConceptId[]; heard?: readonly ConceptId[] }
+    {
+      activityId: string;
+      concepts: readonly ConceptId[];
+      heard?: readonly ConceptId[];
+      /** Neighborhood milestone this task completes, once the learner meets its readiness. */
+      milestone?: CurriculumMilestoneId;
+    }
   >
 > = {
   bakery_done: { activityId: 'interior_bakery', concepts: ['bread', 'butter', 'croissant', 'cake'] },
@@ -109,6 +117,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['tent', 'sleeping_bag', 'flashlight', 'campfire', 'lake'],
     heard: ['forest', 'star', 'last_night'],
   },
+  sports_done: {
+    activityId: 'map_sports_park',
+    concepts: ['run', 'jump', 'kick', 'throw', 'strong', 'tired', 'score'],
+    heard: ['practice', 'win', 'team'],
+  },
   wild_done: {
     activityId: 'map_wildlife_park',
     concepts: ['giraffe', 'elephant', 'zebra', 'flamingo', 'turtle'],
@@ -164,6 +177,13 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['kayak', 'paddle', 'waterfall', 'bridge'],
     heard: ['life_jacket', 'join', 'weekend', 'picnic', 'rent'],
   },
+  festival_done: {
+    activityId: 'map_festival',
+    // the stage and the lantern are found, yesterday and tonight are chosen on the cards; the rest is only heard
+    concepts: ['stage', 'lantern', 'yesterday', 'tonight'],
+    heard: ['concert', 'celebrate'],
+    milestone: 'a2_festival_night',
+  },
   office_done: {
     activityId: 'interior_office_studio',
     // the riddles ask for objects: the work words are only heard, after their object was found
@@ -174,6 +194,12 @@ export const INTERIOR_TASKS: Partial<
     activityId: 'restaurant',
     concepts: ['reservation', 'menu', 'starter', 'main_course', 'dessert', 'bill', 'tip'],
     heard: ['allergic', 'delicious', 'would_you_like'],
+  },
+  cinema_done: {
+    activityId: 'cinema',
+    concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn'],
+    // the opinion words and Sam's recommendation: the learner only hears them
+    heard: ['funny', 'exciting', 'boring', 'recommend'],
   },
 };
 
@@ -188,12 +214,33 @@ export function recordInteriorCompletion(
   nowIso: string,
 ): LearnerProfile {
   const task = INTERIOR_TASKS[key];
-  if (!task || profile.completedLessonIds.includes(task.activityId)) return profile;
+  if (!task) return profile;
+  // Judged on the learner as they arrive: the milestone crowns readiness already built elsewhere.
+  const milestone =
+    task.milestone &&
+    !(profile.completedMilestoneIds ?? []).includes(task.milestone) &&
+    isMilestoneReady(profile, CURRICULUM_MILESTONES[task.milestone])
+      ? task.milestone
+      : undefined;
+  if (profile.completedLessonIds.includes(task.activityId)) {
+    // done before the learner was ready: a replay once ready completes the milestone (and pays for it)
+    if (!milestone) return profile;
+    const crowned = recordPedagogicalEvidence(profile, {
+      mode: 'interior_3d',
+      contextId: task.activityId,
+      concepts: [],
+      completedMilestoneId: milestone,
+      bucket: 'spiral',
+      nowIso,
+    });
+    return updateDailyStreak(awardCoins(crowned, INTERIOR_TASK_REWARD_COINS), nowIso.slice(0, 10));
+  }
   const recorded = recordPedagogicalEvidence(profile, {
     mode: 'interior_3d',
     contextId: task.activityId,
     concepts: task.concepts,
     completedActivityId: task.activityId,
+    completedMilestoneId: milestone,
     bucket: 'spiral',
     nowIso,
   });

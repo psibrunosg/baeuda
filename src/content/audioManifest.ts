@@ -15,6 +15,7 @@ import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
+import { SPORTS_AUDIO_LINES } from './speech/sports';
 import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
 import { ORCHARD_AUDIO_LINES } from './speech/orchard';
 import { RAINFOREST_AUDIO_LINES } from './speech/rainforest';
@@ -26,6 +27,7 @@ import { CITY_SERVICES_AUDIO_LINES } from './speech/cityServices';
 import { CIVIC_AUDIO_LINES } from './speech/civicStation';
 import { WELLNESS_AUDIO_LINES } from './speech/wellness';
 import { LAKE_AUDIO_LINES } from './speech/lakeside';
+import { FESTIVAL_AUDIO_LINES } from './speech/festival';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -33,6 +35,7 @@ import { HOTEL_AUDIO_LINES } from './speech/hotel';
 import { CAVERN_AUDIO_LINES } from './speech/cavern';
 import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
 import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
+import { CINEMA_AUDIO_LINES } from './speech/cinema';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1213,6 +1216,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...MOUNTAIN_AUDIO_LINES,
   ...ECO_PARK_AUDIO_LINES,
   ...CAMPSITE_AUDIO_LINES,
+  ...SPORTS_AUDIO_LINES,
   ...WILDLIFE_AUDIO_LINES,
   ...ORCHARD_AUDIO_LINES,
   ...RAINFOREST_AUDIO_LINES,
@@ -1224,6 +1228,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CIVIC_AUDIO_LINES,
   ...WELLNESS_AUDIO_LINES,
   ...LAKE_AUDIO_LINES,
+  ...FESTIVAL_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1231,6 +1236,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CAVERN_AUDIO_LINES,
   ...OBSERVATORY_AUDIO_LINES,
   ...RESTAURANT_AUDIO_LINES,
+  ...CINEMA_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1416,6 +1422,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   weekend: 'lake_word_weekend',
   life_jacket: 'lake_word_life_jacket',
   join: 'lake_word_join',
+  concert: 'festival_word_concert',
+  stage: 'festival_word_stage',
+  lantern: 'festival_word_lantern',
+  celebrate: 'festival_word_celebrate',
+  tonight: 'festival_word_tonight',
+  yesterday: 'festival_word_yesterday',
   lost: 'civic_word_lost',
   turn_left: 'civic_word_turn_left',
   turn_right: 'civic_word_turn_right',
@@ -1509,4 +1521,20 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   experience: 'office_word_experience',
   teamwork: 'office_word_teamwork',
   presentation: 'office_word_presentation',
+  run: 'sports_word_run',
+  jump: 'sports_word_jump',
+  kick: 'sports_word_kick',
+  throw: 'sports_word_throw',
+  win: 'sports_word_win',
+  team: 'sports_word_team',
+  score: 'sports_word_score',
+  practice: 'sports_word_practice',
+  movie: 'cinema_word_movie',
+  seat: 'cinema_word_seat',
+  row: 'cinema_word_row',
+  popcorn: 'cinema_word_popcorn',
+  funny: 'cinema_word_funny',
+  exciting: 'cinema_word_exciting',
+  boring: 'cinema_word_boring',
+  recommend: 'cinema_word_recommend',
 };

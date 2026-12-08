@@ -51,9 +51,12 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   house_key: { id: 'house_key', icon: '🔑', label: 'House key', speechKey: 'hotel_word_key' },
   mint_tea: { id: 'mint_tea', icon: '🍵', label: 'Mint tea', speechKey: 'wellness_word_tea' },
   life_jacket: { id: 'life_jacket', icon: '🦺', label: 'Life jacket', speechKey: 'lake_word_life_jacket' },
+  paper_lantern: { id: 'paper_lantern', icon: '🏮', label: 'Paper lantern', speechKey: 'festival_word_paper_lantern' },
   safety_badge: { id: 'safety_badge', icon: '🛡️', label: 'Safety badge', speechKey: 'civic_word_help' },
   dinner_voucher: { id: 'dinner_voucher', icon: '🍽️', label: 'Dinner voucher', speechKey: 'restaurant_voucher' },
   work_badge: { id: 'work_badge', icon: '📛', label: 'Work badge', speechKey: 'office_word_teamwork' },
+  trophy: { id: 'trophy', icon: '🏆', label: 'Trophy', speechKey: 'sports_word_win' },
+  movie_stub: { id: 'movie_stub', icon: '🎟️', label: 'Movie ticket stub', speechKey: 'cinema_stub' },
 };
 
 export interface NpcQuest {

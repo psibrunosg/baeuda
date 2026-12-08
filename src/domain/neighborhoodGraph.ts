@@ -50,6 +50,7 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   beach_island: { grants: ['seashell'] },
   eco_park: { grants: ['seedling'] },
   campsite: { grants: ['flashlight'] },
+  sports_park: { grants: ['trophy'] },
   wildlife_park: { grants: ['turtle_badge'] },
   orchard_valley: { grants: ['harvest_basket'] },
   rainforest_canopy: { level: 'a2', grants: ['field_binoculars'] },
@@ -59,9 +60,11 @@ export const PLACES: Partial<Record<PlaceId, Place>> = {
   city_services: { level: 'a2', grants: ['house_key'] },
   wellness_garden: { grants: ['mint_tea'] },
   lakeside_park: { grants: ['life_jacket'] },
+  festival: { level: 'a2', grants: ['paper_lantern'] },
   civic_station: { level: 'a2', grants: ['safety_badge'] },
   restaurant: { level: 'a2', grants: ['dinner_voucher'] },
   office_studio: { level: 'b1', grants: ['work_badge'] },
+  cinema: { level: 'a2', grants: ['movie_stub'] },
 };
 
 /**

@@ -103,6 +103,19 @@ function meetsMilestoneReadiness(
   return true;
 }
 
+/** Whether the learner meets `milestone`'s readiness right now, with the same stats the level check uses. */
+export function isMilestoneReady(profile: LearnerProfile, milestone: CurriculumMilestone): boolean {
+  const progress = evaluateCefrProgress(profile);
+  return meetsMilestoneReadiness(milestone, {
+    conceptsAtLeastRoot: progress.conceptsAtLeastRoot,
+    conceptsAtLeastVoice: progress.conceptsAtLeastVoice,
+    conceptsFluent: progress.conceptsFluent,
+    completedInteriors: new Set(progress.completedInteriors),
+    completedCafeCycles: new Set(progress.completedCafeCycles),
+    streetDiscoveryCount: progress.streetDiscoveryCount,
+  });
+}
+
 /**
  * Evaluates real CEFR fluency readiness across Café cycles, street actions, 3D interiors
  * (including Pizzeria & Pharmacy), constellation maturity, and Neighborhood Milestones

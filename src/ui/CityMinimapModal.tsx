@@ -42,10 +42,10 @@ export const CITY_DIRECTORY: readonly CityDirectoryEntry[] = [
 ];
 
 export const WORLD_MAP_GROUPS: readonly { title: string; maps: readonly WorldMapId[] }[] = [
-  { title: 'Around Town', maps: ['town', 'interior_house_leo', 'farm', 'mountain', 'school', 'museum', 'cavern', 'observatory', 'eco_park', 'campsite', 'wildlife_park', 'orchard_valley', 'desert_oasis', 'wellness_garden', 'town_hall', 'rainforest_canopy', 'lakeside_park'] },
+  { title: 'Around Town', maps: ['town', 'interior_house_leo', 'farm', 'mountain', 'school', 'museum', 'cavern', 'observatory', 'eco_park', 'campsite', 'sports_park', 'wildlife_park', 'orchard_valley', 'desert_oasis', 'wellness_garden', 'town_hall', 'rainforest_canopy', 'lakeside_park', 'festival'] },
   {
     title: 'Shops',
-    maps: ['interior_bakery', 'interior_supermarket', 'interior_boutique', 'interior_bookshop', 'interior_pet_shop', 'interior_tech_shop', 'interior_tire_shop', 'interior_barber', 'restaurant'],
+    maps: ['interior_bakery', 'interior_supermarket', 'interior_boutique', 'interior_bookshop', 'interior_pet_shop', 'interior_tech_shop', 'interior_tire_shop', 'interior_barber', 'restaurant', 'cinema'],
   },
   { title: 'Services', maps: ['interior_post_bank', 'interior_hospital', 'interior_construction', 'city_services', 'civic_station', 'news_studio', 'office_studio'] },
   { title: 'Travel', maps: ['station', 'airport', 'hotel', 'beach_island'] },

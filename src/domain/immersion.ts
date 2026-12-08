@@ -59,6 +59,7 @@ export type GuidanceContext =
   | 'mountain_task'
   | 'eco_park_task'
   | 'campsite_task'
+  | 'sports_park_task'
   | 'wildlife_task'
   | 'orchard_task'
   | 'rainforest_task'
@@ -70,6 +71,7 @@ export type GuidanceContext =
   | 'civic_station_task'
   | 'wellness_task'
   | 'lakeside_task'
+  | 'festival_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -77,6 +79,7 @@ export type GuidanceContext =
   | 'cavern_task'
   | 'observatory_task'
   | 'restaurant_task'
+  | 'cinema_task'
   | 'home_task'
   | 'constellation';
 
@@ -620,6 +623,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: ' offers · tap him to listen again' },
     ],
   },
+  cinema_task: {
+    onboarding: [{ text: 'Toque no que o lanterninha pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'usher', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'usher', highlight: true },
+      { text: ' asks for · tap him to listen again' },
+    ],
+  },
   hotel_task: {
     onboarding: [{ text: 'Toque no que o recepcionista pedir · toque nele para ouvir de novo' }],
     blended: [
@@ -688,6 +705,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'guide', highlight: true },
       { text: ' asks for · tap the guide to listen again' },
+    ],
+  },
+  sports_park_task: {
+    onboarding: [{ text: 'Faça o que o treinador pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Faça o que o ' },
+      { text: 'coach', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Do what the ' },
+      { text: 'coach', highlight: true },
+      { text: ' asks · tap the coach to listen again' },
     ],
   },
   wildlife_task: {
@@ -850,6 +881,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what ' },
       { text: 'Rita', highlight: true },
       { text: ' asks for · tap Rita to listen again' },
+    ],
+  },
+  festival_task: {
+    onboarding: [{ text: 'Fale com a apresentadora · toque no que a Nina pede · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'host', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what ' },
+      { text: 'Nina', highlight: true },
+      { text: ' asks for · tap Nina to listen again' },
     ],
   },
   eco_park_task: {
