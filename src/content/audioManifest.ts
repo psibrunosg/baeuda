@@ -15,6 +15,7 @@ import { AIRPORT_AUDIO_LINES } from './speech/airport';
 import { MOUNTAIN_AUDIO_LINES } from './speech/mountain';
 import { ECO_PARK_AUDIO_LINES } from './speech/ecoPark';
 import { CAMPSITE_AUDIO_LINES } from './speech/campsite';
+import { SPORTS_AUDIO_LINES } from './speech/sports';
 import { WILDLIFE_AUDIO_LINES } from './speech/wildlife';
 import { ORCHARD_AUDIO_LINES } from './speech/orchard';
 import { RAINFOREST_AUDIO_LINES } from './speech/rainforest';
@@ -1214,6 +1215,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...MOUNTAIN_AUDIO_LINES,
   ...ECO_PARK_AUDIO_LINES,
   ...CAMPSITE_AUDIO_LINES,
+  ...SPORTS_AUDIO_LINES,
   ...WILDLIFE_AUDIO_LINES,
   ...ORCHARD_AUDIO_LINES,
   ...RAINFOREST_AUDIO_LINES,
@@ -1511,6 +1513,14 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   experience: 'office_word_experience',
   teamwork: 'office_word_teamwork',
   presentation: 'office_word_presentation',
+  run: 'sports_word_run',
+  jump: 'sports_word_jump',
+  kick: 'sports_word_kick',
+  throw: 'sports_word_throw',
+  win: 'sports_word_win',
+  team: 'sports_word_team',
+  score: 'sports_word_score',
+  practice: 'sports_word_practice',
   movie: 'cinema_word_movie',
   seat: 'cinema_word_seat',
   row: 'cinema_word_row',
