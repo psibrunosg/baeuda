@@ -12,6 +12,7 @@ export type FestivalSpeechKey =
   | 'festival_done'
   | 'festival_musician_soon'
   | 'festival_host_bye'
+  | 'festival_host_lantern'
   | 'festival_not_light'
   | 'festival_recast_past'
   | 'festival_recast_plan'
@@ -66,11 +67,12 @@ export const FESTIVAL_AUDIO_LINES: Record<FestivalSpeechKey, SpeechLine> = {
     "Hi! Tonight we're going to play a concert. But the wind broke our lantern yesterday, so we need a new one. Can you find a lantern?",
     8500,
   ),
-  festival_ask_yesterday: line('festival_ask_yesterday', 'A paper lantern, thank you! Now tell me: what did we do yesterday?', 4400),
+  festival_ask_yesterday: line('festival_ask_yesterday', 'Great, now Sam has a paper lantern! Tell me: what did we do yesterday?', 4900),
   festival_ask_tonight: line('festival_ask_tonight', 'Yes, we built the stage yesterday! And what are you going to do tonight?', 4300),
   festival_done: line('festival_done', "Great plan! First, the band will play. Then we will light the lanterns and dance. Let's celebrate!", 5800),
   festival_musician_soon: line('festival_musician_soon', 'The concert starts soon. See you at the stage!', 3100),
   festival_host_bye: line('festival_host_bye', 'Enjoy the concert tonight! Thanks for your help.', 3300),
+  festival_host_lantern: line('festival_host_lantern', 'Sam needs a lantern. Find one!', 2800),
   festival_not_light: line('festival_not_light', 'Not that one! We need light for the concert. Find a lantern.', 4200),
   festival_recast_past: line('festival_recast_past', 'Almost! It happened yesterday, so we say: We built the stage.', 4000),
   festival_recast_plan: line('festival_recast_plan', "Almost! Tonight is later, so we say: I'm going to dance!", 3800),
@@ -79,7 +81,7 @@ export const FESTIVAL_AUDIO_LINES: Record<FestivalSpeechKey, SpeechLine> = {
   festival_that_popcorn: line('festival_that_popcorn', 'That is popcorn. Yum!', 2200),
   festival_that_wheel: line('festival_that_wheel', 'That is the prize wheel. It spins!', 2900),
   festival_that_musician: line('festival_that_musician', 'That is Sam. He plays the guitar in the band.', 3300),
-  festival_that_card: line('festival_that_card', 'That is a card for answering Nina.', 2900),
+  festival_that_card: line('festival_that_card', 'That is an answer card.', 2400),
   festival_word_concert: line('festival_word_concert', 'Concert.', 1000),
   festival_word_stage: line('festival_word_stage', 'Stage.', 900),
   festival_word_lantern: line('festival_word_lantern', 'Lantern.', 1000),

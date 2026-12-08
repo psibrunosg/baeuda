@@ -70,7 +70,11 @@ export function tap(state: FestivalState, target: FestivalTarget): FestivalTap {
     return { state: next, say: promptKey(next), wrong: false };
   }
   // Talking to someone is never a mistake: Nina repeats the task, Sam talks about the concert once met.
-  if (target === 'host') return stay(current ? promptKey(state) : 'festival_host_bye');
+  // Nina never replays Sam's line in his voice: while he waits for his lantern she has her own reminder.
+  if (target === 'host') {
+    if (!current) return stay('festival_host_bye');
+    return stay(isMusicianLine(promptKey(state)) ? 'festival_host_lantern' : promptKey(state));
+  }
   if (target === 'musician') return stay(state.step > musicianStep ? 'festival_musician_soon' : 'festival_that_musician');
   if (current === 'lantern' && (target === 'popcorn' || target === 'wheel')) return stay('festival_not_light', true);
   if (current === 'built' && target === 'build') return stay('festival_recast_past', true);
@@ -79,12 +83,16 @@ export function tap(state: FestivalState, target: FestivalTarget): FestivalTap {
   return stay(`festival_that_${target}`, current !== null);
 }
 
-/** A double tap must not count as a mistake, nor talk over the final line. */
+/**
+ * A double tap must not count as a mistake, nor talk over the final line: once the night is done,
+ * any tap within 2.5 s of the last one (the one that finished it, say a tap on Nina) is ignored.
+ */
 export function isRepeatTap(
   last: { target: FestivalTarget; at: number } | null,
   target: FestivalTarget,
   done: boolean,
   now: number,
 ): boolean {
-  return last?.target === target && now - last.at < (done ? 2500 : 700);
+  if (!last) return false;
+  return done ? now - last.at < 2500 : last.target === target && now - last.at < 700;
 }

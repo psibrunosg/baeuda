@@ -13,6 +13,7 @@ import {
   FESTIVAL_TOWN_GATE_DZ,
   FESTIVAL_TREES,
 } from './festivalLayout';
+import { getCafeTextures } from './cafeTextures';
 import { useMapFrame } from './mapVisibility';
 import { Sign, signTexture, write } from './maps/stationSigns';
 import { box, ball, cyl, merge, once, paint, ring, toyMaterial } from './toyKit';
@@ -26,7 +27,17 @@ const DARK_WOOD = '#6b4423';
 const INK = '#1f2937';
 const CREAM = '#fff7e6';
 const NIGHT_PURPLE = '#4c1d95';
-const LIGHT_COLORS = ['#fde68a', '#fb923c', '#f472b6', '#facc15', '#fca5a5', '#a5f3fc'] as const;
+export const LIGHT_COLORS = ['#fde68a', '#fb923c', '#f472b6', '#facc15', '#fca5a5', '#a5f3fc'] as const;
+export const LANTERN_COLOR = '#fb923c';
+
+/** Linear luminance, as the Bloom pass measures it (ExperienceCanvas: threshold 1.08). */
+export const luminance = (c: THREE.Color) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+/** What every glowing light is raised to, whatever its hue, so pink and orange bloom like yellow. */
+export const GLOW_LUMINANCE = 1.3;
+export const glowColor = (hex: string) => {
+  const c = new THREE.Color(hex);
+  return c.multiplyScalar(GLOW_LUMINANCE / luminance(c));
+};
 const FLAG_COLORS = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#f97316'] as const;
 
 // ------------------------------------------------------------------ the stage
@@ -103,7 +114,12 @@ function stallParts(stripe: string, counter = WOOD) {
     paint(box(1.1, 0.9, 0.45), counter, { at: [0, 0.45, -0.25], shade: 0.25 }),
     paint(box(1.12, 0.12, 0.47), stripe, { at: [0, 0.8, -0.25], shade: 0 }),
     ...[-0.55, 0.55].flatMap((x) => [0.05, -0.45].map((z) => paint(box(0.06, 1.95, 0.06), DARK_WOOD, { at: [x, 0.975, z] }))),
-    // striped awning, sloping down to the front, with a scalloped edge
+  ];
+}
+
+/** A stall's striped awning, sloping down to the front, with a scalloped edge: drawn in fabric (see Awning). */
+function awningParts(stripe: string) {
+  return [
     ...Array.from({ length: 6 }, (_, i) =>
       paint(box(0.2, 0.04, 0.75), i % 2 ? CREAM : stripe, { rot: [-0.3, 0, 0], at: [-0.5 + i * 0.2, 2.0, -0.2], shade: 0 }),
     ),
@@ -124,7 +140,7 @@ const lanternStallParts = () => [
 
 /** A paper lantern on its own: the one on the counter and the one Sam hangs on the stage. */
 const paperLanternParts = () => [
-  paint(ball(0.15, 14, 10), '#fb923c', { scale: [1, 1.2, 1], at: [0, 0.2, 0] }),
+  paint(ball(0.15, 14, 10), LANTERN_COLOR, { scale: [1, 1.2, 1], at: [0, 0.2, 0], shade: 0 }),
   ...[0.04, 0.36].map((y) => paint(cyl(0.07, 0.07, 0.03, 12), INK, { at: [0, y, 0], shade: 0 })),
   paint(ring(0.05, 0.008, Math.PI, 10), INK, { at: [0, 0.38, 0] }),
 ];
@@ -143,10 +159,11 @@ const popcornParts = () => [
   paint(cyl(0.08, 0.1, 0.15, 10), WOOD, { at: [0.32, 0.93, -0.2] }),
   ...[-0.06, 0.06].map((dx) => paint(cyl(0.008, 0.008, 0.35, 4), CREAM, { at: [0.32 + dx, 1.08, -0.2] })),
   ...[-0.06, 0.06].map((dx, i) => paint(ball(0.11, 10, 8), i ? '#f9a8d4' : '#c4b5fd', { at: [0.32 + dx, 1.3, -0.2], shade: 0 })),
-  // striped roof on two poles
+  // the poles of its striped roof
   ...[-0.45, 0.45].map((x) => paint(box(0.05, 0.9, 0.05), '#9ca3af', { at: [x, 1.3, -0.45] })),
-  ...Array.from({ length: 5 }, (_, i) => paint(box(0.22, 0.05, 0.7), i % 2 ? CREAM : '#dc2626', { rot: [-0.2, 0, 0], at: [-0.44 + i * 0.22, 1.8, -0.22], shade: 0 })),
 ];
+const popcornAwningParts = () =>
+  Array.from({ length: 5 }, (_, i) => paint(box(0.22, 0.05, 0.7), i % 2 ? CREAM : '#dc2626', { rot: [-0.2, 0, 0], at: [-0.44 + i * 0.22, 1.8, -0.22], shade: 0 }));
 
 /** The frame of the prize wheel; the wheel turns on its own. */
 const wheelStallParts = () => [
@@ -261,8 +278,21 @@ export function festivalLights(): readonly (readonly [number, number, number, nu
 }
 
 const lightGeometry = () => once('festival:light', () => new THREE.SphereGeometry(1, 10, 8).scale(1, 1.2, 1));
-const lightMaterial = () =>
-  once('festival:lightMaterial', () => new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 1.7, 1.7), toneMapped: false }));
+// white: each instance colour carries its own glow (glowColor)
+const lightMaterial = () => once('festival:lightMaterial', () => new THREE.MeshBasicMaterial({ toneMapped: false }));
+/** The paper lantern's orange body raised to GLOW_LUMINANCE; its dark bands stay dark. */
+export const LANTERN_GLOW = GLOW_LUMINANCE / luminance(new THREE.Color(LANTERN_COLOR));
+const lanternMaterial = () =>
+  once(
+    'festival:lanternMaterial',
+    () => new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color(LANTERN_GLOW, LANTERN_GLOW, LANTERN_GLOW), toneMapped: false }),
+  );
+const awningMaterial = () =>
+  once(
+    'festival:awning',
+    () =>
+      new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.88, bumpMap: getCafeTextures().awningBump, bumpScale: 0.02 }),
+  );
 
 /** All the lanterns and bulbs of the fair in one draw call; they glow above the Bloom threshold. */
 export function FestivalLights() {
@@ -278,7 +308,7 @@ export function FestivalLights() {
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
-      mesh.setColorAt(i, color.set(LIGHT_COLORS[c]!));
+      mesh.setColorAt(i, color.copy(glowColor(LIGHT_COLORS[c]!)));
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -317,6 +347,46 @@ export function Fireflies() {
   return <instancedMesh ref={ref} args={[lightGeometry(), fireflyMaterial(), FIREFLIES.length]} frustumCulled={false} raycast={noRaycast} />;
 }
 
+// ------------------------------------------------------------------ fireworks, once the night is ready
+
+/** [x, y, z]: low over the stage, so they show under the top bar; they go off one after another. */
+const BURSTS = [
+  [-1.8, 3.0, -1.4],
+  [1.6, 3.3, -1.8],
+  [0, 3.6, -1.2],
+] as const;
+const SPARKS = 14;
+const BURST_SECONDS = 1.8;
+
+/** Light fireworks: each burst's sparks fly out, droop and fade, in the glow colours of the fair. */
+export function Fireworks() {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const dummy = useRef(new THREE.Object3D());
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    for (let i = 0; i < BURSTS.length * SPARKS; i++) mesh.setColorAt(i, glowColor(LIGHT_COLORS[(Math.floor(i / SPARKS) * 2 + (i % 2)) % LIGHT_COLORS.length]!));
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  }, []);
+  useMapFrame(({ clock }) => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    BURSTS.forEach(([x, y, z], b) => {
+      const age = (clock.elapsedTime / BURST_SECONDS + b / BURSTS.length) % 1;
+      const r = 1.1 * Math.sqrt(age);
+      for (let i = 0; i < SPARKS; i++) {
+        const a = (i / SPARKS) * Math.PI * 2;
+        dummy.current.position.set(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8 - age * age * 0.9, z);
+        dummy.current.scale.setScalar(0.06 * (1 - age));
+        dummy.current.updateMatrix();
+        mesh.setMatrixAt(b * SPARKS + i, dummy.current.matrix);
+      }
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  });
+  return <instancedMesh ref={ref} args={[lightGeometry(), lightMaterial(), BURSTS.length * SPARKS]} frustumCulled={false} raycast={noRaycast} />;
+}
+
 // ------------------------------------------------------------------ the town gate
 
 const gateParts = () => [
@@ -339,6 +409,9 @@ export const FESTIVAL_GEOMETRY = {
   wheelStall: wheelStallParts,
   wheel: wheelParts,
   lemonade: lemonadeParts,
+  lanternAwning: () => awningParts('#f97316'),
+  popcornAwning: popcornAwningParts,
+  lemonadeAwning: () => awningParts('#facc15'),
   table: tableParts,
   pole: poleParts,
   bunting: buntingParts,
@@ -355,14 +428,24 @@ export function FestivalProp({ kind }: { kind: keyof typeof FESTIVAL_GEOMETRY })
 
 /** A paper lantern that glows: on the stall counter, then on the stage once Sam has it. */
 export function PaperLantern({ position }: { position: [number, number, number] }) {
-  return <mesh geometry={geometryOf('paperLantern')} material={toyMaterial('glow')} position={position} raycast={noRaycast} />;
+  return <mesh geometry={geometryOf('paperLantern')} material={lanternMaterial()} position={position} raycast={noRaycast} />;
+}
+
+/** A stall and its fabric awning. */
+export function Stall({ body, awning }: { body: keyof typeof FESTIVAL_GEOMETRY; awning: keyof typeof FESTIVAL_GEOMETRY }) {
+  return (
+    <>
+      <FestivalProp kind={body} />
+      <mesh geometry={geometryOf(awning)} material={awningMaterial()} castShadow raycast={noRaycast} />
+    </>
+  );
 }
 
 /** The lantern stall; its counter lantern goes once the learner has taken it. */
 export function LanternStall({ taken }: { taken: boolean }) {
   return (
     <>
-      <FestivalProp kind="lanternStall" />
+      <Stall body="lanternStall" awning="lanternAwning" />
       {!taken && <PaperLantern position={[0, 0.9, -0.2]} />}
     </>
   );
@@ -410,7 +493,7 @@ export function FestivalGround({ onGroundClick }: { onGroundClick: (e: ThreeEven
         <FestivalProp kind="instruments" />
       </group>
       <group position={[FESTIVAL_LEMONADE[0], 0, FESTIVAL_LEMONADE[1]]}>
-        <FestivalProp kind="lemonade" />
+        <Stall body="lemonade" awning="lemonadeAwning" />
       </group>
       {FESTIVAL_TABLES.map(([x, z, yaw]) => (
         <group key={`${x}:${z}`} position={[x, 0, z]} rotation={[0, yaw, 0]}>

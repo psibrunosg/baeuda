@@ -14,7 +14,7 @@ import {
 import type { AvatarStyle, SpeechKey, WorldMapId } from '../../domain/types';
 import { playRewardFanfare } from '../../services/soundEngine';
 import { FESTIVAL_EXIT, FESTIVAL_OBSTACLES, FESTIVAL_STAGE, FESTIVAL_TARGETS, FESTIVAL_TOWN_RETURN, festivalBlocked } from '../festivalLayout';
-import { FestivalGround, FestivalProp, HeldGuitar, LanternStall, PaperLantern, PrizeWheel } from '../festivalProps';
+import { FestivalGround, Fireworks, HeldGuitar, LanternStall, PaperLantern, PrizeWheel, Stall } from '../festivalProps';
 import { AnswerCard } from '../lakesideProps';
 import { PortalTrigger } from '../PortalTrigger';
 import { StylizedHumanoid, type StylizedHumanoidProps } from '../StylizedCharacters';
@@ -172,7 +172,7 @@ export const FestivalBiomeMap = memo(function FestivalBiomeMap({
             {target('stage')}
             {/* once Sam has the lantern it hangs, lit, on the east post of the light arch */}
             {hasDone(game, 'lantern') && <PaperLantern position={[sx + 1.45, FESTIVAL_STAGE.height + 1.3, sz + 0.9]} />}
-            {target('popcorn', <FestivalProp kind="popcorn" />)}
+            {target('popcorn', <Stall body="popcorn" awning="popcornAwning" />)}
             {target('lantern', <LanternStall taken={hasDone(game, 'lantern')} />)}
             {target('wheel', <PrizeWheel />)}
             {/* the two easels answer yesterday first, then tonight */}
@@ -182,6 +182,7 @@ export const FestivalBiomeMap = memo(function FestivalBiomeMap({
             {hasDone(game, 'built') && target('going', <AnswerCard id="festival:going" lines={["I'm going", 'to dance!']} />)}
 
             {hint && next && <HintMarker {...FESTIVAL_TARGETS[next]} />}
+            {!next && <Fireworks />}
 
             <PortalTrigger
               {...FESTIVAL_EXIT}

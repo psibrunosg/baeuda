@@ -73,12 +73,18 @@ describe('festival night', () => {
     for (const state of STATES) {
       const host = tap(state, 'host');
       expect(host.wrong).toBe(false);
-      if (state.step > 0 && !isDone(state)) expect(host).toEqual({ state, say: promptKey(state), wrong: false });
+      // Nina repeats the task in her own voice, never Sam's line
+      expect(isMusicianLine(host.say), `${state.step}`).toBe(false);
+      if (state.step > 0 && !isDone(state)) {
+        const say = isMusicianLine(promptKey(state)) ? 'festival_host_lantern' : promptKey(state);
+        expect(host).toEqual({ state, say, wrong: false });
+      }
       expect(tap(state, 'musician').wrong).toBe(false);
     }
     expect(tap({ step: 1 }, 'musician').say).toBe('festival_that_musician');
     // once met, Sam talks about the concert
     expect(tap({ step: 4 }, 'musician').say).toBe('festival_musician_soon');
+    expect(tap({ step: 3 }, 'host').say).toBe('festival_host_lantern');
     expect(tap({ step: FESTIVAL_STEPS.length }, 'musician').say).toBe('festival_musician_soon');
   });
 
@@ -116,6 +122,11 @@ describe('festival night', () => {
     expect(isRepeatTap(last, 'stage', true, 3499)).toBe(true);
     expect(isRepeatTap(last, 'host', false, 1100)).toBe(false);
     expect(isRepeatTap(null, 'host', false, 0)).toBe(false);
+    // right after the last answer, a tap on Nina must not talk over the final line
+    const finished = { target: 'going' as const, at: 1000 };
+    expect(isRepeatTap(finished, 'host', true, 3499)).toBe(true);
+    expect(isRepeatTap(finished, 'host', true, 3500)).toBe(false);
+    expect(isRepeatTap(finished, 'host', false, 1100)).toBe(false);
   });
 
   it('has a recorded mp3 for every festival_ line', () => {

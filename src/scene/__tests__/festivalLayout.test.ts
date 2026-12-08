@@ -15,7 +15,7 @@ import {
   festivalBlocked,
   type FestivalSpot,
 } from '../festivalLayout';
-import { FESTIVAL_GEOMETRY, festivalLights } from '../festivalProps';
+import { FESTIVAL_GEOMETRY, festivalLights, glowColor, LANTERN_COLOR, LANTERN_GLOW, LIGHT_COLORS, luminance } from '../festivalProps';
 import { HOSPITAL_TOWN_RETURN } from '../hospitalLayout';
 import { POIS, TOWN_ROADS } from '../npcTown';
 import { merge } from '../toyKit';
@@ -99,6 +99,9 @@ describe('festival grounds map', () => {
     expect(lights.length).toBeGreaterThan(40);
     // all hang above head height, none in the walks
     for (const [x, y, z] of lights) expect(y, `${x} ${z}`).toBeGreaterThan(2);
+    // every light colour and the paper lantern pass the Bloom threshold (1.08, ExperienceCanvas)
+    for (const hex of LIGHT_COLORS) expect(luminance(glowColor(hex)), hex).toBeGreaterThan(1.08);
+    expect(luminance(new THREE.Color(LANTERN_COLOR)) * LANTERN_GLOW).toBeGreaterThan(1.08);
   });
 
   it('keeps the scenery out of the walks', () => {
