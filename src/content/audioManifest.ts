@@ -21,6 +21,7 @@ import { RAINFOREST_AUDIO_LINES } from './speech/rainforest';
 import { DESERT_AUDIO_LINES } from './speech/desert';
 import { HALL_AUDIO_LINES } from './speech/townHall';
 import { NEWS_AUDIO_LINES } from './speech/news';
+import { OFFICE_AUDIO_LINES } from './speech/office';
 import { CITY_SERVICES_AUDIO_LINES } from './speech/cityServices';
 import { CIVIC_AUDIO_LINES } from './speech/civicStation';
 import { WELLNESS_AUDIO_LINES } from './speech/wellness';
@@ -1218,6 +1219,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...DESERT_AUDIO_LINES,
   ...HALL_AUDIO_LINES,
   ...NEWS_AUDIO_LINES,
+  ...OFFICE_AUDIO_LINES,
   ...CITY_SERVICES_AUDIO_LINES,
   ...CIVIC_AUDIO_LINES,
   ...WELLNESS_AUDIO_LINES,
@@ -1500,4 +1502,11 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   bill: 'restaurant_word_bill',
   tip: 'restaurant_word_tip',
   would_you_like: 'restaurant_word_would_you_like',
+  meeting: 'office_word_meeting',
+  deadline: 'office_word_deadline',
+  schedule: 'office_word_schedule',
+  idea: 'office_word_idea',
+  experience: 'office_word_experience',
+  teamwork: 'office_word_teamwork',
+  presentation: 'office_word_presentation',
 };

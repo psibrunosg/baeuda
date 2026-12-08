@@ -25,6 +25,8 @@ import { HALL_TOWN_DOOR } from './townHallLayout';
 import { TownHallFacade } from './townHallProps';
 import { NEWS_TOWN_DOOR } from './newsStudioLayout';
 import { NewsStudioGate } from './NewsStudioGate';
+import { OFFICE_TOWN_DOOR } from './officeStudioLayout';
+import { OfficeStudioGate } from './officeStudioFacade';
 import { CITY_SERVICES_TOWN_BUILDING, CITY_SERVICES_TOWN_DOOR } from './cityServicesLayout';
 import { CityServicesTownGate } from './CityServicesFacade';
 import { CIVIC_TOWN_BUILDING, CIVIC_TOWN_DOOR } from './civicStationLayout';
@@ -1122,6 +1124,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('news_studio')}
+        />
+      )}
+      {/* Between the hospital and the park lake: the co-working studio */}
+      <OfficeStudioGate isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...OFFICE_TOWN_DOOR}
+          color="#f59e0b"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('office_studio')}
         />
       )}
       {/* South promenade, east end: City Services & Real Estate */}

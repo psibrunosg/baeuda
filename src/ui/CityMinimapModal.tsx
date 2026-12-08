@@ -47,7 +47,7 @@ export const WORLD_MAP_GROUPS: readonly { title: string; maps: readonly WorldMap
     title: 'Shops',
     maps: ['interior_bakery', 'interior_supermarket', 'interior_boutique', 'interior_bookshop', 'interior_pet_shop', 'interior_tech_shop', 'interior_tire_shop', 'interior_barber', 'restaurant'],
   },
-  { title: 'Services', maps: ['interior_post_bank', 'interior_hospital', 'interior_construction', 'city_services', 'civic_station', 'news_studio'] },
+  { title: 'Services', maps: ['interior_post_bank', 'interior_hospital', 'interior_construction', 'city_services', 'civic_station', 'news_studio', 'office_studio'] },
   { title: 'Travel', maps: ['station', 'airport', 'hotel', 'beach_island'] },
 ];
 

@@ -61,6 +61,7 @@ VOICES = [
     (r"lake_(invite|done|max_)", "am_michael"),
     (r"lake_(?!word_)", "af_river"),
     (r"restaurant_(?!word_)", "am_adam"),
+    (r"office_(?!word_)", "bf_isabella"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
     (r"family_(grandma|cookie)", "af_kore"),

@@ -370,6 +370,14 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   corner: { id: 'corner', color: '#64748b', position3D: [0.0, -12.7, 0.2], iconSymbol: '📐' },
   help: { id: 'help', color: '#dc2626', position3D: [0.3, -12.7, 0.2], iconSymbol: '🆘' },
   address: { id: 'address', color: '#0ea5e9', position3D: [0.6, -12.7, 0.2], iconSymbol: '🏠' },
+  // Creative Co-working & Startup Studio (own bottom row)
+  meeting: { id: 'meeting', color: '#0ea5e9', position3D: [-1.2, -13.4, 0.2], iconSymbol: '👥' },
+  deadline: { id: 'deadline', color: '#ef4444', position3D: [-0.9, -13.4, 0.2], iconSymbol: '⏰' },
+  schedule: { id: 'schedule', color: '#f59e0b', position3D: [-0.6, -13.4, 0.2], iconSymbol: '🗓️' },
+  idea: { id: 'idea', color: '#facc15', position3D: [-0.3, -13.4, 0.2], iconSymbol: '💡' },
+  experience: { id: 'experience', color: '#8b5cf6', position3D: [0.0, -13.4, 0.2], iconSymbol: '🧳' },
+  teamwork: { id: 'teamwork', color: '#22c55e', position3D: [0.3, -13.4, 0.2], iconSymbol: '🧩' },
+  presentation: { id: 'presentation', color: '#6366f1', position3D: [0.6, -13.4, 0.2], iconSymbol: '📊' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },

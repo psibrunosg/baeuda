@@ -22,6 +22,7 @@ import type { DesertSpeechKey } from '../content/speech/desert';
 import type { HallSpeechKey } from '../content/speech/townHall';
 import type { RainforestSpeechKey } from '../content/speech/rainforest';
 import type { NewsSpeechKey } from '../content/speech/news';
+import type { OfficeSpeechKey } from '../content/speech/office';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
 import type { CivicSpeechKey } from '../content/speech/civicStation';
 import type { WellnessSpeechKey } from '../content/speech/wellness';
@@ -258,6 +259,13 @@ export type ConceptId =
   | 'interview'
   | 'headline'
   | 'live'
+  | 'meeting'
+  | 'deadline'
+  | 'schedule'
+  | 'idea'
+  | 'experience'
+  | 'teamwork'
+  | 'presentation'
   | 'receipt'
   | 'refund'
   | 'rent'
@@ -446,6 +454,7 @@ export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_b
   | 'city_services'
   | 'civic_station'
   | 'news_studio'
+  | 'office_studio'
   | 'restaurant';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
@@ -756,6 +765,7 @@ export type SpeechKey =
   | HallSpeechKey
   | RainforestSpeechKey
   | NewsSpeechKey
+  | OfficeSpeechKey
   | CityServicesSpeechKey
   | CivicSpeechKey
   | WellnessSpeechKey

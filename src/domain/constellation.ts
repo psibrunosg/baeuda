@@ -285,6 +285,13 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'bill',
   'tip',
   'would_you_like',
+  'meeting',
+  'deadline',
+  'schedule',
+  'idea',
+  'experience',
+  'teamwork',
+  'presentation',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

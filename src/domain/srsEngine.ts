@@ -268,6 +268,13 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   bill: { icon: '🧾', label: 'Bill', hint: 'You pay it at the end' },
   tip: { icon: '🪙', label: 'Tip', hint: 'Extra money for the waiter' },
   would_you_like: { icon: '🙋', label: 'Would you like', hint: 'A polite offer' },
+  meeting: { icon: '👥', label: 'Meeting', hint: 'People come together to talk about work' },
+  deadline: { icon: '⏰', label: 'Deadline', hint: 'The time when work must be finished' },
+  schedule: { icon: '🗓️', label: 'Schedule', hint: 'A plan of days and times' },
+  idea: { icon: '💡', label: 'Idea', hint: 'Something new you think of' },
+  experience: { icon: '🧳', label: 'Experience', hint: 'What you have done and learned before' },
+  teamwork: { icon: '🧩', label: 'Teamwork', hint: 'People working well together' },
+  presentation: { icon: '📊', label: 'Presentation', hint: 'You show your work to a group' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

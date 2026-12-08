@@ -692,6 +692,7 @@ export default function App() {
         desert_done: { id: 'compass', toast: '🎒 +1 🧭 Compass in backpack!' },
         hall_done: { id: 'council_badge', toast: '🎒 +1 🗳️ Council badge in backpack!' },
         news_done: { id: 'press_pass', toast: '🎒 +1 🪪 Press pass in backpack!' },
+        office_done: { id: 'work_badge', toast: '🎒 +1 📛 Work badge in backpack!' },
         services_done: { id: 'house_key', toast: '🎒 +1 🔑 House key in backpack!' },
         civic_done: { id: 'safety_badge', toast: '🎒 +1 🛡️ Safety badge in backpack!' },
         wellness_done: { id: 'mint_tea', toast: '🎒 +1 🍵 Mint tea in backpack!' },
@@ -1066,6 +1067,8 @@ export default function App() {
                   ? 'town_hall_task'
                 : activeView === 'map' && currentMapId === 'news_studio'
                   ? 'news_task'
+                : activeView === 'map' && currentMapId === 'office_studio'
+                  ? 'office_task'
                 : activeView === 'map' && currentMapId === 'city_services'
                   ? 'city_services_task'
                 : activeView === 'map' && currentMapId === 'civic_station'
