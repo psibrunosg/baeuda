@@ -175,6 +175,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['reservation', 'menu', 'starter', 'main_course', 'dessert', 'bill', 'tip'],
     heard: ['allergic', 'delicious', 'would_you_like'],
   },
+  cinema_done: {
+    activityId: 'cinema',
+    concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn', 'recommend'],
+    // the opinion words come with the movie: the learner only hears them
+    heard: ['funny', 'exciting', 'boring'],
+  },
 };
 
 /**
