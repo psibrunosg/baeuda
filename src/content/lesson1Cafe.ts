@@ -422,6 +422,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   bill: { id: 'bill', color: '#64748b', position3D: [0.6, -12.0, 0.2], iconSymbol: '🧾' },
   tip: { id: 'tip', color: '#facc15', position3D: [0.9, -12.0, 0.2], iconSymbol: '🪙' },
   would_you_like: { id: 'would_you_like', color: '#a78bfa', position3D: [1.2, -12.0, 0.2], iconSymbol: '🙋' },
+  // Sports Park task (own bottom row)
+  run: { id: 'run', color: '#ef4444', position3D: [-1.2, -15.15, 0.2], iconSymbol: '🏃' },
+  jump: { id: 'jump', color: '#f97316', position3D: [-0.9, -15.15, 0.2], iconSymbol: '🦘' },
+  kick: { id: 'kick', color: '#22c55e', position3D: [-0.6, -15.15, 0.2], iconSymbol: '⚽' },
+  throw: { id: 'throw', color: '#f59e0b', position3D: [-0.3, -15.15, 0.2], iconSymbol: '🏀' },
+  win: { id: 'win', color: '#facc15', position3D: [0.0, -15.15, 0.2], iconSymbol: '🏆' },
+  team: { id: 'team', color: '#0ea5e9', position3D: [0.3, -15.15, 0.2], iconSymbol: '👥' },
+  score: { id: 'score', color: '#a855f7', position3D: [0.6, -15.15, 0.2], iconSymbol: '🥅' },
+  practice: { id: 'practice', color: '#64748b', position3D: [0.9, -15.15, 0.2], iconSymbol: '🔁' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

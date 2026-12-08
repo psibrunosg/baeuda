@@ -54,6 +54,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   safety_badge: { id: 'safety_badge', icon: '🛡️', label: 'Safety badge', speechKey: 'civic_word_help' },
   dinner_voucher: { id: 'dinner_voucher', icon: '🍽️', label: 'Dinner voucher', speechKey: 'restaurant_voucher' },
   work_badge: { id: 'work_badge', icon: '📛', label: 'Work badge', speechKey: 'office_word_teamwork' },
+  trophy: { id: 'trophy', icon: '🏆', label: 'Trophy', speechKey: 'sports_word_win' },
 };
 
 export interface NpcQuest {
