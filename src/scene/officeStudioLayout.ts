@@ -41,7 +41,7 @@ export const OFFICE_OBSTACLES: readonly Aabb[] = [
   lotBox(2.45, 1.45, 0.45, 0.32), // podcast desk
   lotBox(-2.55, 1.0, 0.12, 0.8), // glass partition
   lotBox(-2.45, -1.2, 0.25, 0.2), // Maya
-  lotBox(2.7, -1.6, 0.3, 0.3), // plant
+  lotBox(-2.85, 2.4, 0.25, 0.25), // plant
 ];
 
 /** Doormat inside the studio. */

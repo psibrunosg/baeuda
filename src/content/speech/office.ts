@@ -3,7 +3,7 @@ import type { VisemeCue } from '../../domain/types';
 
 // Creative Co-working & Startup Studio, B1: work, interviews, meetings and projects with the Present Perfect,
 // could/would and discourse markers. Prefix is `office_`. The requests are riddles: they never name the thing
-// to tap. No mp3 yet, the browser voice speaks them.
+// to tap.
 export type OfficeSpeechKey =
   | 'office_welcome'
   | 'office_ask_deadline'
@@ -57,17 +57,17 @@ const PHRASES: Record<OfficeSpeechKey, string> = {
   office_welcome:
     'Hi, I am Maya. Welcome to the studio! Today we could practice a job interview. First, where do we write our schedule? Show me the days of the month.',
   office_ask_deadline:
-    'Yes, the calendar! That is our schedule for the week. Actually, our deadline is at five today. What on the wall tells us the time?',
+    'Yes, the calendar! That is our schedule for the week. Actually, the deadline has changed: it is at five today. What on the wall tells us the time?',
   office_ask_meeting:
     'Right, the clock! We have one hour before the deadline. Have you ever been to a team meeting? Show me where the team sits down together.',
   office_ask_idea:
-    'Yes, the meeting table! In my opinion, a good meeting starts with an idea. Where would you draw your idea for everyone?',
+    'Yes, the meeting table! In my opinion, a good meeting starts with an idea. Do you agree or disagree? Where would you draw your idea for everyone?',
   office_ask_presentation:
     'Great, the whiteboard! What a good idea. Now we could share it in a presentation. Where does the projector show our slides?',
   office_ask_experience:
-    'Yes, the screen! Nice presentation. Now the interview: tell me about your experience. Have you ever worked in a team? Speak into the thing on the arm.',
+    'Yes, the screen! Nice presentation. Now the interview: tell me about your experience. Have you ever worked in a team? Speak into the one on the long metal arm.',
   office_ask_teamwork:
-    'Yes, the microphone! Great answer. I agree with you: we work better together. Where has the whole team stuck its little yellow papers?',
+    'Yes, the microphone! Great answer. I agree with you: we work better together. Where has the whole team stuck their colourful little papers?',
   office_done: 'Yes, the notes! Great teamwork! You have finished the interview, and I would love to work with you. Here is your work badge.',
   office_that_calendar: 'That is the calendar. It shows our schedule.',
   office_that_clock: 'That is the clock. It shows the deadline.',
