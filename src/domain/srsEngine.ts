@@ -252,6 +252,15 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   wonder: { icon: '🤔', label: 'Wonder', hint: 'You want to know' },
   will: { icon: '🔮', label: 'Will', hint: 'It happens later' },
   going_to: { icon: '📅', label: 'Going to', hint: 'Your plan' },
+  menu: { icon: '📜', label: 'Menu', hint: 'The list of food' },
+  starter: { icon: '🥣', label: 'Starter', hint: 'The first, small dish' },
+  main_course: { icon: '🍝', label: 'Main course', hint: 'The big dish' },
+  dessert: { icon: '🍰', label: 'Dessert', hint: 'Sweet food at the end' },
+  allergic: { icon: '🚫', label: 'Allergic', hint: 'This food makes you ill' },
+  delicious: { icon: '😋', label: 'Delicious', hint: 'It tastes very good' },
+  bill: { icon: '🧾', label: 'Bill', hint: 'You pay it at the end' },
+  tip: { icon: '🪙', label: 'Tip', hint: 'Extra money for the waiter' },
+  would_you_like: { icon: '🙋', label: 'Would you like', hint: 'A polite offer' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

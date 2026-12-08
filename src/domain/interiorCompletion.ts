@@ -159,6 +159,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['kayak', 'paddle', 'waterfall', 'bridge'],
     heard: ['life_jacket', 'join', 'weekend', 'picnic', 'rent'],
   },
+  restaurant_done: {
+    activityId: 'restaurant',
+    concepts: ['reservation', 'menu', 'starter', 'main_course', 'dessert', 'bill', 'tip'],
+    heard: ['allergic', 'delicious', 'would_you_like'],
+  },
 };
 
 /**

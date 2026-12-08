@@ -20,7 +20,7 @@ describe('interior task completion', () => {
       expect(done.constellation[id]?.stage, id).toBe(heard.includes(id) ? 'seed' : 'root');
       expect(ALL_CONCEPTS, id).toContain(id);
       expect(CONCEPT_VISUALS[id], id).toBeDefined();
-      expect(AUDIO_MANIFEST[CONCEPT_AUDIO_KEY[id]].phrase.toLowerCase(), id).toContain(id.replace('_', ' '));
+      expect(AUDIO_MANIFEST[CONCEPT_AUDIO_KEY[id]].phrase.toLowerCase(), id).toContain(id.replaceAll('_', ' '));
     }
     expect(done.completedLessonIds).toContain(task!.activityId);
     expect(getEffectiveCoins(done)).toBe(getEffectiveCoins(start) + 20);

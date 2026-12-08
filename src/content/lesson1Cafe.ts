@@ -396,6 +396,16 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   wonder: { id: 'wonder', color: '#a78bfa', position3D: [0.75, -7.8, 0.2], iconSymbol: '🤔' },
   will: { id: 'will', color: '#818cf8', position3D: [1.05, -7.8, 0.2], iconSymbol: '🔮' },
   going_to: { id: 'going_to', color: '#f472b6', position3D: [1.35, -7.8, 0.2], iconSymbol: '📅' },
+  // Restaurant task
+  menu: { id: 'menu', color: '#b91c1c', position3D: [-1.2, -12.0, 0.2], iconSymbol: '📜' },
+  starter: { id: 'starter', color: '#f97316', position3D: [-0.9, -12.0, 0.2], iconSymbol: '🥣' },
+  main_course: { id: 'main_course', color: '#eab308', position3D: [-0.6, -12.0, 0.2], iconSymbol: '🍝' },
+  dessert: { id: 'dessert', color: '#ec4899', position3D: [-0.3, -12.0, 0.2], iconSymbol: '🍰' },
+  allergic: { id: 'allergic', color: '#ef4444', position3D: [0.0, -12.0, 0.2], iconSymbol: '🚫' },
+  delicious: { id: 'delicious', color: '#84cc16', position3D: [0.3, -12.0, 0.2], iconSymbol: '😋' },
+  bill: { id: 'bill', color: '#64748b', position3D: [0.6, -12.0, 0.2], iconSymbol: '🧾' },
+  tip: { id: 'tip', color: '#facc15', position3D: [0.9, -12.0, 0.2], iconSymbol: '🪙' },
+  would_you_like: { id: 'would_you_like', color: '#a78bfa', position3D: [1.2, -12.0, 0.2], iconSymbol: '🙋' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
