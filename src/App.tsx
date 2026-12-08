@@ -696,6 +696,7 @@ export default function App() {
         civic_done: { id: 'safety_badge', toast: '🎒 +1 🛡️ Safety badge in backpack!' },
         wellness_done: { id: 'mint_tea', toast: '🎒 +1 🍵 Mint tea in backpack!' },
         lake_done: { id: 'life_jacket', toast: '🎒 +1 🦺 Life jacket in backpack!' },
+        restaurant_done: { id: 'dinner_voucher', toast: '🎒 +1 🍽️ Dinner voucher in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1043,6 +1044,8 @@ export default function App() {
                   ? 'cavern_task'
                 : activeView === 'map' && currentMapId === 'observatory'
                   ? 'observatory_task'
+                : activeView === 'map' && currentMapId === 'restaurant'
+                  ? 'restaurant_task'
                 : activeView === 'map' && currentMapId === 'airport'
                   ? 'airport_task'
                 : activeView === 'map' && currentMapId === 'mountain'

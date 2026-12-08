@@ -41,6 +41,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'hotel_task',
   'cavern_task',
   'observatory_task',
+  'restaurant_task',
   'home_task',
   'constellation',
   'eco_park_task',

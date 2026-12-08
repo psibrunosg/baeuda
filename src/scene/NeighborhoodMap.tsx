@@ -58,6 +58,8 @@ import { HOTEL_TOWN_BUILDING, HOTEL_TOWN_DOOR } from './hotelLayout';
 import { HotelTownGate } from './HotelFacade';
 import { OBSERVATORY_TOWN_BUILDING, OBSERVATORY_TOWN_DOOR } from './observatoryLayout';
 import { ObservatoryTownGate } from './ObservatoryFacade';
+import { RESTAURANT_TOWN_BUILDING, RESTAURANT_TOWN_DOOR } from './restaurantLayout';
+import { RestaurantTownGate } from './RestaurantFacade';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -1044,6 +1046,16 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('observatory')}
+        />
+      )}
+      <RestaurantTownGate position={[RESTAURANT_TOWN_BUILDING[0], 0.06, RESTAURANT_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...RESTAURANT_TOWN_DOOR}
+          color="#f59e0b"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('restaurant')}
         />
       )}
       {/* North-east corner: the gate of the Eco-Park */}

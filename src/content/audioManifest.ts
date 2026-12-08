@@ -31,6 +31,7 @@ import { MUSEUM_AUDIO_LINES } from './speech/museum';
 import { HOTEL_AUDIO_LINES } from './speech/hotel';
 import { CAVERN_AUDIO_LINES } from './speech/cavern';
 import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
+import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1227,6 +1228,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...HOTEL_AUDIO_LINES,
   ...CAVERN_AUDIO_LINES,
   ...OBSERVATORY_AUDIO_LINES,
+  ...RESTAURANT_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1489,4 +1491,13 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   interview: 'news_word_interview',
   headline: 'news_word_headline',
   live: 'news_word_live',
+  menu: 'restaurant_word_menu',
+  starter: 'restaurant_word_starter',
+  main_course: 'restaurant_word_main_course',
+  dessert: 'restaurant_word_dessert',
+  allergic: 'restaurant_word_allergic',
+  delicious: 'restaurant_word_delicious',
+  bill: 'restaurant_word_bill',
+  tip: 'restaurant_word_tip',
+  would_you_like: 'restaurant_word_would_you_like',
 };
