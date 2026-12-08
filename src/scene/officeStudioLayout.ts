@@ -55,15 +55,15 @@ export const OFFICE_EXIT = {
  * Studio building in the town, on the strip of grass between the central square (x <= 0.03) and the dry oval
  * lake (left edge x ~ 1.1), north of the shops' sidewalk (shops obstacle z <= -2.4, x in [-1.5, 1.5]).
  */
-export const OFFICE_TOWN_BUILDING: [number, number] = [0.55, -6.7];
+export const OFFICE_TOWN_BUILDING: [number, number] = [0.55, -7.65];
 
 export const OFFICE_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(OFFICE_TOWN_BUILDING[0], OFFICE_TOWN_BUILDING[1], 0.45, 0.5)];
 
 export const OFFICE_TOWN_DOOR = {
-  position: [0.55, 0.04, -5.9] as [number, number, number],
+  position: [0.55, 0.04, -6.85] as [number, number, number],
   radius: 0.22,
   proximityRadius: 0.22,
 };
 
 /** South of the door, still north of the shops, out of the door's reach. */
-export const OFFICE_TOWN_RETURN: AvatarPose = { x: 0.55, y: 0.06, z: -5.35, yaw: 0 };
+export const OFFICE_TOWN_RETURN: AvatarPose = { x: 0.55, y: 0.06, z: -6.35, yaw: 0 };
