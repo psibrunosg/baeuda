@@ -305,7 +305,8 @@ export function PosterStand({ chosen }: { chosen: boolean }) {
 
 const glass = () =>
   once('cinema:glass', () =>
-    new THREE.MeshPhysicalMaterial({ color: '#f0f9ff', transmission: 0.9, thickness: 0.05, roughness: 0.05, transparent: true, opacity: 0.45, depthWrite: false }),
+    // no transmission: it costs an extra render pass on phones
+    new THREE.MeshPhysicalMaterial({ color: '#f0f9ff', roughness: 0.05, transparent: true, opacity: 0.35, depthWrite: false }),
   );
 
 export function BoxOffice({ bought }: { bought: boolean }) {
@@ -425,6 +426,10 @@ export function SeatRows() {
 export function MovieScreen({ playing, over }: { playing: boolean; over: boolean }) {
   const film = useMemo(filmStrip, []);
   const matRef = useRef<THREE.MeshBasicMaterial>(null);
+  // the flicker leaves its last shade behind: back to white once the movie ends
+  useLayoutEffect(() => {
+    if (over) matRef.current?.color.set('#ffffff');
+  }, [over]);
   useMapFrame(({ clock }) => {
     if (!playing || over || !film || !matRef.current) return;
     film.offset.x = (clock.elapsedTime * 0.06) % 1;

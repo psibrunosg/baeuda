@@ -177,9 +177,9 @@ export const INTERIOR_TASKS: Partial<
   },
   cinema_done: {
     activityId: 'cinema',
-    concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn', 'recommend'],
-    // the opinion words come with the movie: the learner only hears them
-    heard: ['funny', 'exciting', 'boring'],
+    concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn'],
+    // the opinion words and Sam's recommendation: the learner only hears them
+    heard: ['funny', 'exciting', 'boring', 'recommend'],
   },
 };
 

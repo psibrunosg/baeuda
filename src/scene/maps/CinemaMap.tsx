@@ -114,12 +114,12 @@ export const CinemaMap = memo(function CinemaMap({
         return (
           <group name="Interior_Cinema">
             {/* Marble floor in the foyer (west), red carpet in the auditorium (east) */}
-            <mesh position={[-2.75, 0, 0.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow onClick={onGroundWalkClick}>
-              <planeGeometry args={[6.1, 8.4]} />
+            <mesh position={[-2.775, 0, 0.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow onClick={onGroundWalkClick}>
+              <planeGeometry args={[6.05, 8.4]} />
               <meshStandardMaterial color="#f5efe6" map={textures.marbleColor} bumpMap={textures.marbleBump} bumpScale={0.006} roughness={0.35} />
             </mesh>
-            <mesh position={[3.0, 0, 0.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow onClick={onGroundWalkClick}>
-              <planeGeometry args={[5.7, 8.4]} />
+            <mesh position={[3.05, 0, 0.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow onClick={onGroundWalkClick}>
+              <planeGeometry args={[5.6, 8.4]} />
               <meshStandardMaterial color="#8f1d2c" roughness={1} />
             </mesh>
             <mesh position={[5.75, 0.45, 0.4]} castShadow receiveShadow>

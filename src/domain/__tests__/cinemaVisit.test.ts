@@ -81,10 +81,13 @@ describe('cinemaVisit', () => {
     expect(recorded).toEqual(Object.keys(CINEMA_AUDIO_LINES).sort());
   });
 
-  it('asks "What time is the next show?" and for an opinion with funny, exciting or boring', () => {
-    expect(CINEMA_AUDIO_LINES.cinema_ask_popcorn.phrase).toMatch(/What time is the next show\?/);
+  it('tells the show time, asks for an opinion and Sam recommends the movie himself', () => {
+    expect(CINEMA_AUDIO_LINES.cinema_ask_popcorn.phrase).toMatch(/The next show is at seven/);
     expect(CINEMA_AUDIO_LINES.cinema_ask_seat.phrase).toMatch(/Row C, seat five/);
-    expect(CINEMA_AUDIO_LINES.cinema_ask_recommend.phrase).toMatch(/funny, exciting or boring\?.*recommend/);
+    expect(CINEMA_AUDIO_LINES.cinema_ask_recommend.phrase).toMatch(/funny, exciting or boring\?/);
+    // the game never checks a choice or an answer, so no line may claim the learner made one
+    expect(CINEMA_AUDIO_LINES.cinema_done.phrase).toMatch(/I recommend this movie/);
+    expect(CINEMA_AUDIO_LINES.cinema_ask_ticket.phrase).not.toMatch(/choice|You recommend/i);
   });
 
   it('speaks every concept the task records, and each word line says its concept', () => {
