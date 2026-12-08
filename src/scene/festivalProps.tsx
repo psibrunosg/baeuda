@@ -351,9 +351,10 @@ export function Fireflies() {
 
 /** [x, y, z]: low over the stage, so they show under the top bar; they go off one after another. */
 const BURSTS = [
-  [-1.8, 3.0, -1.4],
-  [1.6, 3.3, -1.8],
-  [0, 3.6, -1.2],
+  // low and in front of the stage: the follow camera looks steeply down and cuts anything higher
+  [-1.8, 2.0, 0.2],
+  [1.6, 2.2, -0.2],
+  [0, 2.4, 0.4],
 ] as const;
 const SPARKS = 14;
 const BURST_SECONDS = 1.8;
@@ -377,7 +378,7 @@ export function Fireworks() {
       for (let i = 0; i < SPARKS; i++) {
         const a = (i / SPARKS) * Math.PI * 2;
         dummy.current.position.set(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8 - age * age * 0.9, z);
-        dummy.current.scale.setScalar(0.06 * (1 - age));
+        dummy.current.scale.setScalar(0.11 * (1 - age));
         dummy.current.updateMatrix();
         mesh.setMatrixAt(b * SPARKS + i, dummy.current.matrix);
       }
