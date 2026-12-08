@@ -154,6 +154,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: [],
     heard: ['stressed', 'calm', 'worried', 'grateful', 'tired'],
   },
+  civic_done: {
+    activityId: 'civic_station_task',
+    concepts: ['address', 'straight_ahead', 'turn_left', 'turn_right'],
+    heard: ['lost', 'found', 'corner', 'help', 'safe'],
+  },
   lake_done: {
     activityId: 'map_lakeside_park',
     concepts: ['kayak', 'paddle', 'waterfall', 'bridge'],

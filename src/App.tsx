@@ -693,6 +693,7 @@ export default function App() {
         hall_done: { id: 'council_badge', toast: '🎒 +1 🗳️ Council badge in backpack!' },
         news_done: { id: 'press_pass', toast: '🎒 +1 🪪 Press pass in backpack!' },
         services_done: { id: 'house_key', toast: '🎒 +1 🔑 House key in backpack!' },
+        civic_done: { id: 'safety_badge', toast: '🎒 +1 🛡️ Safety badge in backpack!' },
         wellness_done: { id: 'mint_tea', toast: '🎒 +1 🍵 Mint tea in backpack!' },
         lake_done: { id: 'life_jacket', toast: '🎒 +1 🦺 Life jacket in backpack!' },
         restaurant_done: { id: 'dinner_voucher', toast: '🎒 +1 🍽️ Dinner voucher in backpack!' },
@@ -1067,6 +1068,8 @@ export default function App() {
                   ? 'news_task'
                 : activeView === 'map' && currentMapId === 'city_services'
                   ? 'city_services_task'
+                : activeView === 'map' && currentMapId === 'civic_station'
+                  ? 'civic_station_task'
                 : activeView === 'map' && currentMapId === 'wellness_garden'
                   ? 'wellness_task'
                 : activeView === 'map' && currentMapId === 'lakeside_park'

@@ -362,6 +362,14 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   weekend: { id: 'weekend', color: '#a855f7', position3D: [0.3, -11.3, 0.2], iconSymbol: '📅' },
   life_jacket: { id: 'life_jacket', color: '#fb923c', position3D: [0.6, -11.3, 0.2], iconSymbol: '🦺' },
   join: { id: 'join', color: '#22c55e', position3D: [0.9, -11.3, 0.2], iconSymbol: '🙌' },
+  // Community Fire & Police Station (own bottom row)
+  lost: { id: 'lost', color: '#a855f7', position3D: [-1.2, -12.7, 0.2], iconSymbol: '🎒' },
+  turn_left: { id: 'turn_left', color: '#3b82f6', position3D: [-0.9, -12.7, 0.2], iconSymbol: '⬅️' },
+  turn_right: { id: 'turn_right', color: '#f97316', position3D: [-0.6, -12.7, 0.2], iconSymbol: '➡️' },
+  straight_ahead: { id: 'straight_ahead', color: '#22c55e', position3D: [-0.3, -12.7, 0.2], iconSymbol: '⬆️' },
+  corner: { id: 'corner', color: '#64748b', position3D: [0.0, -12.7, 0.2], iconSymbol: '📐' },
+  help: { id: 'help', color: '#dc2626', position3D: [0.3, -12.7, 0.2], iconSymbol: '🆘' },
+  address: { id: 'address', color: '#0ea5e9', position3D: [0.6, -12.7, 0.2], iconSymbol: '🏠' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },

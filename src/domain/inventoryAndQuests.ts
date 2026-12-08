@@ -51,6 +51,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   house_key: { id: 'house_key', icon: '🔑', label: 'House key', speechKey: 'hotel_word_key' },
   mint_tea: { id: 'mint_tea', icon: '🍵', label: 'Mint tea', speechKey: 'wellness_word_tea' },
   life_jacket: { id: 'life_jacket', icon: '🦺', label: 'Life jacket', speechKey: 'lake_word_life_jacket' },
+  safety_badge: { id: 'safety_badge', icon: '🛡️', label: 'Safety badge', speechKey: 'civic_word_help' },
   dinner_voucher: { id: 'dinner_voucher', icon: '🍽️', label: 'Dinner voucher', speechKey: 'restaurant_voucher' },
 };
 
