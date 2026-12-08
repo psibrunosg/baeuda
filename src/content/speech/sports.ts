@@ -56,13 +56,13 @@ const line = (key: SportsSpeechKey, phrase: string, ms: number): SpeechLine => (
 });
 
 export const SPORTS_AUDIO_LINES: Record<SportsSpeechKey, SpeechLine> = {
-  sports_welcome: line('sports_welcome', 'Welcome to the sports park! I am your coach. Tap me to start.', 3900),
+  sports_welcome: line('sports_welcome', 'Welcome to the sports park! I am your coach. Tap me to start.', 4400),
   sports_ask_run: line('sports_ask_run', "Let's practice! First, run. Touch the cones.", 3000),
   sports_ask_jump: line('sports_ask_jump', 'Good run! Now jump. Touch the hurdle.', 2800),
   sports_ask_kick: line('sports_ask_kick', 'Great jump! Now kick the ball into the goal.', 3000),
   sports_ask_throw: line('sports_ask_throw', 'Goal! We score! Now throw the ball into the basket.', 3500),
   sports_ask_strong: line('sports_ask_strong', 'Nice throw! Now lift the weights. You are strong!', 3300),
-  sports_ask_tired: line('sports_ask_tired', 'Phew, I am tired. Are you tired too? Drink some water.', 3700),
+  sports_ask_tired: line('sports_ask_tired', 'Phew, I am tired. Are you tired too? Drink some water.', 4000),
   sports_ask_score: line('sports_ask_score', 'Now look at the score. Who wins?', 2700),
   sports_done: line('sports_done', 'Three to two! We win! Great team! This trophy is for you.', 4200),
   sports_that_cones: line('sports_that_cones', 'Those are the cones.', 1900),

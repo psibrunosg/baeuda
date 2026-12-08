@@ -444,6 +444,8 @@ export function SportsParkTownGate({ position }: { position: [number, number, nu
     <group position={position} rotation={[0, Math.PI, 0]}>
       <mesh geometry={once('sports:townGate', () => merge(townGateParts()))} material={toyMaterial()} castShadow receiveShadow />
       <Sign texture={sign} size={[0.8, 0.2]} fallback="#0f766e" position={[0, 1.02, 0.331]} />
+      {/* the town camera looks from the south, so the beam carries the name on its back too */}
+      <Sign texture={sign} size={[0.8, 0.2]} fallback="#0f766e" position={[0, 1.02, 0.269]} rotation={[0, Math.PI, 0]} />
     </group>
   );
 }
