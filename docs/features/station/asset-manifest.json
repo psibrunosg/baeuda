@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "docs/features/station/art-direction-brief.md",
+  "assets": [
+    {
+      "id": "station-concourse-hall",
+      "role": "Victorian brick terminus backdrop, dual tracks, buffer stops, west town arch, east airport express shelter, floor inlays",
+      "path": "src/scene/maps/stationProps.tsx#sceneryParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "36x16x4.2m",
+        "alpha": false,
+        "anchor": "world-origin",
+        "frames": 1,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "light-direction"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Paddington / King's Cross brick-and-iron terminus translated to Toy Town Diorama"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-signal-semaphore",
+      "role": "Animated railway colour-light & semaphore signal beside Platform 2",
+      "path": "src/scene/maps/stationProps.tsx#StationSignal",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "0.45x2.35x0.35m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Classic railway semaphore mast reactive to trainArrived state"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-turnstile",
+      "role": "Interactive brass & iron automatic ticket gate with swinging paddles",
+      "path": "src/scene/maps/stationProps.tsx#turnstileParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "0.96x1.02x0.48m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Dual-pedestal ticket barrier with animated crimson/emerald paddles"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-kiosk",
+      "role": "Interactive self-service touch-screen ticket machine with dispensed pass",
+      "path": "src/scene/maps/stationProps.tsx#kioskParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "0.68x1.42x0.46m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Navy & brass self-service ticket kiosk with canvas touch UI"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-lockers",
+      "role": "Interactive left-luggage coin locker bank with opening locker #3 door & backpack",
+      "path": "src/scene/maps/stationProps.tsx#lockerParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "1.06x1.48x0.46m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "2x3 station luggage locker cabinet with hinged door"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-luggage-trolley",
+      "role": "Interactive brass porter's baggage cart stacked with trunks and parcels",
+      "path": "src/scene/maps/stationProps.tsx#trolleyParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "1.02x1.18x0.54m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Curved brass arch hotel/railway luggage cart with leather trunks"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-rail-map",
+      "role": "Interactive illuminated regional rail & metro route map board",
+      "path": "src/scene/maps/stationProps.tsx#railMapParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "1.24x1.56x0.36m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "canvas-srgb-aniso4"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/maps/stationSigns.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry & canvas diagram",
+        "prompt_or_source_record": "Transit diagram connecting Town, Grand Station, Airport, Harbor & Mountain"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-vending-machine",
+      "role": "Interactive illuminated drinks & snacks vending machine with bottle drop",
+      "path": "src/scene/maps/stationProps.tsx#vendingParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "0.86x1.56x0.50m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Crimson & cream station refreshment machine with bottle shelves"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-newsstand",
+      "role": "Interactive newspaper kiosk & spinning postcard carousel",
+      "path": "src/scene/maps/stationProps.tsx#newsstandParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "1.12x1.48x0.52m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyKit.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "Wooden magazine stand with rotating wire postcard tower"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-cafe-cart",
+      "role": "Interactive platform espresso & croissant trolley with scalloped awning and served cup",
+      "path": "src/scene/maps/stationProps.tsx#cafeCartParts",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "1.38x1.66x0.64m",
+        "alpha": false,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "procedural-vertex-color"
+      },
+      "visual_locks": ["palette", "silhouette", "proportions", "facing"],
+      "source": {
+        "kind": "authored-procedural-3d",
+        "url_or_tool": "src/scene/toyBuildings.tsx",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Proprietary / Repo License",
+        "attribution": "First-party procedural geometry",
+        "prompt_or_source_record": "European wooden coffee trolley with brass espresso dome and green/cream awning"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationLayout.test.ts"
+      }
+    },
+    {
+      "id": "station-audio-pack-v2",
+      "role": "Recorded Kokoro TTS voice lines for concourse amenities and Traveler mini-quest",
+      "path": "public/audio/lesson1/station_*.mp3",
+      "status": "in_production",
+      "technical": {
+        "dimensions": "48kbps-mono-mp3",
+        "alpha": false,
+        "anchor": "n/a",
+        "frames": 18,
+        "filtering": "kokoro-v1.0"
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "generated-tts",
+        "url_or_tool": "scripts/generate_audio.py (kokoro-v1.0)",
+        "creator": "Baeuda Team",
+        "created_at": "2026-12-08",
+        "license": "Apache-2.0 (Kokoro-82M)",
+        "attribution": "Kokoro ONNX v1.0",
+        "prompt_or_source_record": "src/content/speech/station.ts"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "stationVisit.test.ts"
+      }
+    }
+  ]
+}

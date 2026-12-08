@@ -12,6 +12,18 @@ export type StationItem =
   | 'bench';
 export type StationTarget = 'stationmaster' | StationItem;
 
+export type StationAmenity =
+  | 'turnstile'
+  | 'kiosk'
+  | 'locker'
+  | 'trolley'
+  | 'map'
+  | 'vending'
+  | 'newsstand'
+  | 'cafe_cart';
+export type StationConcourseTarget = 'traveler' | StationAmenity;
+export type StationAnyTarget = StationTarget | StationConcourseTarget;
+
 export interface StationStep {
   target: StationItem;
   /** The stationmaster's request for this step. */
@@ -30,9 +42,38 @@ export const VISIT_STEPS: readonly StationStep[] = [
   { target: 'train', say: 'station_ask_train', also: 'platform2' },
 ];
 
+export interface ConcourseStep {
+  target: StationAmenity;
+  say: SpeechKey;
+}
+
+export const CONCOURSE_STEPS: readonly ConcourseStep[] = [
+  { target: 'map', say: 'station_claire_start' },
+  { target: 'locker', say: 'station_claire_locker' },
+  { target: 'vending', say: 'station_claire_vending' },
+  { target: 'cafe_cart', say: 'station_claire_cafe' },
+];
+
+const AMENITY_LINES: Record<StationAmenity, readonly [SpeechKey, SpeechKey]> = {
+  turnstile: ['station_use_turnstile', 'station_use_turnstile_open'],
+  kiosk: ['station_use_kiosk', 'station_use_kiosk_done'],
+  locker: ['station_use_locker', 'station_use_locker_locked'],
+  trolley: ['station_use_trolley', 'station_use_trolley_tag'],
+  map: ['station_use_map', 'station_use_map_detail'],
+  vending: ['station_use_vending', 'station_use_vending_full'],
+  newsstand: ['station_use_newsstand', 'station_use_newsstand_card'],
+  cafe_cart: ['station_use_cafe', 'station_use_cafe_enjoy'],
+};
+
 /** `step` indexes VISIT_STEPS; past the end means the visit is done. */
 export interface StationState {
   step: number;
+}
+
+export interface ConcourseState {
+  /** Null until the learner speaks to Claire; 0..CONCOURSE_STEPS.length once active. */
+  errandStep: number | null;
+  uses: Readonly<Record<StationAmenity, number>>;
 }
 
 export interface StationTap {
@@ -41,10 +82,36 @@ export interface StationTap {
   wrong: boolean;
 }
 
+export interface ConcourseTap {
+  state: ConcourseState;
+  say: SpeechKey;
+  completedErrand: boolean;
+  claireSpoke: boolean;
+}
+
 export const INITIAL: StationState = { step: 0 };
+
+export const INITIAL_CONCOURSE: ConcourseState = {
+  errandStep: null,
+  uses: {
+    turnstile: 0,
+    kiosk: 0,
+    locker: 0,
+    trolley: 0,
+    map: 0,
+    vending: 0,
+    newsstand: 0,
+    cafe_cart: 0,
+  },
+};
 
 export function expectedTarget({ step }: StationState): StationItem | null {
   return VISIT_STEPS[step]?.target ?? null;
+}
+
+export function expectedConcourseTarget({ errandStep }: ConcourseState): StationAmenity | null {
+  if (errandStep === null) return null;
+  return CONCOURSE_STEPS[errandStep]?.target ?? null;
 }
 
 export function promptKey({ step }: StationState): SpeechKey {
@@ -63,6 +130,20 @@ export function journey({ step }: StationState) {
   };
 }
 
+/** Mechanical 3D states of the concourse amenities, derived from pure usage counts. */
+export function concourseProps({ uses }: ConcourseState) {
+  return {
+    gateOpen: uses.turnstile > 0,
+    passPrinted: uses.kiosk > 0,
+    lockerOpen: uses.locker % 2 === 1,
+    trolleyRock: uses.trolley,
+    mapLit: uses.map > 0,
+    bottleDispensed: uses.vending > 0,
+    rackTurns: uses.newsstand,
+    coffeeServed: uses.cafe_cart > 0,
+  };
+}
+
 export function tap(state: StationState, target: StationTarget): StationTap {
   const current = VISIT_STEPS[state.step];
   if (target === current?.target) {
@@ -78,10 +159,53 @@ export function tap(state: StationState, target: StationTarget): StationTap {
   return { state, say: `station_that_${target}`, wrong: current !== undefined };
 }
 
+export function tapConcourse(state: ConcourseState, target: StationConcourseTarget): ConcourseTap {
+  if (target === 'traveler') {
+    if (state.errandStep === null) {
+      return {
+        state: { ...state, errandStep: 0 },
+        say: CONCOURSE_STEPS[0].say,
+        completedErrand: false,
+        claireSpoke: true,
+      };
+    }
+    const active = CONCOURSE_STEPS[state.errandStep];
+    return {
+      state,
+      say: active ? active.say : 'station_claire_done',
+      completedErrand: false,
+      claireSpoke: true,
+    };
+  }
+
+  const prevUses = state.uses[target];
+  const nextUses = { ...state.uses, [target]: prevUses + 1 };
+  const active = state.errandStep !== null ? CONCOURSE_STEPS[state.errandStep] : undefined;
+
+  if (active && active.target === target) {
+    const nextStep = (state.errandStep ?? 0) + 1;
+    const nextPrompt = CONCOURSE_STEPS[nextStep]?.say ?? 'station_claire_done';
+    return {
+      state: { errandStep: nextStep, uses: nextUses },
+      say: nextPrompt,
+      completedErrand: nextStep === CONCOURSE_STEPS.length,
+      claireSpoke: true,
+    };
+  }
+
+  const pair = AMENITY_LINES[target];
+  return {
+    state: { ...state, uses: nextUses },
+    say: pair[prevUses % 2],
+    completedErrand: false,
+    claireSpoke: false,
+  };
+}
+
 /** A double tap must not count as a mistake, nor talk over the final "great job". */
 export function isRepeatTap(
-  last: { target: StationTarget; at: number } | null,
-  target: StationTarget,
+  last: { target: StationAnyTarget; at: number } | null,
+  target: StationAnyTarget,
   done: boolean,
   now: number,
 ): boolean {

@@ -1,4 +1,4 @@
-import type { StationTarget } from '../domain/stationVisit';
+import type { StationConcourseTarget, StationTarget } from '../domain/stationVisit';
 import type { TapSpot } from './familyHomeLayout';
 import { lotBox, type Aabb, type AvatarPose } from './worldNavigation';
 
@@ -27,6 +27,19 @@ export const STATION_TARGETS: Record<StationTarget, StationSpot> = {
   bench: { at: [0, 0, 1.7], hit: [1.5, 0.8, 0.6], stand: [0, 0.8] },
 };
 
+/** Interactive concourse amenities & waiting traveler along the south arcade. */
+export const STATION_CONCOURSE_TARGETS: Record<StationConcourseTarget, StationSpot> = {
+  turnstile: { at: [-8.3, 0, 4.65], hit: [1.1, 1.15, 0.56], stand: [-8.3, 3.55] },
+  kiosk: { at: [-6.75, 0, 4.65], hit: [0.86, 1.5, 0.56], stand: [-6.75, 3.55] },
+  locker: { at: [-5.15, 0, 4.65], hit: [1.16, 1.56, 0.54], stand: [-5.15, 3.55] },
+  trolley: { at: [-3.4, 0, 4.65], hit: [1.14, 1.26, 0.62], stand: [-3.4, 3.55] },
+  traveler: { at: [-1.85, 0.02, 4.55], hit: [0.8, 1.35, 0.5], stand: [-1.85, 3.55] },
+  map: { at: [-0.2, 0, 4.65], hit: [1.34, 1.64, 0.46], stand: [-0.2, 3.55] },
+  vending: { at: [1.55, 0, 4.65], hit: [0.98, 1.64, 0.58], stand: [1.55, 3.55] },
+  newsstand: { at: [3.35, 0, 4.65], hit: [1.22, 1.54, 0.58], stand: [3.35, 3.55] },
+  cafe_cart: { at: [5.5, 0, 4.65], hit: [1.52, 1.74, 0.72], stand: [5.5, 3.55] },
+};
+
 /** East of platform two, until the visit calls the train in. */
 export const STATION_TRAIN_WAITING: StationSpot = {
   at: [10.2, 0, -4.4],
@@ -48,6 +61,17 @@ export const STATION_OBSTACLES: readonly Aabb[] = [
   lotBox(-4.4, -3.3, 0.1, 0.1), // platform one sign
   lotBox(3.0, -3.3, 0.1, 0.1), // platform two sign
   lotBox(0, 1.7, 0.75, 0.3), // bench
+  // concourse amenities & waiting traveler (south of the east-west promenade)
+  lotBox(-8.3, 4.65, 0.5, 0.24), // turnstile
+  lotBox(-6.75, 4.65, 0.4, 0.24), // self-service ticket kiosk
+  lotBox(-5.15, 4.65, 0.54, 0.24), // luggage lockers
+  lotBox(-3.4, 4.65, 0.52, 0.26), // porter's luggage trolley
+  lotBox(-1.85, 4.55, 0.35, 0.24), // Claire (waiting traveler)
+  lotBox(-0.2, 4.65, 0.62, 0.2), // rail network map
+  lotBox(1.55, 4.65, 0.45, 0.25), // vending machine
+  lotBox(3.35, 4.65, 0.56, 0.25), // newsstand
+  lotBox(5.65, 4.65, 0.95, 0.32), // café cart + barista beside it
+  { minX: -10.5, maxX: 10.5, minZ: 5.95, maxZ: 7.5 }, // south concourse balustrade, lamps & planters
 ];
 
 /** West end of the platform, back to town. The spawn (x -8) stays out of its reach. */

@@ -1,11 +1,18 @@
 import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 import {
+  concourseProps,
+  expectedConcourseTarget,
   expectedTarget,
   INITIAL,
+  INITIAL_CONCOURSE,
   isRepeatTap,
   journey,
   tap,
+  tapConcourse,
+  type ConcourseState,
+  type StationAnyTarget,
+  type StationConcourseTarget,
   type StationState,
   type StationTarget,
 } from '../../domain/stationVisit';
@@ -15,6 +22,7 @@ import { getCafeTextures } from '../cafeTextures';
 import { PortalTrigger } from '../PortalTrigger';
 import {
   STATION_AIRPORT_DOOR,
+  STATION_CONCOURSE_TARGETS,
   STATION_EXIT,
   STATION_OBSTACLES,
   STATION_TARGETS,
@@ -27,7 +35,23 @@ import { WorldMapBase, type WorldMapBaseRenderApi } from '../WorldMapBase';
 import { WORLD_MAP_REGISTRY, type AvatarPose } from '../worldNavigation';
 import { HintMarker } from './bakeryProps';
 import { Target } from './InteriorTarget';
-import { BoardText, PlateNumber, StationProp, StationStructure, TicketsSign, Train } from './stationProps';
+import {
+  BoardText,
+  CafeCartProp,
+  KioskProp,
+  LockerProp,
+  NewsstandProp,
+  PlateNumber,
+  RailMapProp,
+  StationProp,
+  StationSignal,
+  StationStructure,
+  TicketsSign,
+  Train,
+  TrolleyProp,
+  TurnstileProp,
+  VendingProp,
+} from './stationProps';
 
 const HINT_MS = 5000;
 const WELCOME_MS = 600;
@@ -63,13 +87,17 @@ export const StationBiomeMap = memo(function StationBiomeMap({
   const textures = useMemo(() => getCafeTextures(), []);
 
   const [game, setGame] = useState<StationState>(INITIAL);
+  const [concourse, setConcourse] = useState<ConcourseState>(INITIAL_CONCOURSE);
   const [hint, setHint] = useState(false);
   const [wrong, setWrong] = useState<{ target: StationTarget; seq: number } | null>(null);
-  // Taps read the ref so two quick taps never act on the same stale state.
+  // Taps read refs so two quick taps never act on stale state.
   const gameRef = useRef(game);
+  const concourseRef = useRef(concourse);
   const waveRef = useRef(0);
+  const claireWaveRef = useRef(0);
+  const baristaWaveRef = useRef(0);
   const welcomeRef = useRef(0);
-  const lastTapRef = useRef<{ target: StationTarget; at: number } | null>(null);
+  const lastTapRef = useRef<{ target: StationAnyTarget; at: number } | null>(null);
   const exploreRef = useRef(onExploreObject);
   exploreRef.current = onExploreObject;
 
@@ -90,6 +118,7 @@ export const StationBiomeMap = memo(function StationBiomeMap({
   }, [game]);
 
   const shown = journey(game);
+  const concourseShown = concourseProps(concourse);
   // the train's hit box goes with the train
   const spot = (id: StationTarget, arrived = shown.trainArrived) =>
     id === 'train' && !arrived ? STATION_TRAIN_WAITING : STATION_TARGETS[id];
@@ -119,7 +148,25 @@ export const StationBiomeMap = memo(function StationBiomeMap({
     if (finished) playRewardFanfare();
   };
 
+  const handleConcourseTap = (target: StationConcourseTarget, api: WorldMapBaseRenderApi) => {
+    window.clearTimeout(welcomeRef.current);
+    const { at, stand } = STATION_CONCOURSE_TARGETS[target];
+    api.onWalkPoint(...stand);
+    const now = performance.now();
+    if (isRepeatTap(lastTapRef.current, target, false, now)) return;
+    lastTapRef.current = { target, at: now };
+    const previous = concourseRef.current;
+    const result = tapConcourse(previous, target);
+    concourseRef.current = result.state;
+    setConcourse(result.state);
+    if (result.claireSpoke) claireWaveRef.current = result.completedErrand ? 2.6 : 1.5;
+    if (target === 'cafe_cart') baristaWaveRef.current = 1.8;
+    api.onTriggerExplore(result.say, [at[0], 0.08, at[2]]);
+    if (result.completedErrand) playRewardFanfare();
+  };
+
   const marked = expectedTarget(game);
+  const concourseMarked = expectedConcourseTarget(concourse);
 
   return (
     <WorldMapBase
@@ -145,15 +192,25 @@ export const StationBiomeMap = memo(function StationBiomeMap({
             {children}
           </Target>
         );
+        const amenity = (id: StationConcourseTarget, children?: ReactNode) => (
+          <Target<StationConcourseTarget>
+            {...STATION_CONCOURSE_TARGETS[id]}
+            id={id}
+            shake={0}
+            onTap={(t) => handleConcourseTap(t, api)}
+          >
+            {children}
+          </Target>
+        );
         return (
           <group name="Biome_Grand_Station">
-            {/* Ground under everything, gravel under the tracks, marble platform in front of them */}
+            {/* Ground under everything, gravel ballast under both tracks, marble concourse in front of them */}
             <mesh position={[0, -0.3, -2]} receiveShadow>
               <boxGeometry args={[36.4, 0.5, 40]} />
               <meshStandardMaterial color="#8f7a63" bumpMap={textures.clayBump} bumpScale={0.015} roughness={0.95} />
             </mesh>
-            <mesh position={[0, -0.035, -5.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-              <planeGeometry args={[36, 3.4]} />
+            <mesh position={[0, -0.035, -5.35]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+              <planeGeometry args={[36, 4.7]} />
               <meshStandardMaterial color="#7d7468" bumpMap={textures.cobblestoneBump} bumpScale={0.03} roughness={1} />
             </mesh>
             <mesh
@@ -173,6 +230,7 @@ export const StationBiomeMap = memo(function StationBiomeMap({
             </mesh>
 
             <StationStructure />
+            <StationSignal clear={shown.trainArrived} />
             <Train arrived={shown.trainArrived} />
 
             {/* The stationmaster, whistle in hand */}
@@ -192,7 +250,39 @@ export const StationBiomeMap = memo(function StationBiomeMap({
             />
             {target('stationmaster')}
 
-            {/* A target stays while its object is away, so the tap still repeats the request */}
+            {/* Claire, a waiting traveler in the south concourse with a 4-step departure errand */}
+            <StylizedHumanoid
+              position={STATION_CONCOURSE_TARGETS.traveler.at}
+              scale={1.26}
+              shirtColor="#c2593f"
+              collarColor="#f3e8d0"
+              skinColor="#f1c29b"
+              hairColor="#4a2c18"
+              hat="beret"
+              hatColor="#9f1239"
+              glasses
+              waveTimerRef={claireWaveRef}
+              blinkOffset={11}
+            />
+            {amenity('traveler')}
+
+            {/* Marco, the barista tending the platform espresso & croissant trolley */}
+            <group position={[6.36, 0.02, 4.65]} rotation={[0, -0.28, 0]}>
+              <StylizedHumanoid
+                scale={1.24}
+                shirtColor="#f3e8d0"
+                apronColor="#1f5c4a"
+                collarColor="#d4a017"
+                skinColor="#d99a6c"
+                hairColor="#292524"
+                hat="cap"
+                hatColor="#1f5c4a"
+                waveTimerRef={baristaWaveRef}
+                blinkOffset={17}
+              />
+            </group>
+
+            {/* Core boarding targets */}
             {target(
               'tickets',
               <>
@@ -228,7 +318,18 @@ export const StationBiomeMap = memo(function StationBiomeMap({
             {target('train')}
             {target('bench', <StationProp kind="bench" />)}
 
+            {/* Concourse interactive amenities */}
+            {amenity('turnstile', <TurnstileProp open={concourseShown.gateOpen} />)}
+            {amenity('kiosk', <KioskProp printed={concourseShown.passPrinted} />)}
+            {amenity('locker', <LockerProp open={concourseShown.lockerOpen} />)}
+            {amenity('trolley', <TrolleyProp rockSeq={concourseShown.trolleyRock} />)}
+            {amenity('map', <RailMapProp lit={concourseShown.mapLit} />)}
+            {amenity('vending', <VendingProp dispensed={concourseShown.bottleDispensed} />)}
+            {amenity('newsstand', <NewsstandProp turns={concourseShown.rackTurns} />)}
+            {amenity('cafe_cart', <CafeCartProp served={concourseShown.coffeeServed} />)}
+
             {hint && marked && <HintMarker {...spot(marked)} />}
+            {concourseMarked && <HintMarker {...STATION_CONCOURSE_TARGETS[concourseMarked]} />}
 
             <PortalTrigger
               {...STATION_EXIT}

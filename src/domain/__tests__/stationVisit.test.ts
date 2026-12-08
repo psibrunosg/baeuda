@@ -4,13 +4,19 @@ import { INTERIOR_TASKS, recordInteriorCompletion } from '../interiorCompletion'
 import { INVENTORY_CATALOG } from '../inventoryAndQuests';
 import { createInitialProfile } from '../learnerMemory';
 import {
+  CONCOURSE_STEPS,
+  concourseProps,
+  expectedConcourseTarget,
   expectedTarget,
   INITIAL,
+  INITIAL_CONCOURSE,
   isRepeatTap,
   journey,
   promptKey,
   tap,
+  tapConcourse,
   VISIT_STEPS,
+  type StationAmenity,
   type StationItem,
 } from '../stationVisit';
 
@@ -167,5 +173,83 @@ describe('stationVisit', () => {
       .map((path) => path.split('/').pop()!.replace('.mp3', ''))
       .sort();
     expect(recorded).toEqual(Object.keys(STATION_AUDIO_LINES).sort());
+  });
+
+  it('activates every concourse amenity with stateful 3D feedback and alternating speech', () => {
+    const amenities: readonly StationAmenity[] = [
+      'turnstile',
+      'kiosk',
+      'locker',
+      'trolley',
+      'map',
+      'vending',
+      'newsstand',
+      'cafe_cart',
+    ];
+    let state = INITIAL_CONCOURSE;
+    expect(concourseProps(state)).toEqual({
+      gateOpen: false,
+      passPrinted: false,
+      lockerOpen: false,
+      trolleyRock: 0,
+      mapLit: false,
+      bottleDispensed: false,
+      rackTurns: 0,
+      coffeeServed: false,
+    });
+
+    for (const id of amenities) {
+      const first = tapConcourse(state, id);
+      const second = tapConcourse(first.state, id);
+      expect(first.say).not.toBe(second.say);
+      expect(first.completedErrand).toBe(false);
+      state = second.state;
+    }
+
+    // Locker toggles open on odd taps and locks on even taps; persistent props remain active.
+    const opened = tapConcourse(state, 'locker').state;
+    expect(concourseProps(opened)).toMatchObject({
+      gateOpen: true,
+      passPrinted: true,
+      lockerOpen: true,
+      mapLit: true,
+      bottleDispensed: true,
+      rackTurns: 2,
+      coffeeServed: true,
+    });
+  });
+
+  it('runs Claire traveler mini-quest across map, locker, vending and cafe_cart', () => {
+    let state = INITIAL_CONCOURSE;
+    expect(expectedConcourseTarget(state)).toBeNull();
+
+    const start = tapConcourse(state, 'traveler');
+    expect(start.say).toBe('station_claire_start');
+    expect(start.claireSpoke).toBe(true);
+    state = start.state;
+
+    // Tapping Claire mid-errand repeats the current request; tapping an unrelated amenity still works freely.
+    expect(tapConcourse(state, 'traveler').say).toBe('station_claire_start');
+    const detour = tapConcourse(state, 'newsstand');
+    expect(detour.say).toBe('station_use_newsstand');
+    expect(expectedConcourseTarget(detour.state)).toBe('map');
+    state = detour.state;
+
+    const said = CONCOURSE_STEPS.map(({ target }, i) => {
+      expect(expectedConcourseTarget(state)).toBe(target);
+      const res = tapConcourse(state, target);
+      expect(res.completedErrand).toBe(i === CONCOURSE_STEPS.length - 1);
+      state = res.state;
+      return res.say;
+    });
+
+    expect(said).toEqual([
+      'station_claire_locker',
+      'station_claire_vending',
+      'station_claire_cafe',
+      'station_claire_done',
+    ]);
+    expect(expectedConcourseTarget(state)).toBeNull();
+    expect(tapConcourse(state, 'traveler').say).toBe('station_claire_done');
   });
 });

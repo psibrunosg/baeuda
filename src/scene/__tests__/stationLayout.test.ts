@@ -17,6 +17,7 @@ import { CLOCK_TIME, STATION_BOARDS, STATION_GEOMETRY } from '../maps/stationPro
 import {
   STATION_AIRPORT_DOOR,
   STATION_AIRPORT_RETURN,
+  STATION_CONCOURSE_TARGETS,
   STATION_EXIT,
   STATION_OBSTACLES,
   STATION_TARGETS,
@@ -521,6 +522,99 @@ describe('station airport portal', () => {
     );
     for (const [id, spot] of spots) {
       expect(overlapOnScreen(screenCorners(camera, width, height, ringBox), screenCorners(camera, width, height, hitBox(spot))), id).toBe(false);
+    }
+  });
+});
+
+describe('station concourse amenities', () => {
+  const concourseSpots: ReadonlyArray<readonly [string, StationSpot]> = Object.entries(STATION_CONCOURSE_TARGETS);
+  const allSpots: ReadonlyArray<readonly [string, StationSpot]> = [...spots, ...concourseSpots];
+
+  it('fits every new interactive prop inside its hit box', () => {
+    const c = STATION_CONCOURSE_TARGETS;
+    fitsHitBox(c.turnstile, propBox('turnstile', c.turnstile), 'turnstile');
+    fitsHitBox(c.kiosk, propBox('kiosk', c.kiosk), 'kiosk');
+    fitsHitBox(c.locker, propBox('locker', c.locker), 'locker');
+    fitsHitBox(c.trolley, propBox('trolley', c.trolley), 'trolley');
+    fitsHitBox(c.map, propBox('railMap', c.map), 'railMap');
+    fitsHitBox(c.vending, propBox('vending', c.vending), 'vending');
+    fitsHitBox(c.newsstand, propBox('newsstand', c.newsstand), 'newsstand');
+    fitsHitBox(c.cafe_cart, propBox('cafeCart', c.cafe_cart), 'cafeCart');
+    fitsHitBox(c.cafe_cart, propBox('cafeCup', c.cafe_cart), 'cafeCup');
+  });
+
+  it('keeps every concourse stand walkable from spawn, airport return, and each other without hitting portals', () => {
+    const spawn = [config.defaultSpawn.x, config.defaultSpawn.z] as const;
+    const ret = [STATION_AIRPORT_RETURN.x, STATION_AIRPORT_RETURN.z] as const;
+    const places = [
+      ...concourseSpots.map(([id, s]) => [id, s.stand] as const),
+      ['spawn', spawn] as const,
+      ['airport_return', ret] as const,
+    ];
+    for (const [id, [x, z]] of concourseSpots.map(([k, s]) => [k, s.stand] as const)) {
+      for (const o of STATION_OBSTACLES) expect(inside(x, z, o), id).toBe(false);
+    }
+    for (const [fromId, a] of places) {
+      for (const [toId, b] of concourseSpots.map(([k, s]) => [k, s.stand] as const)) {
+        const { end, path } = walk(a, b);
+        expect(Math.hypot(end[0] - b[0], end[1] - b[1]), `${fromId} -> ${toId}`).toBeLessThan(0.1);
+        for (const [x, z] of path) {
+          expect(Math.hypot(x - STATION_EXIT.position[0], z - STATION_EXIT.position[2])).toBeGreaterThan(STATION_EXIT.proximityRadius);
+          expect(Math.hypot(x - STATION_AIRPORT_DOOR.position[0], z - STATION_AIRPORT_DOOR.position[2])).toBeGreaterThan(
+            STATION_AIRPORT_DOOR.proximityRadius,
+          );
+        }
+      }
+    }
+  });
+
+  it.each([
+    [375, 812, 200, 190],
+    [1366, 768, 100, 130],
+  ])('keeps all 19 targets framed, unobstructed and non-overlapping on screen at %ix%i', (width, height, top, bottom) => {
+    const material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+    const scenery = new THREE.Mesh(merge(STATION_GEOMETRY.scenery()), material);
+    const arch = new THREE.Mesh(merge(STATION_GEOMETRY.arch()), material);
+    arch.position.set(0, 0, -6.2);
+    arch.updateMatrixWorld();
+
+    for (const [id, spot] of concourseSpots) {
+      const camera = cameraAt(spot.stand[0], spot.stand[1], width, height);
+      const rect = screenRect(camera, width, height, hitBox(spot));
+      expect(rect.x0, id).toBeGreaterThan(0);
+      expect(rect.x1, id).toBeLessThan(width);
+      expect(rect.y0, id).toBeGreaterThan(top);
+      expect(rect.y1, id).toBeLessThan(height - bottom);
+      expect(rect.x1 - rect.x0, id).toBeGreaterThanOrEqual(44);
+      expect(rect.y1 - rect.y0, id).toBeGreaterThanOrEqual(30);
+
+      const { at, hit } = spot;
+      expect(toScreen(camera, width, height, new THREE.Vector3(at[0], at[1] + hit[1] + 0.4, at[2])).y, id).toBeGreaterThan(top);
+
+      const box = hitBox(spot);
+      const centre = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      for (const dx of [-0.4, 0, 0.4]) {
+        for (const dy of [-0.4, 0, 0.4]) {
+          const point = centre.clone().add(new THREE.Vector3(dx * size.x, dy * size.y, size.z / 2));
+          const ray = new THREE.Raycaster(camera.position, point.clone().sub(camera.position).normalize(), 0, camera.position.distanceTo(point));
+          expect(ray.intersectObjects([scenery, arch]), `${id} at ${dx},${dy}`).toHaveLength(0);
+        }
+      }
+    }
+
+    const viewpoints = [[config.defaultSpawn.x, config.defaultSpawn.z], ...allSpots.map(([, s]) => s.stand)];
+    for (const [cx, cz] of viewpoints) {
+      const camera = cameraAt(cx, cz, width, height);
+      const rects = allSpots.map(([id, s]) => [id, screenRect(camera, width, height, hitBox(s)), screenCorners(camera, width, height, hitBox(s))] as const);
+      for (const [i, [a, ra, ca]] of rects.entries()) {
+        for (const [b, rb, cb] of rects.slice(i + 1)) {
+          if (a.startsWith('train') && b.startsWith('train')) continue;
+          const seen = (r: typeof ra) => r.x0 > 0 && r.x1 < width && r.y1 > 0 && r.y0 < height;
+          if (!seen(ra) || !seen(rb)) continue;
+          expect(overlapOnScreen(ca, cb), `${a}/${b} from ${cx},${cz}`).toBe(false);
+        }
+      }
     }
   });
 });
