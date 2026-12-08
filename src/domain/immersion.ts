@@ -59,6 +59,7 @@ export type GuidanceContext =
   | 'mountain_task'
   | 'eco_park_task'
   | 'campsite_task'
+  | 'sports_park_task'
   | 'wildlife_task'
   | 'orchard_task'
   | 'rainforest_task'
@@ -704,6 +705,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'guide', highlight: true },
       { text: ' asks for · tap the guide to listen again' },
+    ],
+  },
+  sports_park_task: {
+    onboarding: [{ text: 'Faça o que o treinador pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Faça o que o ' },
+      { text: 'coach', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Do what the ' },
+      { text: 'coach', highlight: true },
+      { text: ' asks · tap the coach to listen again' },
     ],
   },
   wildlife_task: {

@@ -64,6 +64,7 @@ VOICES = [
     (r"office_(?!word_)", "bf_isabella"),
     (r"festival_(ask_lantern|musician_soon)", "bm_lewis"),
     (r"festival_(?!word_)", "af_nova"),
+    (r"sports_(?!word_)", "bm_daniel"),
     (r"cinema_(?!word_)", "bm_lewis"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),

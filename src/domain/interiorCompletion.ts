@@ -117,6 +117,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['tent', 'sleeping_bag', 'flashlight', 'campfire', 'lake'],
     heard: ['forest', 'star', 'last_night'],
   },
+  sports_done: {
+    activityId: 'map_sports_park',
+    concepts: ['run', 'jump', 'kick', 'throw', 'strong', 'tired', 'score'],
+    heard: ['practice', 'win', 'team'],
+  },
   wild_done: {
     activityId: 'map_wildlife_park',
     concepts: ['giraffe', 'elephant', 'zebra', 'flamingo', 'turtle'],
