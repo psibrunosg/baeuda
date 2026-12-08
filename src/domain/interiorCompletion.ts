@@ -170,6 +170,11 @@ export const INTERIOR_TASKS: Partial<
     concepts: [],
     heard: ['meeting', 'deadline', 'schedule', 'idea', 'experience', 'teamwork', 'presentation', 'agree'],
   },
+  restaurant_done: {
+    activityId: 'restaurant',
+    concepts: ['reservation', 'menu', 'starter', 'main_course', 'dessert', 'bill', 'tip'],
+    heard: ['allergic', 'delicious', 'would_you_like'],
+  },
 };
 
 /**

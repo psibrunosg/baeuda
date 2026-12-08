@@ -60,6 +60,7 @@ VOICES = [
     (r"civic_(?!word_)", "bm_george"),
     (r"lake_(invite|done|max_)", "am_michael"),
     (r"lake_(?!word_)", "af_river"),
+    (r"restaurant_(?!word_)", "am_adam"),
     (r"office_(?!word_)", "bf_isabella"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
