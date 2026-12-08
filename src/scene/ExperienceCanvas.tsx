@@ -73,6 +73,7 @@ const InteriorCityServices = lazy(() => import('./maps/InteriorCityServices'));
 const InteriorCivicStation = lazy(() => import('./maps/InteriorCivicStation'));
 const WellnessGardenMap = lazy(() => import('./maps/WellnessGardenMap'));
 const LakesideParkMap = lazy(() => import('./maps/LakesideParkMap'));
+const FestivalBiomeMap = lazy(() => import('./maps/FestivalBiomeMap'));
 const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
@@ -408,8 +409,8 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
   const isExteriorMap = isMap && mapConfig.kind === 'exterior';
   const isInteriorMap = isMap && mapConfig.kind === 'interior';
   const isOutdoor = isExteriorMap || isMarket || isPlaza;
-  // the cavern is underground and the campsite story happens at night: both borrow the night lights
-  const isNightOutdoor = (isOutdoor && props.timeOfDay === 'night') || (isMap && (currentMapId === 'cavern' || currentMapId === 'campsite'));
+  // the cavern is underground and the campsite and festival stories happen at night: they borrow the night lights
+  const isNightOutdoor = (isOutdoor && props.timeOfDay === 'night') || (isMap && (currentMapId === 'cavern' || currentMapId === 'campsite' || currentMapId === 'festival'));
   const isRainyOutdoor = isOutdoor && props.weather === 'rainy';
 
   const effectiveAnchor: CameraAnchorId = isMap
@@ -1022,6 +1023,20 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'lakeside_park' && (
         <Suspense fallback={null}>
           <LakesideParkMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'festival' && (
+        <Suspense fallback={null}>
+          <FestivalBiomeMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}

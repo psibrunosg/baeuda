@@ -35,6 +35,8 @@ import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
 import { WellnessTownGate } from './wellnessProps';
 import { LAKE_TOWN_DOOR } from './lakesideLayout';
 import { LakesideTownGate } from './lakesideProps';
+import { FESTIVAL_TOWN_DOOR } from './festivalLayout';
+import { FestivalTownGate } from './festivalProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
 import { BARBER_TOWN_DOOR } from './barberLayout';
 import { BOOKSHOP_TOWN_DOOR } from './bookshopLayout';
@@ -1179,6 +1181,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('lakeside_park')}
+        />
+      )}
+      {/* North park, between the clinic and the fountain plaza: the festival grounds */}
+      <FestivalTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...FESTIVAL_TOWN_DOOR}
+          color="#f472b6"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('festival')}
         />
       )}
       {/* South promenade, west of the pier: the rainforest canopy walk */}

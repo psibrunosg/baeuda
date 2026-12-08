@@ -26,6 +26,7 @@ import { CITY_SERVICES_AUDIO_LINES } from './speech/cityServices';
 import { CIVIC_AUDIO_LINES } from './speech/civicStation';
 import { WELLNESS_AUDIO_LINES } from './speech/wellness';
 import { LAKE_AUDIO_LINES } from './speech/lakeside';
+import { FESTIVAL_AUDIO_LINES } from './speech/festival';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1224,6 +1225,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CIVIC_AUDIO_LINES,
   ...WELLNESS_AUDIO_LINES,
   ...LAKE_AUDIO_LINES,
+  ...FESTIVAL_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1416,6 +1418,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   weekend: 'lake_word_weekend',
   life_jacket: 'lake_word_life_jacket',
   join: 'lake_word_join',
+  concert: 'festival_word_concert',
+  stage: 'festival_word_stage',
+  lantern: 'festival_word_lantern',
+  celebrate: 'festival_word_celebrate',
+  tonight: 'festival_word_tonight',
+  yesterday: 'festival_word_yesterday',
   lost: 'civic_word_lost',
   turn_left: 'civic_word_turn_left',
   turn_right: 'civic_word_turn_right',
