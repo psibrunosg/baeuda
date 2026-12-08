@@ -77,6 +77,7 @@ export type GuidanceContext =
   | 'cavern_task'
   | 'observatory_task'
   | 'restaurant_task'
+  | 'cinema_task'
   | 'home_task'
   | 'constellation';
 
@@ -618,6 +619,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'waiter', highlight: true },
       { text: ' offers · tap him to listen again' },
+    ],
+  },
+  cinema_task: {
+    onboarding: [{ text: 'Toque no que o lanterninha pedir · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'usher', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what the ' },
+      { text: 'usher', highlight: true },
+      { text: ' asks for · tap him to listen again' },
     ],
   },
   hotel_task: {
