@@ -407,40 +407,43 @@ export function SportsGround({ onGroundClick }: { onGroundClick: (e: ThreeEvent<
 
 // ------------------------------------------------------------------ the gate in town
 
-/** Fits the 1.0 x 1.1 footprint of SPORTS_TOWN_OBSTACLES, front on +z, origin at its centre. */
+/** Fits the 0.9 x 0.9 footprint of SPORTS_TOWN_OBSTACLES, built front on +z, origin at its centre. */
 const townGateParts = () => [
-  // a little arena: teal walls, a white band and a flat roof
-  paint(box(0.96, 0.72, 1.0), '#0f766e', { at: [0, 0.36, -0.03] }),
-  paint(box(0.98, 0.08, 1.02), WHITE, { at: [0, 0.76, -0.03] }),
-  paint(box(0.9, 0.06, 0.94), '#334155', { at: [0, 0.83, -0.05] }),
-  // the open gate and its two posts
-  paint(box(0.4, 0.5, 0.02), '#022c22', { at: [0, 0.25, 0.475], shade: 0 }),
-  ...[-0.24, 0.24].map((x) => paint(box(0.06, 0.56, 0.06), WHITE, { at: [x, 0.28, 0.48] })),
-  // a big football on the roof
-  ...soccerBallParts().map((g) => g.scale(1.6, 1.6, 1.6).translate(0, 1.04, -0.05)),
-  // two floodlights at the back corners
-  ...[-0.42, 0.42].flatMap((x) => [
-    paint(cyl(0.025, 0.03, 0.75, 8), STEEL, { at: [x, 1.2, -0.46] }),
-    paint(aim(box(0.16, 0.1, 0.05), 0.4, 0, [x, 1.6, -0.44]), DARK),
+  // the arch: two posts, a beam for the sign and a little football on top
+  ...[-0.38, 0.38].flatMap((x) => [
+    paint(box(0.14, 0.06, 0.14), '#334155', { at: [x, 0.03, 0.3] }),
+    paint(box(0.08, 1.1, 0.08), WHITE, { at: [x, 0.58, 0.3] }),
   ]),
+  paint(box(0.86, 0.22, 0.06), '#0f766e', { at: [0, 1.02, 0.3] }),
+  ...soccerBallParts().map((g) => g.scale(1.2, 1.2, 1.2).translate(0, 1.27, 0.3)),
+  // a stretch of green mesh fence round the back, posts and two rails
+  ...([
+    [[-0.42, 0.3], [-0.42, -0.42]],
+    [[-0.42, -0.42], [0.42, -0.42]],
+    [[0.42, -0.42], [0.42, 0.3]],
+  ] as const).flatMap(([[x0, z0], [x1, z1]]) => [
+    rod([x0, 0, z0], [x0, 0.55, z0], 0.018, '#166534'),
+    rod([x1, 0, z1], [x1, 0.55, z1], 0.018, '#166534'),
+    ...[0.2, 0.52].map((y) => rod([x0, y, z0], [x1, y, z1], 0.01, '#166534')),
+    ...[0.25, 0.5, 0.75].map((t) => rod([x0 + (x1 - x0) * t, 0.03, z0 + (z1 - z0) * t], [x0 + (x1 - x0) * t, 0.52, z0 + (z1 - z0) * t], 0.006, '#4ade80')),
+  ]),
+  // a cone and a basketball inside the fence
+  paint(cyl(0.015, 0.08, 0.24, 12), ORANGE, { at: [-0.2, 0.12, -0.2] }),
+  ...basketballParts().map((g) => g.translate(0.2, 0.1, -0.15)),
 ];
 
-const townLampParts = () =>
-  [-0.42, 0.42].map((x) => paint(aim(box(0.13, 0.07, 0.02).translate(0, 0, 0.03), 0.4, 0, [x, 1.6, -0.44]), '#fef9c3', { shade: 0 }));
-
-/** Sports Arena gate east of the supermarket; `position` is the centre of the footprint. */
+/** Sports Arena gate on the sand south of the east-centre street; `position` is the centre of the footprint. */
 export function SportsParkTownGate({ position }: { position: [number, number, number] }) {
-  const sign = signTexture('sports:town', 512, 100, (c) => {
+  const sign = signTexture('sports:town', 512, 128, (c) => {
     c.fillStyle = '#0f766e';
-    c.fillRect(0, 0, 512, 100);
-    write(c, 'SPORTS', 256, 54, 64, '#fef9c3');
+    c.fillRect(0, 0, 512, 128);
+    write(c, 'SPORTS', 256, 68, 78, '#fef9c3');
   });
+  // built facing +z, turned to face the street to the north
   return (
-    <group position={position}>
+    <group position={position} rotation={[0, Math.PI, 0]}>
       <mesh geometry={once('sports:townGate', () => merge(townGateParts()))} material={toyMaterial()} castShadow receiveShadow />
-      <mesh geometry={once('sports:townLamps', () => merge(townLampParts()))} material={toyMaterial('glow')} />
-      <mesh geometry={once('sports:townStep', () => paint(box(0.42, 0.012, 0.36), '#cbd5e1', { at: [0, 0.006, 0.75], shade: 0 }))} material={toyMaterial()} receiveShadow />
-      <Sign texture={sign} size={[0.86, 0.17]} fallback="#0f766e" position={[0, 0.62, 0.471]} />
+      <Sign texture={sign} size={[0.8, 0.2]} fallback="#0f766e" position={[0, 1.02, 0.331]} />
     </group>
   );
 }

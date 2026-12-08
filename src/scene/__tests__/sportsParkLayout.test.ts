@@ -13,8 +13,8 @@ import {
   type SportsSpot,
 } from '../sportsParkLayout';
 import { SPORTS_GEOMETRY } from '../sportsProps';
-import { SUPERMARKET_TOWN_DOOR } from '../supermarketLayout';
-import { HALL_TOWN_DOOR } from '../townHallLayout';
+import { LAKE_TOWN_DOOR } from '../lakesideLayout';
+import { STATION_TOWN_DOOR } from '../stationLayout';
 import { merge } from '../toyKit';
 import { isWaterBlocked, TOWN_OBSTACLES } from '../townObstacles';
 import { ACTIVE_WORLD_MAPS, resolveObstacleCollision, WORLD_MAP_REGISTRY, type Aabb } from '../worldNavigation';
@@ -182,18 +182,23 @@ describe('sports park gate in the town', () => {
   const back: Pt = [SPORTS_TOWN_RETURN.x, SPORTS_TOWN_RETURN.z];
   const start: Pt = [town.defaultSpawn.x, town.defaultSpawn.z];
   const at2 = (p: readonly [number, number, number]): Pt => [p[0], p[2]];
-  const others = [SUPERMARKET_TOWN_DOOR, HALL_TOWN_DOOR];
-  // Avenue, up the riverside street, round the head of the river, east along the lane north of
-  // the Tech shop, then north to the return in front of the gate.
-  const way: Pt[] = [start, [8.3, start[1]], [8.3, -9.3], [12.7, -9.3], [12.7, -5.9], [back[0], -5.9], back];
+  const others = [LAKE_TOWN_DOOR, STATION_TOWN_DOOR];
+  // East along the avenue, down the east-centre street to its south end, then onto the sand.
+  const way: Pt[] = [start, [8.3, start[1]], [8.3, back[1]], back];
 
-  it('keeps its lot inside the town and off the other buildings', () => {
+  it('keeps its lot inside the town, off the water and 0.6 m from the other obstacles', () => {
     const [lot] = SPORTS_TOWN_OBSTACLES;
     expect(TOWN_OBSTACLES).toContain(lot);
+    expect(lot!.minX).toBeGreaterThanOrEqual(town.bounds.minX);
+    expect(lot!.maxX).toBeLessThanOrEqual(town.bounds.maxX);
+    expect(lot!.maxZ).toBeLessThanOrEqual(town.bounds.maxZ);
+    for (let x = lot!.minX; x <= lot!.maxX + 1e-9; x += 0.05) {
+      for (let z = lot!.minZ; z <= lot!.maxZ + 1e-9; z += 0.05) expect(isWaterBlocked(x, z), `${x} ${z}`).toBe(false);
+    }
     for (const o of TOWN_OBSTACLES) {
       if (o === lot) continue;
-      const apart = lot!.maxX < o.minX || o.maxX < lot!.minX || lot!.maxZ < o.minZ || o.maxZ < lot!.minZ;
-      expect(apart, JSON.stringify(o)).toBe(true);
+      const gap = Math.hypot(Math.max(o.minX - lot!.maxX, 0, lot!.minX - o.maxX), Math.max(o.minZ - lot!.maxZ, 0, lot!.minZ - o.maxZ));
+      expect(gap, JSON.stringify(o)).toBeGreaterThanOrEqual(0.6);
     }
   });
 

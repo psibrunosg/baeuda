@@ -52,15 +52,16 @@ export const SPORTS_EXIT = {
   proximityRadius: 0.42,
 };
 
-/** East of the supermarket, south of the town hall; front on +z. */
-export const SPORTS_TOWN_BUILDING: [number, number] = [17.35, -8.2];
-export const SPORTS_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(SPORTS_TOWN_BUILDING[0], SPORTS_TOWN_BUILDING[1], 0.5, 0.55)];
+/** On the sand at the south end of the east-centre street, between it and the river; front on -z. */
+export const SPORTS_TOWN_BUILDING: [number, number] = [8.85, 11.45];
+export const SPORTS_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(SPORTS_TOWN_BUILDING[0], SPORTS_TOWN_BUILDING[1], 0.45, 0.45)];
 
+/** North of the gate, towards the street. */
 export const SPORTS_TOWN_DOOR = {
-  position: [17.35, 0.04, -7.25] as [number, number, number],
+  position: [8.85, 0.04, 10.6] as [number, number, number],
   radius: 0.26,
   proximityRadius: 0.26,
 };
 
-/** South of the door, out of its reach. */
-export const SPORTS_TOWN_RETURN: AvatarPose = { x: 17.35, y: 0.06, z: -6.85, yaw: 0 };
+/** North of the door, out of its reach. */
+export const SPORTS_TOWN_RETURN: AvatarPose = { x: 8.85, y: 0.06, z: 10.2, yaw: 0 };
