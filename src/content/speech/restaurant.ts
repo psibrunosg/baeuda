@@ -14,6 +14,7 @@ export type RestaurantSpeechKey =
   | 'restaurant_ask_bill'
   | 'restaurant_ask_tip'
   | 'restaurant_done'
+  | 'restaurant_voucher'
   | 'restaurant_that_book'
   | 'restaurant_that_table'
   | 'restaurant_that_menu'
@@ -60,17 +61,18 @@ const line = (key: RestaurantSpeechKey, phrase: string, ms: number): SpeechLine 
 });
 
 export const RESTAURANT_AUDIO_LINES: Record<RestaurantSpeechKey, SpeechLine> = {
-  restaurant_welcome: line('restaurant_welcome', 'Good evening! Welcome to the Cozy Bistro. I am Marco. Come and say hello.', 4600),
-  restaurant_ask_book: line('restaurant_ask_book', 'Do you have a reservation? Show me your name in the book, please.', 4200),
+  restaurant_welcome: line('restaurant_welcome', "Good evening! Welcome to the Cozy Bistro. I'm Marco. Come and say hello.", 4600),
+  restaurant_ask_book: line('restaurant_ask_book', 'Do you have a reservation? What name is it under? Find it in the book.', 4200),
   restaurant_ask_table: line('restaurant_ask_table', 'Yes, here is your reservation. Your table is by the window. Sit at the table.', 4800),
   restaurant_ask_menu: line('restaurant_ask_menu', 'Would you like to see the menu? Open the menu.', 3300),
   restaurant_ask_starter: line('restaurant_ask_starter', 'Would you like a starter? The tomato soup is very good. Take the starter.', 4600),
   restaurant_ask_main: line('restaurant_ask_main', 'And for the main course? Would you like the pasta? Take the main course.', 4600),
-  restaurant_ask_nuts: line('restaurant_ask_nuts', 'Was it delicious? Before dessert: are you allergic to anything? Show me the nuts.', 5000),
+  restaurant_ask_nuts: line('restaurant_ask_nuts', 'Was it delicious? Before dessert: are you allergic to anything? Point to the nuts if you are.', 5000),
   restaurant_ask_dessert: line('restaurant_ask_dessert', 'You are allergic to nuts, no problem. Would you like the strawberry dessert? It has no nuts.', 5600),
   restaurant_ask_bill: line('restaurant_ask_bill', 'Would you like the bill? It is on the brass tray.', 3400),
   restaurant_ask_tip: line('restaurant_ask_tip', 'Would you like to leave a tip? Put a coin in the tip jar.', 3800),
   restaurant_done: line('restaurant_done', 'Thank you! Here is a dinner voucher for your next visit. Good night!', 4400),
+  restaurant_voucher: line('restaurant_voucher', 'A dinner voucher.', 1600),
   restaurant_that_book: line('restaurant_that_book', 'That is the reservation book.', 2400),
   restaurant_that_table: line('restaurant_that_table', 'That is your table.', 2000),
   restaurant_that_menu: line('restaurant_that_menu', 'That is the menu.', 2000),
