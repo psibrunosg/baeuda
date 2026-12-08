@@ -27,6 +27,8 @@ import { NEWS_TOWN_DOOR } from './newsStudioLayout';
 import { NewsStudioGate } from './NewsStudioGate';
 import { CITY_SERVICES_TOWN_BUILDING, CITY_SERVICES_TOWN_DOOR } from './cityServicesLayout';
 import { CityServicesTownGate } from './CityServicesFacade';
+import { CIVIC_TOWN_BUILDING, CIVIC_TOWN_DOOR } from './civicStationLayout';
+import { CivicStationTownGate } from './CivicStationFacade';
 import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
 import { WellnessTownGate } from './wellnessProps';
 import { LAKE_TOWN_DOOR } from './lakesideLayout';
@@ -1119,6 +1121,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('city_services')}
+        />
+      )}
+      {/* North row, east of the top of West Street: the community fire & police station */}
+      <CivicStationTownGate position={[CIVIC_TOWN_BUILDING[0], 0.06, CIVIC_TOWN_BUILDING[1]]} isNight={timeOfDay === 'night'} />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...CIVIC_TOWN_DOOR}
+          color="#ef4444"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('civic_station')}
         />
       )}
       {/* South promenade, below the end of West Street: the wellness garden */}

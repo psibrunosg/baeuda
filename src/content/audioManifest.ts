@@ -22,6 +22,7 @@ import { DESERT_AUDIO_LINES } from './speech/desert';
 import { HALL_AUDIO_LINES } from './speech/townHall';
 import { NEWS_AUDIO_LINES } from './speech/news';
 import { CITY_SERVICES_AUDIO_LINES } from './speech/cityServices';
+import { CIVIC_AUDIO_LINES } from './speech/civicStation';
 import { WELLNESS_AUDIO_LINES } from './speech/wellness';
 import { LAKE_AUDIO_LINES } from './speech/lakeside';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
@@ -1217,6 +1218,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...HALL_AUDIO_LINES,
   ...NEWS_AUDIO_LINES,
   ...CITY_SERVICES_AUDIO_LINES,
+  ...CIVIC_AUDIO_LINES,
   ...WELLNESS_AUDIO_LINES,
   ...LAKE_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
@@ -1410,6 +1412,13 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   weekend: 'lake_word_weekend',
   life_jacket: 'lake_word_life_jacket',
   join: 'lake_word_join',
+  lost: 'civic_word_lost',
+  turn_left: 'civic_word_turn_left',
+  turn_right: 'civic_word_turn_right',
+  straight_ahead: 'civic_word_straight_ahead',
+  corner: 'civic_word_corner',
+  help: 'civic_word_help',
+  address: 'civic_word_address',
   fever: 'hospital_word_fever',
   head: 'hospital_word_head',
   cough: 'hospital_word_cough',
