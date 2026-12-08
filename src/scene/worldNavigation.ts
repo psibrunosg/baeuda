@@ -113,6 +113,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'wellness_garden',
   'lakeside_park',
   'restaurant',
+  'festival',
   'cinema',
 ];
 
@@ -677,5 +678,6 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     cameraTargetOffset: [0, 0.35, -0.35],
     shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
     contactShadowScale: 26,
+    portraitPullback: 0.7,
   },
 };

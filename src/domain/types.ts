@@ -35,6 +35,7 @@ import type { HotelSpeechKey } from '../content/speech/hotel';
 import type { CavernSpeechKey } from '../content/speech/cavern';
 import type { ObservatorySpeechKey } from '../content/speech/observatory';
 import type { RestaurantSpeechKey } from '../content/speech/restaurant';
+import type { FestivalSpeechKey } from '../content/speech/festival';
 import type { CinemaSpeechKey } from '../content/speech/cinema';
 export type ConceptId =
   | 'cup'
@@ -268,6 +269,12 @@ export type ConceptId =
   | 'experience'
   | 'teamwork'
   | 'presentation'
+  | 'concert'
+  | 'stage'
+  | 'lantern'
+  | 'celebrate'
+  | 'tonight'
+  | 'yesterday'
   | 'run'
   | 'jump'
   | 'kick'
@@ -803,6 +810,7 @@ export type SpeechKey =
   | FarmSpeechKey
   | ObservatorySpeechKey
   | RestaurantSpeechKey
+  | FestivalSpeechKey
   | CinemaSpeechKey;
 
 export type HomeSpeechKey =

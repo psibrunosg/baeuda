@@ -45,6 +45,7 @@ export const NO_PLANT_RECTS: ReadonlyArray<readonly [number, number, number, num
   [-3.0, -1.3, 9.8, 11.9], // rainforest gate and door
   [-6.6, -4.3, -12.6, -10.85], // fire & police station, its door and return
   [-12.5, -11.1, 2.5, 5.3], // restaurant door and forecourt
+  [-3.4, -1.8, -6.2, -4.95], // festival gate, door and return
   [8.3, 9.4, 10.0, 12.0], // sports park gate and door
   [8.4, 9.45, 4.0, 5.3], // cinema door and forecourt
 ];
