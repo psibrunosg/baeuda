@@ -34,6 +34,7 @@ import { HOTEL_AUDIO_LINES } from './speech/hotel';
 import { CAVERN_AUDIO_LINES } from './speech/cavern';
 import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
 import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
+import { CINEMA_AUDIO_LINES } from './speech/cinema';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1233,6 +1234,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CAVERN_AUDIO_LINES,
   ...OBSERVATORY_AUDIO_LINES,
   ...RESTAURANT_AUDIO_LINES,
+  ...CINEMA_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1519,4 +1521,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   team: 'sports_word_team',
   score: 'sports_word_score',
   practice: 'sports_word_practice',
+  movie: 'cinema_word_movie',
+  seat: 'cinema_word_seat',
+  row: 'cinema_word_row',
+  popcorn: 'cinema_word_popcorn',
+  funny: 'cinema_word_funny',
+  exciting: 'cinema_word_exciting',
+  boring: 'cinema_word_boring',
+  recommend: 'cinema_word_recommend',
 };

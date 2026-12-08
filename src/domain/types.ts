@@ -35,6 +35,7 @@ import type { HotelSpeechKey } from '../content/speech/hotel';
 import type { CavernSpeechKey } from '../content/speech/cavern';
 import type { ObservatorySpeechKey } from '../content/speech/observatory';
 import type { RestaurantSpeechKey } from '../content/speech/restaurant';
+import type { CinemaSpeechKey } from '../content/speech/cinema';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -314,7 +315,15 @@ export type ConceptId =
   | 'delicious'
   | 'bill'
   | 'tip'
-  | 'would_you_like';
+  | 'would_you_like'
+  | 'movie'
+  | 'seat'
+  | 'row'
+  | 'popcorn'
+  | 'funny'
+  | 'exciting'
+  | 'boring'
+  | 'recommend';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -465,7 +474,8 @@ export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_b
   | 'civic_station'
   | 'news_studio'
   | 'office_studio'
-  | 'restaurant';
+  | 'restaurant'
+  | 'cinema';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -792,7 +802,8 @@ export type SpeechKey =
   | HomeSpeechKey
   | FarmSpeechKey
   | ObservatorySpeechKey
-  | RestaurantSpeechKey;
+  | RestaurantSpeechKey
+  | CinemaSpeechKey;
 
 export type HomeSpeechKey =
   | 'home_sofa'

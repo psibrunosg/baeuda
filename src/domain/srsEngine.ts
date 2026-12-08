@@ -283,6 +283,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   team: { icon: '👥', label: 'Team', hint: 'A group that plays together' },
   score: { icon: '🥅', label: 'Score', hint: 'The points in a game' },
   practice: { icon: '🔁', label: 'Practice', hint: 'Do it again to get better' },
+  movie: { icon: '🎬', label: 'Movie', hint: 'A story you watch on a big screen' },
+  seat: { icon: '💺', label: 'Seat', hint: 'The place where you sit' },
+  row: { icon: '🔢', label: 'Row', hint: 'A line of seats, one next to the other' },
+  popcorn: { icon: '🍿', label: 'Popcorn', hint: 'A snack you eat at the movies' },
+  funny: { icon: '😂', label: 'Funny', hint: 'It makes you laugh' },
+  exciting: { icon: '🤩', label: 'Exciting', hint: 'It makes your heart beat fast' },
+  boring: { icon: '🥱', label: 'Boring', hint: 'Not interesting at all' },
+  recommend: { icon: '👍', label: 'Recommend', hint: 'You tell a friend it is good' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

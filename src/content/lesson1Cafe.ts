@@ -378,6 +378,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   experience: { id: 'experience', color: '#8b5cf6', position3D: [0.0, -13.4, 0.2], iconSymbol: '🧳' },
   teamwork: { id: 'teamwork', color: '#22c55e', position3D: [0.3, -13.4, 0.2], iconSymbol: '🧩' },
   presentation: { id: 'presentation', color: '#6366f1', position3D: [0.6, -13.4, 0.2], iconSymbol: '📊' },
+  // Baeuda Cinema & Theater (own bottom row)
+  movie: { id: 'movie', color: '#e11d48', position3D: [-1.2, -14.45, 0.2], iconSymbol: '🎬' },
+  seat: { id: 'seat', color: '#b91c1c', position3D: [-0.9, -14.45, 0.2], iconSymbol: '💺' },
+  row: { id: 'row', color: '#f59e0b', position3D: [-0.6, -14.45, 0.2], iconSymbol: '🔢' },
+  popcorn: { id: 'popcorn', color: '#fde68a', position3D: [-0.3, -14.45, 0.2], iconSymbol: '🍿' },
+  funny: { id: 'funny', color: '#facc15', position3D: [0.0, -14.45, 0.2], iconSymbol: '😂' },
+  exciting: { id: 'exciting', color: '#f97316', position3D: [0.3, -14.45, 0.2], iconSymbol: '🤩' },
+  boring: { id: 'boring', color: '#94a3b8', position3D: [0.6, -14.45, 0.2], iconSymbol: '🥱' },
+  recommend: { id: 'recommend', color: '#22c55e', position3D: [0.9, -14.45, 0.2], iconSymbol: '👍' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },

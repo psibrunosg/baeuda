@@ -15,6 +15,7 @@ import {
 import { SPORTS_GEOMETRY } from '../sportsProps';
 import { LAKE_TOWN_DOOR } from '../lakesideLayout';
 import { STATION_TOWN_DOOR } from '../stationLayout';
+import { CINEMA_TOWN_DOOR } from '../cinemaLayout';
 import { merge } from '../toyKit';
 import { isWaterBlocked, TOWN_OBSTACLES } from '../townObstacles';
 import { ACTIVE_WORLD_MAPS, resolveObstacleCollision, WORLD_MAP_REGISTRY, type Aabb } from '../worldNavigation';
@@ -182,9 +183,9 @@ describe('sports park gate in the town', () => {
   const back: Pt = [SPORTS_TOWN_RETURN.x, SPORTS_TOWN_RETURN.z];
   const start: Pt = [town.defaultSpawn.x, town.defaultSpawn.z];
   const at2 = (p: readonly [number, number, number]): Pt => [p[0], p[2]];
-  const others = [LAKE_TOWN_DOOR, STATION_TOWN_DOOR];
-  // East along the avenue, down the east-centre street to its south end, then onto the sand.
-  const way: Pt[] = [start, [8.3, start[1]], [8.3, back[1]], back];
+  const others = [LAKE_TOWN_DOOR, STATION_TOWN_DOOR, CINEMA_TOWN_DOOR];
+  // East along the avenue, down the middle of the east-centre street (clear of the cinema), then east onto the sand.
+  const way: Pt[] = [start, [7.4, start[1]], [7.4, back[1]], back];
 
   it('keeps its lot inside the town, off the water and 0.6 m from the other obstacles', () => {
     const [lot] = SPORTS_TOWN_OBSTACLES;

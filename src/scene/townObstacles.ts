@@ -5,6 +5,7 @@ import { OFFICE_TOWN_OBSTACLES } from './officeStudioLayout';
 import { HOTEL_TOWN_OBSTACLES } from './hotelLayout';
 import { OBSERVATORY_TOWN_OBSTACLES } from './observatoryLayout';
 import { RESTAURANT_TOWN_OBSTACLES } from './restaurantLayout';
+import { CINEMA_TOWN_OBSTACLES } from './cinemaLayout';
 import { HALL_TOWN_OBSTACLES } from './townHallLayout';
 import { STATION_TOWN_OBSTACLES } from './stationLayout';
 import { SUPERMARKET_TOWN_OBSTACLES } from './supermarketLayout';
@@ -55,6 +56,7 @@ export const TOWN_OBSTACLES: readonly Aabb[] = [
   ...CIVIC_TOWN_OBSTACLES,
   ...RESTAURANT_TOWN_OBSTACLES,
   ...SPORTS_TOWN_OBSTACLES,
+  ...CINEMA_TOWN_OBSTACLES,
   lotBox(-17.1, 9.9, 0.75, 1.8), // Car park bays (left and right of the aisle; see parkingLogic.ts)
   lotBox(-14.1, 9.9, 0.75, 1.8),
   // Z5: Street Furniture along South Promenade
