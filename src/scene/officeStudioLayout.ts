@@ -52,18 +52,18 @@ export const OFFICE_EXIT = {
 };
 
 /**
- * Studio building in the town, on the free ground between the hospital (lot x <= -3.05) and the park lake
- * (lot x >= 1.3), south of the trail arch (z <= -9.2) and north of the downtown sidewalk (z >= -4.9).
+ * Studio building in the town, on the strip of grass between the central square (x <= 0.03) and the dry oval
+ * lake (left edge x ~ 1.1), north of the shops' sidewalk (shops obstacle z <= -2.4, x in [-1.5, 1.5]).
  */
-export const OFFICE_TOWN_BUILDING: [number, number] = [-0.9, -8.2];
+export const OFFICE_TOWN_BUILDING: [number, number] = [0.55, -6.7];
 
-export const OFFICE_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(OFFICE_TOWN_BUILDING[0], OFFICE_TOWN_BUILDING[1], 0.85, 0.75)];
+export const OFFICE_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(OFFICE_TOWN_BUILDING[0], OFFICE_TOWN_BUILDING[1], 0.45, 0.5)];
 
 export const OFFICE_TOWN_DOOR = {
-  position: [-0.9, 0.04, -6.6] as [number, number, number],
+  position: [0.55, 0.04, -5.9] as [number, number, number],
   radius: 0.22,
   proximityRadius: 0.22,
 };
 
-/** South of the door, still north of the sidewalk, out of the door's reach. */
-export const OFFICE_TOWN_RETURN: AvatarPose = { x: -0.9, y: 0.06, z: -5.9, yaw: 0 };
+/** South of the door, still north of the shops, out of the door's reach. */
+export const OFFICE_TOWN_RETURN: AvatarPose = { x: 0.55, y: 0.06, z: -5.35, yaw: 0 };

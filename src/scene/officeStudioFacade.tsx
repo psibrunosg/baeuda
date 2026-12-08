@@ -8,22 +8,22 @@ const DARK = '#2a2420';
 const STEEL = '#4b5563';
 
 /**
- * Fits the half-box of OFFICE_TOWN_OBSTACLES (0.85 x 0.75), front on +z, origin at the centre of the footprint.
+ * Fits the half-box of OFFICE_TOWN_OBSTACLES (0.45 x 0.5), front on +z, origin at the centre of the footprint.
  * The glass door is centred, facing OFFICE_TOWN_DOOR.
  */
 export function officeStudioFacadeGeometry() {
   return once('officeStudioFacade', () => ({
     solid: merge([
-      paint(rbox(1.7, 0.12, 1.5, 0.03), '#cbd5e1', { at: [0, 0.06, 0], shade: 0.3 }),
-      paint(box(1.6, 1.5, 1.38), BRICK, { at: [0, 0.87, 0], shade: 0.2 }),
-      paint(box(1.7, 0.09, 1.48), DARK, { at: [0, 1.665, 0] }),
+      paint(rbox(0.9, 0.1, 1.0, 0.03), '#cbd5e1', { at: [0, 0.05, 0], shade: 0.3 }),
+      paint(box(0.84, 1.15, 0.92), BRICK, { at: [0, 0.675, 0], shade: 0.2 }),
+      paint(box(0.9, 0.07, 0.98), DARK, { at: [0, 1.285, 0] }),
       // steel frames of the door and the two loft windows
-      paint(rbox(0.5, 0.86, 0.04, 0.012), STEEL, { at: [0, 0.55, 0.69] }),
-      ...[-0.55, 0.55].map((x) => paint(box(0.42, 0.56, 0.04), STEEL, { at: [x, 0.78, 0.69] })),
+      paint(rbox(0.3, 0.6, 0.04, 0.012), STEEL, { at: [0, 0.4, 0.47] }),
+      ...[-0.28, 0.28].map((x) => paint(box(0.2, 0.34, 0.04), STEEL, { at: [x, 0.62, 0.47] })),
     ]),
     glow: merge([
-      paint(box(0.4, 0.74, 0.015), '#e6f6ff', { at: [0, 0.53, 0.715], shade: 0.2 }),
-      ...[-0.55, 0.55].map((x) => paint(box(0.34, 0.48, 0.015), '#e6f6ff', { at: [x, 0.78, 0.715], shade: 0.3 })),
+      paint(box(0.24, 0.52, 0.015), '#e6f6ff', { at: [0, 0.38, 0.495], shade: 0.2 }),
+      ...[-0.28, 0.28].map((x) => paint(box(0.16, 0.28, 0.015), '#e6f6ff', { at: [x, 0.62, 0.495], shade: 0.3 })),
     ]),
   }));
 }
@@ -40,7 +40,7 @@ export function OfficeStudioGate({ isNight }: { isNight: boolean }) {
     <group position={[OFFICE_TOWN_BUILDING[0], 0, OFFICE_TOWN_BUILDING[1]]}>
       <mesh geometry={solid} material={toyMaterial()} castShadow receiveShadow />
       <mesh geometry={glow} material={houseGlassMaterial(isNight)} />
-      <Sign texture={sign} size={[1.3, 0.25]} fallback={DARK} position={[0, 1.36, 0.705]} />
+      <Sign texture={sign} size={[0.8, 0.15]} fallback={DARK} position={[0, 1.0, 0.485]} />
     </group>
   );
 }
