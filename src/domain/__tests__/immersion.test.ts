@@ -53,6 +53,7 @@ const ALL_CONTEXTS: readonly GuidanceContext[] = [
   'news_task',
   'office_task',
   'city_services_task',
+  'civic_station_task',
   'wellness_task',
   'lakeside_task',
 ];

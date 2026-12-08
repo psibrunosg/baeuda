@@ -14,7 +14,7 @@ export function mulberry32(seed: number): () => number {
 // ---------------------------------------------------------------- flora
 
 /** Paved, wet or built-over rectangles of the Baeuda Town map (x0,x1,z0,z1). */
-const NO_PLANT_RECTS: ReadonlyArray<readonly [number, number, number, number]> = [
+export const NO_PLANT_RECTS: ReadonlyArray<readonly [number, number, number, number]> = [
   [-18.5, 18.5, -1.7, 0.7], // main avenue
   [-18.5, 18.5, 5.3, 7.7], // south avenue
   [-7.6, -5.6, -10.8, 9.8], // west street
@@ -43,6 +43,7 @@ const NO_PLANT_RECTS: ReadonlyArray<readonly [number, number, number, number]> =
   [-6.5, -4.0, 10.2, 11.9], // wellness garden gate and door
   [4.3, 7.0, 10.0, 12.2], // lakeside park gate, kayak stand and door
   [-3.0, -1.3, 9.8, 11.9], // rainforest gate and door
+  [-6.6, -4.3, -12.6, -10.85], // fire & police station, its door and return
 ];
 
 export function isPlantable(x: number, z: number, obstacles: readonly Aabb[]): boolean {

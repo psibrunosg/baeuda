@@ -108,6 +108,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'news_studio',
   'office_studio',
   'city_services',
+  'civic_station',
   'wellness_garden',
   'lakeside_park',
 ];
@@ -552,6 +553,20 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     contactShadowScale: 10,
     portraitPullback: 0.25,
     bgColor: '#12302c',
+  },
+  civic_station: {
+    id: 'civic_station',
+    icon: '🚒',
+    label: 'Fire & Police Station',
+    kind: 'interior',
+    defaultSpawn: { x: 0, y: 0.06, z: 1.7, yaw: Math.PI },
+    bounds: { minX: -3.1, maxX: 3.1, minZ: -1.9, maxZ: 3.8 },
+    cameraOffset: [0, 11.8, 6.7],
+    cameraTargetOffset: [0, 0.5, -1.6],
+    shadowFrustum: { left: -6, right: 6, top: 5.5, bottom: -5.5, far: 28 },
+    contactShadowScale: 10,
+    portraitPullback: 0.25,
+    bgColor: '#2a1414',
   },
   wellness_garden: {
     id: 'wellness_garden',

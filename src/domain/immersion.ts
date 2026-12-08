@@ -67,6 +67,7 @@ export type GuidanceContext =
   | 'news_task'
   | 'office_task'
   | 'city_services_task'
+  | 'civic_station_task'
   | 'wellness_task'
   | 'lakeside_task'
   | 'supermarket_task'
@@ -792,6 +793,22 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what the ' },
       { text: 'attendant', highlight: true },
       { text: ' asks for · tap the attendant to listen again' },
+    ],
+  },
+  civic_station_task: {
+    onboarding: [{ text: 'Toque no que o policial ou a bombeira pedir · toque neles para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'officer', highlight: true },
+      { text: ' ou a ' },
+      { text: 'firefighter', highlight: true },
+      { text: ' pedir · toque neles para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Help the ' },
+      { text: 'officer', highlight: true },
+      { text: ' and the firefighter · tap them to listen again' },
     ],
   },
   wellness_task: {

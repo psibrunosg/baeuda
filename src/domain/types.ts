@@ -24,6 +24,7 @@ import type { RainforestSpeechKey } from '../content/speech/rainforest';
 import type { NewsSpeechKey } from '../content/speech/news';
 import type { OfficeSpeechKey } from '../content/speech/office';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
+import type { CivicSpeechKey } from '../content/speech/civicStation';
 import type { WellnessSpeechKey } from '../content/speech/wellness';
 import type { LakeSpeechKey } from '../content/speech/lakeside';
 import type { SupermarketSpeechKey } from '../content/speech/supermarket';
@@ -282,6 +283,13 @@ export type ConceptId =
   | 'weekend'
   | 'life_jacket'
   | 'join'
+  | 'lost'
+  | 'turn_left'
+  | 'turn_right'
+  | 'straight_ahead'
+  | 'corner'
+  | 'help'
+  | 'address'
   | 'dry'
   | 'thirsty'
   | 'shade'
@@ -434,6 +442,7 @@ export type BiomeMapId =
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
   | 'city_services'
+  | 'civic_station'
   | 'news_studio'
   | 'office_studio';
 
@@ -747,6 +756,7 @@ export type SpeechKey =
   | NewsSpeechKey
   | OfficeSpeechKey
   | CityServicesSpeechKey
+  | CivicSpeechKey
   | WellnessSpeechKey
   | LakeSpeechKey
   | SupermarketSpeechKey
