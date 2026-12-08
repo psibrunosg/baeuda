@@ -67,6 +67,7 @@ const RainforestCanopyMap = lazy(() => import('./maps/RainforestCanopyMap'));
 const DesertOasisMap = lazy(() => import('./maps/DesertOasisMap'));
 const TownHallMap = lazy(() => import('./maps/TownHallMap'));
 const InteriorNewsStudio = lazy(() => import('./maps/InteriorNewsStudio'));
+const InteriorOfficeStudio = lazy(() => import('./maps/InteriorOfficeStudio'));
 const InteriorCityServices = lazy(() => import('./maps/InteriorCityServices'));
 const WellnessGardenMap = lazy(() => import('./maps/WellnessGardenMap'));
 const LakesideParkMap = lazy(() => import('./maps/LakesideParkMap'));
@@ -943,6 +944,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
             visible={isMap}
             weather={props.weather}
             completedLessonIds={props.completedLessonIds}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'office_studio' && (
+        <Suspense fallback={null}>
+          <InteriorOfficeStudio
+            visible={isMap}
             avatarStyle={props.avatarStyle}
             avatarPoseRef={avatarPoseRef}
             teleportRequest={props.teleportRequest}

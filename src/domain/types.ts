@@ -22,6 +22,7 @@ import type { DesertSpeechKey } from '../content/speech/desert';
 import type { HallSpeechKey } from '../content/speech/townHall';
 import type { RainforestSpeechKey } from '../content/speech/rainforest';
 import type { NewsSpeechKey } from '../content/speech/news';
+import type { OfficeSpeechKey } from '../content/speech/office';
 import type { CityServicesSpeechKey } from '../content/speech/cityServices'
 import type { WellnessSpeechKey } from '../content/speech/wellness';
 import type { LakeSpeechKey } from '../content/speech/lakeside';
@@ -256,6 +257,13 @@ export type ConceptId =
   | 'interview'
   | 'headline'
   | 'live'
+  | 'meeting'
+  | 'deadline'
+  | 'schedule'
+  | 'idea'
+  | 'experience'
+  | 'teamwork'
+  | 'presentation'
   | 'receipt'
   | 'refund'
   | 'rent'
@@ -426,7 +434,8 @@ export type BiomeMapId =
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
   | 'city_services'
-  | 'news_studio';
+  | 'news_studio'
+  | 'office_studio';
 
 export type WorldMapId = BiomeMapId | InteriorMapId;
 
@@ -736,6 +745,7 @@ export type SpeechKey =
   | HallSpeechKey
   | RainforestSpeechKey
   | NewsSpeechKey
+  | OfficeSpeechKey
   | CityServicesSpeechKey
   | WellnessSpeechKey
   | LakeSpeechKey
