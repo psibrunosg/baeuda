@@ -38,6 +38,7 @@ import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
 import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
 import { CINEMA_AUDIO_LINES } from './speech/cinema';
 import { HARBOR_AUDIO_LINES } from './speech/harbor';
+import { CASTLE_AUDIO_LINES } from './speech/castle';
 import { AMUSEMENT_AUDIO_LINES } from './speech/amusement';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
@@ -1242,6 +1243,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...RESTAURANT_AUDIO_LINES,
   ...CINEMA_AUDIO_LINES,
   ...HARBOR_AUDIO_LINES,
+  ...CASTLE_AUDIO_LINES,
   ...AMUSEMENT_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
@@ -1562,6 +1564,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   fish: 'harbor_word_fish',
   fresh: 'harbor_word_fresh',
   forecast: 'harbor_word_forecast',
+  castle: 'castle_word_castle',
+  tower: 'castle_word_tower',
+  king: 'castle_word_king',
+  queen: 'castle_word_queen',
+  century: 'castle_word_century',
+  used_to: 'castle_word_used_to',
   ferris_wheel: 'pier_word_ferris_wheel',
   carousel: 'pier_word_carousel',
   ride: 'pier_word_ride',
