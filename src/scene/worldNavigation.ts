@@ -115,6 +115,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'restaurant',
   'festival',
   'cinema',
+  'harbor',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -634,6 +635,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     kind: 'exterior',
     defaultSpawn: { x: -1.2, y: 0.06, z: 3.2, yaw: Math.PI },
     bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 7 },
+    cameraOffset: [0, 15.4, 12.6],
+    cameraTargetOffset: [0, 0.35, -3.0],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
+    portraitPullback: 0.7,
+  },
+  harbor: {
+    id: 'harbor',
+    icon: '⚓',
+    label: 'Baeuda Harbor & Marina',
+    kind: 'exterior',
+    defaultSpawn: { x: 0.2, y: 0.06, z: 3.7, yaw: Math.PI },
+    bounds: { minX: -4.6, maxX: 4.6, minZ: -3.2, maxZ: 5.2 },
     cameraOffset: [0, 15.4, 12.6],
     cameraTargetOffset: [0, 0.35, -3.0],
     shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },

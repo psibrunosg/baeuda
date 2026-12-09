@@ -701,6 +701,7 @@ export default function App() {
         festival_done: { id: 'paper_lantern', toast: '🎒 +1 🏮 Paper lantern in backpack!' },
         restaurant_done: { id: 'dinner_voucher', toast: '🎒 +1 🍽️ Dinner voucher in backpack!' },
         cinema_done: { id: 'movie_stub', toast: '🎒 +1 🎟️ Movie ticket stub in backpack!' },
+        harbor_done: { id: 'fresh_fish', toast: '🎒 +1 🐟 Fresh fish in backpack!' },
       };
       const pickup = itemMap[key];
       if (key.startsWith('world_') || pickup) {
@@ -1052,6 +1053,8 @@ export default function App() {
                   ? 'restaurant_task'
                 : activeView === 'map' && currentMapId === 'cinema'
                   ? 'cinema_task'
+                : activeView === 'map' && currentMapId === 'harbor'
+                  ? 'harbor_task'
                 : activeView === 'map' && currentMapId === 'airport'
                   ? 'airport_task'
                 : activeView === 'map' && currentMapId === 'mountain'
