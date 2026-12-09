@@ -39,6 +39,7 @@ import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
 import { CINEMA_AUDIO_LINES } from './speech/cinema';
 import { HARBOR_AUDIO_LINES } from './speech/harbor';
 import { AMUSEMENT_AUDIO_LINES } from './speech/amusement';
+import { NIGHT_MARKET_AUDIO_LINES } from './speech/nightMarket';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1243,6 +1244,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CINEMA_AUDIO_LINES,
   ...HARBOR_AUDIO_LINES,
   ...AMUSEMENT_AUDIO_LINES,
+  ...NIGHT_MARKET_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1570,4 +1572,11 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   ice_cream: 'pier_word_ice_cream',
   excited: 'pier_word_excited',
   scared: 'pier_word_scared',
+  taco: 'night_word_taco',
+  noodles: 'night_word_noodles',
+  waffle: 'night_word_waffle',
+  spicy: 'night_word_spicy',
+  mild: 'night_word_mild',
+  crunchy: 'night_word_crunchy',
+  take_away: 'night_word_take_away',
 };
