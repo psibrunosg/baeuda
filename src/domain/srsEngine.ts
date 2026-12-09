@@ -305,6 +305,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   exciting: { icon: '🤩', label: 'Exciting', hint: 'It makes your heart beat fast' },
   boring: { icon: '🥱', label: 'Boring', hint: 'Not interesting at all' },
   recommend: { icon: '👍', label: 'Recommend', hint: 'You tell a friend it is good' },
+  ferris_wheel: { icon: '🎡', label: 'Ferris wheel', hint: "A very high wheel with seats that goes round" },
+  carousel: { icon: '🎠', label: 'Carousel', hint: "A ride with horses that goes round and round" },
+  ride: { icon: '🎢', label: 'Ride', hint: "You sit and go: Let's ride!" },
+  spin: { icon: '🌀', label: 'Spin', hint: "To turn round and round" },
+  prize: { icon: '🧸', label: 'Prize', hint: "You win it in a game" },
+  ice_cream: { icon: '🍦', label: 'Ice cream', hint: "A cold, sweet treat in a cone" },
+  excited: { icon: '😄', label: 'Excited', hint: "You feel happy and cannot wait" },
+  scared: { icon: '😨', label: 'Scared', hint: "You feel afraid" },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;

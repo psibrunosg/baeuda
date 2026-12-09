@@ -37,6 +37,7 @@ import { CAVERN_AUDIO_LINES } from './speech/cavern';
 import { OBSERVATORY_AUDIO_LINES } from './speech/observatory';
 import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
 import { CINEMA_AUDIO_LINES } from './speech/cinema';
+import { AMUSEMENT_AUDIO_LINES } from './speech/amusement';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1239,6 +1240,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...OBSERVATORY_AUDIO_LINES,
   ...RESTAURANT_AUDIO_LINES,
   ...CINEMA_AUDIO_LINES,
+  ...AMUSEMENT_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1547,4 +1549,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   exciting: 'cinema_word_exciting',
   boring: 'cinema_word_boring',
   recommend: 'cinema_word_recommend',
+  ferris_wheel: 'pier_word_ferris_wheel',
+  carousel: 'pier_word_carousel',
+  ride: 'pier_word_ride',
+  spin: 'pier_word_spin',
+  prize: 'pier_word_prize',
+  ice_cream: 'pier_word_ice_cream',
+  excited: 'pier_word_excited',
+  scared: 'pier_word_scared',
 };

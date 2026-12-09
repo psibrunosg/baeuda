@@ -37,6 +37,8 @@ import { WELLNESS_TOWN_DOOR } from './wellnessLayout';
 import { WellnessTownGate } from './wellnessProps';
 import { LAKE_TOWN_DOOR } from './lakesideLayout';
 import { LakesideTownGate } from './lakesideProps';
+import { PIER_TOWN_DOOR } from './amusementLayout';
+import { PierTownGate } from './amusementProps';
 import { FESTIVAL_TOWN_DOOR } from './festivalLayout';
 import { FestivalTownGate } from './festivalProps';
 import { BAKERY_TOWN_DOOR } from './bakeryLayout';
@@ -1206,6 +1208,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('lakeside_park')}
+        />
+      )}
+      {/* South promenade, between the Post & Bank and the kayak park: the amusement pier */}
+      <PierTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...PIER_TOWN_DOOR}
+          color="#0ea5e9"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('amusement_park')}
         />
       )}
       {/* North park, between the clinic and the fountain plaza: the festival grounds */}

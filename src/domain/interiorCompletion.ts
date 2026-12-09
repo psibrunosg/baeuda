@@ -195,6 +195,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['reservation', 'menu', 'starter', 'main_course', 'dessert', 'bill', 'tip'],
     heard: ['allergic', 'delicious', 'would_you_like'],
   },
+  pier_done: {
+    activityId: 'map_amusement_park',
+    // the ticket, the wheel, the carousel, the cart and the feeling are found or chosen; the rest is only heard
+    concepts: ['ticket', 'ferris_wheel', 'carousel', 'ice_cream', 'excited'],
+    heard: ['ride', 'spin', 'prize', 'scared'],
+  },
   cinema_done: {
     activityId: 'cinema',
     concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn'],
