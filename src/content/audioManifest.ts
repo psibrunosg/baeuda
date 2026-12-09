@@ -28,6 +28,7 @@ import { CIVIC_AUDIO_LINES } from './speech/civicStation';
 import { WELLNESS_AUDIO_LINES } from './speech/wellness';
 import { LAKE_AUDIO_LINES } from './speech/lakeside';
 import { FESTIVAL_AUDIO_LINES } from './speech/festival';
+import { WINTER_AUDIO_LINES } from './speech/winterVillage';
 import { SUPERMARKET_AUDIO_LINES } from './speech/supermarket';
 import { HOSPITAL_AUDIO_LINES } from './speech/hospital';
 import { MUSEUM_AUDIO_LINES } from './speech/museum';
@@ -1229,6 +1230,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...WELLNESS_AUDIO_LINES,
   ...LAKE_AUDIO_LINES,
   ...FESTIVAL_AUDIO_LINES,
+  ...WINTER_AUDIO_LINES,
   ...SUPERMARKET_AUDIO_LINES,
   ...HOSPITAL_AUDIO_LINES,
   ...MUSEUM_AUDIO_LINES,
@@ -1423,6 +1425,14 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   life_jacket: 'lake_word_life_jacket',
   join: 'lake_word_join',
   concert: 'festival_word_concert',
+  snow: 'winter_word_snow',
+  ice: 'winter_word_ice',
+  skate: 'winter_word_skate',
+  gloves: 'winter_word_gloves',
+  freezing: 'winter_word_freezing',
+  cozy: 'winter_word_cozy',
+  holiday: 'winter_word_holiday',
+  memories: 'winter_word_memories',
   stage: 'festival_word_stage',
   lantern: 'festival_word_lantern',
   celebrate: 'festival_word_celebrate',

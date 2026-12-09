@@ -76,6 +76,7 @@ const InteriorCivicStation = lazy(() => import('./maps/InteriorCivicStation'));
 const WellnessGardenMap = lazy(() => import('./maps/WellnessGardenMap'));
 const LakesideParkMap = lazy(() => import('./maps/LakesideParkMap'));
 const FestivalBiomeMap = lazy(() => import('./maps/FestivalBiomeMap'));
+const WinterVillageMap = lazy(() => import('./maps/WinterVillageMap'));
 const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
 
 export type ActiveView = 'map' | 'lesson' | 'cafe_cycle' | 'market' | 'plaza' | 'pizzeria' | 'pharmacy' | 'badges';
@@ -1068,6 +1069,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
           <FestivalBiomeMap
             visible={isMap}
             weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'winter_village' && (
+        <Suspense fallback={null}>
+          <WinterVillageMap
+            visible={isMap}
             avatarStyle={props.avatarStyle}
             avatarPoseRef={avatarPoseRef}
             teleportRequest={props.teleportRequest}
