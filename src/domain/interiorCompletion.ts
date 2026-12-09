@@ -201,6 +201,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['ticket', 'ferris_wheel', 'carousel', 'ice_cream', 'excited'],
     heard: ['ride', 'spin', 'prize', 'scared'],
   },
+  flea_done: {
+    activityId: 'map_flea_market',
+    // the four materials and the discount are found or chosen; the price words are only heard
+    concepts: ['antique', 'handmade', 'wooden', 'silver', 'discount'],
+    heard: ['cheaper', 'bargain', 'worth'],
+  },
   cinema_done: {
     activityId: 'cinema',
     concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn'],

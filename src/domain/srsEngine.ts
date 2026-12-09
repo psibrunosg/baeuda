@@ -324,6 +324,14 @@ const CONCEPT_META: Record<ConceptId, { icon: string; label: string; hint: strin
   ice_cream: { icon: '🍦', label: 'Ice cream', hint: "A cold, sweet treat in a cone" },
   excited: { icon: '😄', label: 'Excited', hint: "You feel happy and cannot wait" },
   scared: { icon: '😨', label: 'Scared', hint: "You feel afraid" },
+  antique: { icon: '🕰️', label: 'Antique', hint: 'Very old, and worth keeping' },
+  handmade: { icon: '🏺', label: 'Handmade', hint: 'Made by a person with their hands, not by a machine' },
+  wooden: { icon: '🪵', label: 'Wooden', hint: 'Made of wood' },
+  silver: { icon: '🥈', label: 'Silver', hint: 'Shiny and grey, like a coin' },
+  discount: { icon: '🏷️', label: 'Discount', hint: 'A lower price: you pay less' },
+  cheaper: { icon: '💸', label: 'Cheaper', hint: 'Costs less than before' },
+  bargain: { icon: '🛍️', label: 'Bargain', hint: 'A very good price' },
+  worth: { icon: '💎', label: 'Worth', hint: 'Good for the money you pay' },
 };
 
 export const URGENT_REVIEW_THRESHOLD = 35;
