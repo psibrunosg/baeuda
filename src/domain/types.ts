@@ -40,6 +40,7 @@ import type { WinterSpeechKey } from '../content/speech/winterVillage';
 import type { CinemaSpeechKey } from '../content/speech/cinema';
 import type { HarborSpeechKey } from '../content/speech/harbor';
 import type { AmusementSpeechKey } from '../content/speech/amusement';
+import type { FleaSpeechKey } from '../content/speech/fleaMarket';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -353,6 +354,14 @@ export type ConceptId =
   | 'ice_cream'
   | 'excited'
   | 'scared'
+  | 'antique'
+  | 'handmade'
+  | 'wooden'
+  | 'silver'
+  | 'discount'
+  | 'cheaper'
+  | 'bargain'
+  | 'worth'
   | 'snow'
   | 'ice'
   | 'skate'
@@ -507,7 +516,8 @@ export type BiomeMapId =
   | 'wellness_garden'
   | 'lakeside_park'
   | 'harbor'
-  | 'amusement_park';
+  | 'amusement_park'
+  | 'flea_market';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
   | 'city_services'
@@ -847,7 +857,8 @@ export type SpeechKey =
   | CinemaSpeechKey
   | HarborSpeechKey
   | WinterSpeechKey
-  | AmusementSpeechKey;
+  | AmusementSpeechKey
+  | FleaSpeechKey;
 
 export type HomeSpeechKey =
   | 'home_sofa'

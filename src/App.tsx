@@ -700,6 +700,7 @@ export default function App() {
         lake_done: { id: 'life_jacket', toast: '🎒 +1 🦺 Life jacket in backpack!' },
         festival_done: { id: 'paper_lantern', toast: '🎒 +1 🏮 Paper lantern in backpack!' },
         restaurant_done: { id: 'dinner_voucher', toast: '🎒 +1 🍽️ Dinner voucher in backpack!' },
+        flea_done: { id: 'silver_camera', toast: '🎒 +1 📷 Silver camera in backpack!' },
         pier_done: { id: 'teddy_prize', toast: '🎒 +1 🧸 Teddy bear prize in backpack!' },
         cinema_done: { id: 'movie_stub', toast: '🎒 +1 🎟️ Movie ticket stub in backpack!' },
         harbor_done: { id: 'fresh_fish', toast: '🎒 +1 🐟 Fresh fish in backpack!' },
@@ -1091,6 +1092,8 @@ export default function App() {
                   ? 'lakeside_task'
                 : activeView === 'map' && currentMapId === 'amusement_park'
                   ? 'amusement_task'
+                : activeView === 'map' && currentMapId === 'flea_market'
+                  ? 'flea_task'
                 : activeView === 'map' && currentMapId === 'festival'
                   ? 'festival_task'
                 : activeView === 'map' && currentMapId === 'winter_village'
