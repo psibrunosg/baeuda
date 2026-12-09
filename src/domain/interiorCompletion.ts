@@ -213,6 +213,12 @@ export const INTERIOR_TASKS: Partial<
     // the forecast is read off the board once; the boat and the weather are known from other places
     heard: ['forecast', 'boat', 'weather'],
   },
+  castle_done: {
+    activityId: 'map_old_castle',
+    concepts: ['castle', 'tower', 'bridge', 'stone', 'king', 'queen'],
+    // the plaque is read once: the date and "used to" are only heard
+    heard: ['century', 'built', 'used_to'],
+  },
   winter_done: {
     activityId: 'map_winter_village',
     // the scarf, the gloves, the skates and the cozy stall are found; the rest is only heard

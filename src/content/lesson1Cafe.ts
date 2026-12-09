@@ -477,6 +477,13 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   fish: { id: 'fish', color: '#94a3b8', position3D: [0.9, -20.75, 0.2], iconSymbol: '🐟' },
   fresh: { id: 'fresh', color: '#84cc16', position3D: [1.2, -20.75, 0.2], iconSymbol: '🥬' },
   forecast: { id: 'forecast', color: '#facc15', position3D: [1.5, -20.75, 0.2], iconSymbol: '🌦️' },
+  // Historic Castle Courtyard task (own bottom row)
+  castle: { id: 'castle', color: '#78716c', position3D: [-0.9, -24.95, 0.2], iconSymbol: '🏰' },
+  tower: { id: 'tower', color: '#a8a29e', position3D: [-0.6, -24.95, 0.2], iconSymbol: '🗼' },
+  king: { id: 'king', color: '#facc15', position3D: [-0.3, -24.95, 0.2], iconSymbol: '🤴' },
+  queen: { id: 'queen', color: '#f472b6', position3D: [0.0, -24.95, 0.2], iconSymbol: '👸' },
+  century: { id: 'century', color: '#b45309', position3D: [0.3, -24.95, 0.2], iconSymbol: '📜' },
+  used_to: { id: 'used_to', color: '#64748b', position3D: [0.6, -24.95, 0.2], iconSymbol: '⏪' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {
