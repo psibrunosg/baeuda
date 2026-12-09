@@ -700,6 +700,7 @@ export default function App() {
         lake_done: { id: 'life_jacket', toast: '🎒 +1 🦺 Life jacket in backpack!' },
         festival_done: { id: 'paper_lantern', toast: '🎒 +1 🏮 Paper lantern in backpack!' },
         restaurant_done: { id: 'dinner_voucher', toast: '🎒 +1 🍽️ Dinner voucher in backpack!' },
+        pier_done: { id: 'teddy_prize', toast: '🎒 +1 🧸 Teddy bear prize in backpack!' },
         cinema_done: { id: 'movie_stub', toast: '🎒 +1 🎟️ Movie ticket stub in backpack!' },
       };
       const pickup = itemMap[key];
@@ -1084,6 +1085,8 @@ export default function App() {
                   ? 'wellness_task'
                 : activeView === 'map' && currentMapId === 'lakeside_park'
                   ? 'lakeside_task'
+                : activeView === 'map' && currentMapId === 'amusement_park'
+                  ? 'amusement_task'
                 : activeView === 'map' && currentMapId === 'festival'
                   ? 'festival_task'
                 : activeView === 'map' && currentMapId === 'interior_house_leo'
