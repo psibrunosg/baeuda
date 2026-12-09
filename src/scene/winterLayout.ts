@@ -100,11 +100,11 @@ export const WINTER_EXIT = {
  * cave. The small gate just north of the door frames it; decoration only.
  */
 export const WINTER_MOUNTAIN_DOOR = {
-  position: [2.6, 0.08, 8.1] as [number, number, number],
+  position: [1.9, 0.08, 8.1] as [number, number, number],
   radius: 0.42,
   proximityRadius: 0.42,
 };
 /** North of the door, facing south, out of its reach. */
-export const WINTER_MOUNTAIN_RETURN: AvatarPose = { x: 2.6, y: 0.06, z: 6.9, yaw: 0 };
+export const WINTER_MOUNTAIN_RETURN: AvatarPose = { x: 1.9, y: 0.06, z: 6.9, yaw: 0 };
 /** The gate stands this far north of the door. */
 export const WINTER_MOUNTAIN_GATE_DZ = -0.35;
