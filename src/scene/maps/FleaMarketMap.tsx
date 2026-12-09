@@ -161,14 +161,14 @@ export const FleaMarketMap = memo(function FleaMarketMap({
               <>
                 <FleaProp kind="clockStall" />
                 {hasDone(game, 'clock') && <Pendulum />}
-                <StallSign text="ANTIQUES" color="#b91c1c" position={[0, 2.62, 0.75]} />
+                <StallSign text="ANTIQUES" color="#b91c1c" position={[0, 2.5, 0.75]} />
               </>,
             )}
             {target(
               'vase',
               <>
                 <FleaProp kind="potteryStall" />
-                <StallSign text="HANDMADE" color="#0e7490" position={[0, 2.62, 0.75]} />
+                <StallSign text="HANDMADE" color="#0e7490" position={[0, 2.5, 0.75]} />
               </>,
             )}
             {target(
@@ -176,7 +176,7 @@ export const FleaMarketMap = memo(function FleaMarketMap({
               <>
                 <FleaProp kind="recordStall" />
                 <SpinningRecord playing={hasDone(game, 'record')} />
-                <StallSign text="WOODEN & OLD" color="#b45309" width={1.4} position={[0, 2.62, 0.75]} />
+                <StallSign text="WOODEN" color="#b45309" position={[0, 2.5, 0.75]} />
               </>,
             )}
             {target(

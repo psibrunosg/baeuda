@@ -14,22 +14,22 @@ export const FLEA_WALK_Z = 1.5;
 const stand = (x: number): [number, number] => [x, FLEA_WALK_Z];
 
 /**
- * Back row: clock stall, pottery stall, record player stall (tents). Middle row: Gus, the camera table, the two answer
- * cards and Mia, who sells her vases. The vintage bicycle leans on the east side, out of every walk.
+ * Back row: clock stall, pottery stall, record player stall (tents). Middle row: Gus, Mia (who sells the vases), the two
+ * answer cards and the camera table. The vintage bicycle leans on the west side, out of every walk.
  */
 export const FLEA_TARGETS: Record<FleaTarget, FleaSpot> = {
-  clock: { at: [-3.0, 0, -1.7], hit: [1.9, 2.2, 1.0], stand: stand(-3.0) },
-  vase: { at: [-0.5, 0, -1.9], hit: [1.9, 1.8, 1.0], stand: stand(-0.5) },
-  record: { at: [2.1, 0, -1.8], hit: [1.9, 2.0, 1.0], stand: stand(2.1) },
-  seller: { at: [-3.9, 0, 0.4], hit: [0.8, 1.25, 0.45], stand: stand(-3.9) },
-  camera: { at: [-2.5, 0, 0.4], hit: [1.1, 1.5, 0.8], stand: stand(-2.5) },
-  discount: { at: [-1.1, 0, 0.4], hit: [1.05, 1.3, 0.35], stand: stand(-1.1) },
-  pay: { at: [0.1, 0, 0.4], hit: [1.05, 1.3, 0.35], stand: stand(0.1) },
-  artisan: { at: [3.7, 0, 0.4], hit: [0.8, 1.25, 0.45], stand: stand(3.7) },
+  clock: { at: [-3.2, 0, -1.7], hit: [1.9, 2.2, 1.0], stand: stand(-3.2) },
+  vase: { at: [-0.5, 0, -1.7], hit: [1.9, 1.8, 1.0], stand: stand(-0.5) },
+  record: { at: [2.1, 0, -1.7], hit: [1.9, 2.0, 1.0], stand: stand(2.1) },
+  seller: { at: [-1.7, 0, 0.4], hit: [0.8, 1.25, 0.45], stand: stand(-1.7) },
+  artisan: { at: [-0.5, 0, 0.4], hit: [0.8, 1.25, 0.45], stand: stand(-0.5) },
+  pay: { at: [0.7, 0, 0.4], hit: [1.05, 1.3, 0.35], stand: stand(0.7) },
+  discount: { at: [1.9, 0, 0.4], hit: [1.05, 1.3, 0.35], stand: stand(1.9) },
+  camera: { at: [3.6, 0, 0.4], hit: [1.1, 1.5, 0.8], stand: stand(3.6) },
 };
 
 /** The leaning bicycle: decoration with a collider. */
-export const FLEA_BIKE = { at: [1.9, 0, 0.4] as [number, number, number], half: [0.7, 0.25] as const };
+export const FLEA_BIKE = { at: [-3.9, 0, 0.4] as [number, number, number], half: [0.7, 0.25] as const };
 
 /** The square, the lanes round it: [x, z] centre and size. Larger than the walkable bounds. */
 export const FLEA_GROUND = { at: [0, 1.0] as [number, number], size: [11.6, 10.6] as [number, number] };
