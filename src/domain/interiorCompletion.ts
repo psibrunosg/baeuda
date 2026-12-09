@@ -201,6 +201,12 @@ export const INTERIOR_TASKS: Partial<
     // the opinion words and Sam's recommendation: the learner only hears them
     heard: ['funny', 'exciting', 'boring', 'recommend'],
   },
+  winter_done: {
+    activityId: 'map_winter_village',
+    // the scarf, the gloves, the skates and the cozy stall are found; the rest is only heard
+    concepts: ['scarf', 'gloves', 'skate', 'cozy'],
+    heard: ['snow', 'ice', 'freezing', 'holiday', 'memories'],
+  },
 };
 
 /**

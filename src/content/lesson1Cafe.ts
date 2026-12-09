@@ -394,6 +394,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   exciting: { id: 'exciting', color: '#f97316', position3D: [0.3, -14.45, 0.2], iconSymbol: '🤩' },
   boring: { id: 'boring', color: '#94a3b8', position3D: [0.6, -14.45, 0.2], iconSymbol: '🥱' },
   recommend: { id: 'recommend', color: '#22c55e', position3D: [0.9, -14.45, 0.2], iconSymbol: '👍' },
+  // Snowy Alpine Village (own bottom row)
+  snow: { id: 'snow', color: '#e0f2fe', position3D: [-1.2, -16.55, 0.2], iconSymbol: '❄️' },
+  ice: { id: 'ice', color: '#7dd3fc', position3D: [-0.9, -16.55, 0.2], iconSymbol: '🧊' },
+  skate: { id: 'skate', color: '#38bdf8', position3D: [-0.6, -16.55, 0.2], iconSymbol: '⛸️' },
+  gloves: { id: 'gloves', color: '#dc2626', position3D: [-0.3, -16.55, 0.2], iconSymbol: '🧤' },
+  freezing: { id: 'freezing', color: '#3b82f6', position3D: [0.0, -16.55, 0.2], iconSymbol: '🥶' },
+  cozy: { id: 'cozy', color: '#b45309', position3D: [0.3, -16.55, 0.2], iconSymbol: '☕' },
+  holiday: { id: 'holiday', color: '#16a34a', position3D: [0.6, -16.55, 0.2], iconSymbol: '🎄' },
+  memories: { id: 'memories', color: '#a855f7', position3D: [0.9, -16.55, 0.2], iconSymbol: '📸' },
   // Cavern visit (two more bottom rows)
   dark: { id: 'dark', color: '#334155', position3D: [-1.2, -6.75, 0.2], iconSymbol: '🌑' },
   light: { id: 'light', color: '#fde68a', position3D: [-0.9, -6.75, 0.2], iconSymbol: '🔆' },
