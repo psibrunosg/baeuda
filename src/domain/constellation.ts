@@ -314,6 +314,14 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'exciting',
   'boring',
   'recommend',
+  'ferris_wheel',
+  'carousel',
+  'ride',
+  'spin',
+  'prize',
+  'ice_cream',
+  'excited',
+  'scared',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [
