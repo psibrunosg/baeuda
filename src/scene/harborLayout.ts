@@ -80,18 +80,18 @@ export const HARBOR_EXIT = {
 };
 
 /**
- * In town: on the south promenade sand, east of the pier and the Post & Bank, west of the seaside bench and
- * the kayak park, short of the sea (z 12.2). A mooring post with a life buoy is the only collider.
+ * In town: on the south promenade sand, east of the river channel and west of the park gate at the far
+ * east end, short of the sea (z 12.2). A mooring post with a life buoy is the only collider.
  */
-export const HARBOR_TOWN_BUILDING: [number, number] = [2.7, 11.7];
+export const HARBOR_TOWN_BUILDING: [number, number] = [13.0, 11.7];
 export const HARBOR_TOWN_OBSTACLES: readonly Aabb[] = [lotBox(HARBOR_TOWN_BUILDING[0], HARBOR_TOWN_BUILDING[1], 0.4, 0.2)];
 
 /** North of the post, towards the street. */
 export const HARBOR_TOWN_DOOR = {
-  position: [2.7, 0.04, 11.1] as [number, number, number],
+  position: [12.2, 0.04, 11.95] as [number, number, number],
   radius: 0.3,
   proximityRadius: 0.3,
 };
 
 /** North of the door, out of its reach. */
-export const HARBOR_TOWN_RETURN: AvatarPose = { x: 2.7, y: 0.06, z: 10.2, yaw: 0 };
+export const HARBOR_TOWN_RETURN: AvatarPose = { x: 12.2, y: 0.06, z: 10.9, yaw: 0 };

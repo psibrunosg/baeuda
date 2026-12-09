@@ -325,6 +325,22 @@ export const INTERIOR_TASK_CONCEPTS: readonly ConceptId[] = [
   'fish',
   'fresh',
   'forecast',
+  'ferris_wheel',
+  'carousel',
+  'ride',
+  'spin',
+  'prize',
+  'ice_cream',
+  'excited',
+  'scared',
+  'snow',
+  'ice',
+  'skate',
+  'gloves',
+  'freezing',
+  'cozy',
+  'holiday',
+  'memories',
 ] as const;
 
 export const ALL_CONCEPTS: readonly ConceptId[] = [

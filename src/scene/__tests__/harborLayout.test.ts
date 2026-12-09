@@ -182,8 +182,8 @@ describe('harbor gate in the town', () => {
   const back: Pt = [HARBOR_TOWN_RETURN.x, HARBOR_TOWN_RETURN.z];
   const start: Pt = [town.defaultSpawn.x, town.defaultSpawn.z];
   const others = [LAKE_TOWN_DOOR, SPORTS_TOWN_DOOR, CINEMA_TOWN_DOOR, BEACH_TOWN_DOOR, POST_BANK_TOWN_DOOR, PET_SHOP_TOWN_DOOR];
-  // East along the avenue, down the east-centre street, west along the south avenue, then down between the Post & Bank and the bench.
-  const way: Pt[] = [start, [7.4, start[1]], [7.4, 6.5], [2.4, 6.5], [2.4, back[1]], back];
+  // East along the avenue, down the east-centre street, east over bridge 2, then down the east bank onto the sand.
+  const way: Pt[] = [start, [7.4, start[1]], [7.4, 6.5], [12.2, 6.5], [12.2, back[1]], back];
 
   it('keeps its lot inside the town, off the water and 0.6 m from the other obstacles', () => {
     const [lot] = HARBOR_TOWN_OBSTACLES;

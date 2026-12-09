@@ -71,7 +71,9 @@ export type GuidanceContext =
   | 'civic_station_task'
   | 'wellness_task'
   | 'lakeside_task'
+  | 'amusement_task'
   | 'festival_task'
+  | 'winter_task'
   | 'supermarket_task'
   | 'hospital_task'
   | 'museum_task'
@@ -898,6 +900,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: ' asks for · tap Rita to listen again' },
     ],
   },
+  amusement_task: {
+    onboarding: [{ text: 'Fale com o operador · toque no que o Joe pede · toque nele para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que o ' },
+      { text: 'operator', highlight: true },
+      { text: ' pedir · toque nele para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what ' },
+      { text: 'Joe', highlight: true },
+      { text: ' asks for · tap Joe to listen again' },
+    ],
+  },
   festival_task: {
     onboarding: [{ text: 'Fale com a apresentadora · toque no que a Nina pede · toque nela para ouvir de novo' }],
     blended: [
@@ -910,6 +926,20 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what ' },
       { text: 'Nina', highlight: true },
       { text: ' asks for · tap Nina to listen again' },
+    ],
+  },
+  winter_task: {
+    onboarding: [{ text: 'Fale com a guia · toque no que a Greta pede · toque nela para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'guide', highlight: true },
+      { text: ' pedir · toque nela para ' },
+      { text: 'listen', highlight: true },
+    ],
+    immersive: [
+      { text: 'Tap what ' },
+      { text: 'Greta', highlight: true },
+      { text: ' asks for · tap Greta to listen again' },
     ],
   },
   eco_park_task: {

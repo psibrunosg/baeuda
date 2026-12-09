@@ -116,6 +116,8 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'festival',
   'cinema',
   'harbor',
+  'amusement_park',
+  'winter_village',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -654,6 +656,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     contactShadowScale: 18,
     portraitPullback: 0.7,
   },
+  amusement_park: {
+    id: 'amusement_park',
+    icon: '🎡',
+    label: 'Amusement Pier & Boardwalk',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 4.4, yaw: Math.PI },
+    bounds: { minX: -4.8, maxX: 4.8, minZ: -3.4, maxZ: 5.6 },
+    cameraOffset: [0, 15.4, 12.6],
+    cameraTargetOffset: [0, 0.35, -3.1],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
+    portraitPullback: 0.7,
+  },
   town_hall: {
     id: 'town_hall',
     icon: '🏛️',
@@ -685,6 +700,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     id: 'festival',
     icon: '🎪',
     label: 'Festival Grounds',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 6.5, yaw: Math.PI },
+    bounds: { minX: -10, maxX: 10, minZ: -8, maxZ: 8 },
+    cameraOffset: [0, 11.4, 9.4],
+    cameraTargetOffset: [0, 0.35, -0.35],
+    shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
+    contactShadowScale: 26,
+    portraitPullback: 0.7,
+  },
+  winter_village: {
+    id: 'winter_village',
+    icon: '❄️',
+    label: 'Snowy Alpine Village',
     kind: 'exterior',
     defaultSpawn: { x: 0, y: 0.06, z: 6.5, yaw: Math.PI },
     bounds: { minX: -10, maxX: 10, minZ: -8, maxZ: 8 },

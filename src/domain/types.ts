@@ -36,8 +36,10 @@ import type { CavernSpeechKey } from '../content/speech/cavern';
 import type { ObservatorySpeechKey } from '../content/speech/observatory';
 import type { RestaurantSpeechKey } from '../content/speech/restaurant';
 import type { FestivalSpeechKey } from '../content/speech/festival';
+import type { WinterSpeechKey } from '../content/speech/winterVillage';
 import type { CinemaSpeechKey } from '../content/speech/cinema';
 import type { HarborSpeechKey } from '../content/speech/harbor';
+import type { AmusementSpeechKey } from '../content/speech/amusement';
 export type ConceptId =
   | 'cup'
   | 'coffee'
@@ -342,7 +344,23 @@ export type ConceptId =
   | 'anchor'
   | 'fish'
   | 'fresh'
-  | 'forecast';
+  | 'forecast'
+  | 'ferris_wheel'
+  | 'carousel'
+  | 'ride'
+  | 'spin'
+  | 'prize'
+  | 'ice_cream'
+  | 'excited'
+  | 'scared'
+  | 'snow'
+  | 'ice'
+  | 'skate'
+  | 'gloves'
+  | 'freezing'
+  | 'cozy'
+  | 'holiday'
+  | 'memories';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -477,6 +495,7 @@ export type BiomeMapId =
   | 'station'
   | 'airport'
   | 'festival'
+  | 'winter_village'
   | 'eco_park'
   | 'campsite'
   | 'sports_park'
@@ -487,7 +506,8 @@ export type BiomeMapId =
   | 'rainforest_canopy'
   | 'wellness_garden'
   | 'lakeside_park'
-  | 'harbor';
+  | 'harbor'
+  | 'amusement_park';
 
 export type InteriorMapId = 'interior_house_leo' | 'interior_cafe' | 'interior_bakery' | 'interior_barber' | 'school' | 'interior_bookshop' | 'interior_pet_shop' | 'interior_post_bank' | 'interior_boutique' | 'interior_tech_shop' | 'interior_tire_shop' | 'interior_construction' | 'interior_supermarket' | 'interior_hospital' | 'museum' | 'hotel' | 'observatory'
   | 'city_services'
@@ -825,7 +845,9 @@ export type SpeechKey =
   | RestaurantSpeechKey
   | FestivalSpeechKey
   | CinemaSpeechKey
-  | HarborSpeechKey;
+  | HarborSpeechKey
+  | WinterSpeechKey
+  | AmusementSpeechKey;
 
 export type HomeSpeechKey =
   | 'home_sofa'
