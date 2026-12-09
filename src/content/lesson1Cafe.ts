@@ -447,6 +447,18 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   team: { id: 'team', color: '#0ea5e9', position3D: [0.3, -15.15, 0.2], iconSymbol: '👥' },
   score: { id: 'score', color: '#a855f7', position3D: [0.6, -15.15, 0.2], iconSymbol: '🥅' },
   practice: { id: 'practice', color: '#64748b', position3D: [0.9, -15.15, 0.2], iconSymbol: '🔁' },
+  // Harbor & Marina task (own bottom row)
+  harbor: { id: 'harbor', color: '#0ea5e9', position3D: [-1.5, -16.55, 0.2], iconSymbol: '⚓' },
+  captain: { id: 'captain', color: '#475569', position3D: [-1.2, -16.55, 0.2], iconSymbol: '🧑‍✈️' },
+  north: { id: 'north', color: '#ef4444', position3D: [-0.9, -16.55, 0.2], iconSymbol: '⬆️' },
+  south: { id: 'south', color: '#22c55e', position3D: [-0.6, -16.55, 0.2], iconSymbol: '⬇️' },
+  east: { id: 'east', color: '#f59e0b', position3D: [-0.3, -16.55, 0.2], iconSymbol: '➡️' },
+  west: { id: 'west', color: '#a78bfa', position3D: [0.0, -16.55, 0.2], iconSymbol: '⬅️' },
+  sail: { id: 'sail', color: '#38bdf8', position3D: [0.3, -16.55, 0.2], iconSymbol: '⛵' },
+  anchor: { id: 'anchor', color: '#374151', position3D: [0.6, -16.55, 0.2], iconSymbol: '⚓' },
+  fish: { id: 'fish', color: '#94a3b8', position3D: [0.9, -16.55, 0.2], iconSymbol: '🐟' },
+  fresh: { id: 'fresh', color: '#84cc16', position3D: [1.2, -16.55, 0.2], iconSymbol: '🥬' },
+  forecast: { id: 'forecast', color: '#facc15', position3D: [1.5, -16.55, 0.2], iconSymbol: '🌦️' },
 };
 
 export const LESSON1_CAFE_SCRIPT: Lesson1Script = {

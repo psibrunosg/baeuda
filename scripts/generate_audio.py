@@ -67,6 +67,7 @@ VOICES = [
     (r"festival_(?!word_)", "af_nova"),
     (r"sports_(?!word_)", "bm_daniel"),
     (r"cinema_(?!word_)", "bm_lewis"),
+    (r"harbor_(?!word_)", "bf_lily"),
     (r"pizza_", "am_fenrir"),
     (r"pharm_", "af_sarah"),
     (r"family_(grandma|cookie)", "af_kore"),

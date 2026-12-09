@@ -201,6 +201,12 @@ export const INTERIOR_TASKS: Partial<
     // the opinion words and Sam's recommendation: the learner only hears them
     heard: ['funny', 'exciting', 'boring', 'recommend'],
   },
+  harbor_done: {
+    activityId: 'map_harbor',
+    concepts: ['harbor', 'captain', 'north', 'south', 'east', 'west', 'sail', 'anchor', 'fish', 'fresh'],
+    // the forecast is read off the board once; the boat and the weather are known from other places
+    heard: ['forecast', 'boat', 'weather'],
+  },
 };
 
 /**

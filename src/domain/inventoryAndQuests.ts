@@ -56,6 +56,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   dinner_voucher: { id: 'dinner_voucher', icon: '🍽️', label: 'Dinner voucher', speechKey: 'restaurant_voucher' },
   work_badge: { id: 'work_badge', icon: '📛', label: 'Work badge', speechKey: 'office_word_teamwork' },
   trophy: { id: 'trophy', icon: '🏆', label: 'Trophy', speechKey: 'sports_word_win' },
+  fresh_fish: { id: 'fresh_fish', icon: '🐟', label: 'Fresh fish', speechKey: 'harbor_word_fish' },
   movie_stub: { id: 'movie_stub', icon: '🎟️', label: 'Movie ticket stub', speechKey: 'cinema_stub' },
 };
 
