@@ -59,6 +59,7 @@ const HotelInteriorMap = lazy(() => import('./maps/HotelInteriorMap'));
 const ObservatoryMap = lazy(() => import('./maps/ObservatoryMap'));
 const RestaurantMap = lazy(() => import('./maps/RestaurantMap'));
 const CinemaMap = lazy(() => import('./maps/CinemaMap'));
+const HarborMap = lazy(() => import('./maps/HarborMap'));
 const AirportMap = lazy(() => import('./maps/AirportMap'));
 const MountainBiomeMap = lazy(() => import('./maps/MountainBiomeMap'));
 const EcoParkMap = lazy(() => import('./maps/EcoParkMap'));
@@ -821,6 +822,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'cinema' && (
         <Suspense fallback={null}>
           <CinemaMap
+            visible={isMap}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+
+      {isMap && currentMapId === 'harbor' && (
+        <Suspense fallback={null}>
+          <HarborMap
             visible={isMap}
             avatarStyle={props.avatarStyle}
             avatarPoseRef={avatarPoseRef}

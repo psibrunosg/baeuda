@@ -70,6 +70,8 @@ import { RESTAURANT_TOWN_BUILDING, RESTAURANT_TOWN_DOOR } from './restaurantLayo
 import { RestaurantTownGate } from './RestaurantFacade';
 import { CINEMA_TOWN_BUILDING, CINEMA_TOWN_DOOR } from './cinemaLayout';
 import { CinemaTownGate } from './CinemaFacade';
+import { HARBOR_TOWN_DOOR } from './harborLayout';
+import { HarborTownGate } from './harborProps';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -1076,6 +1078,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('cinema')}
+        />
+      )}
+      {/* South promenade, east end past the river: the harbor */}
+      <HarborTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...HARBOR_TOWN_DOOR}
+          color="#0ea5e9"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('harbor')}
         />
       )}
       {/* North-east corner: the gate of the Eco-Park */}
