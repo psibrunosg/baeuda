@@ -159,6 +159,16 @@ describe('harbor map', () => {
       expect(x1 - x0, id).toBeGreaterThanOrEqual(30);
       expect(y1 - y0, id).toBeGreaterThanOrEqual(30);
     }
+    // the next thing to tap is on screen from where the learner stands after the last one
+    const stands = [spawn, ...HARBOR_STEPS.map((s) => HARBOR_TARGETS[s.target].stand)];
+    HARBOR_STEPS.forEach(({ target }, i) => {
+      const { at, hit } = HARBOR_TARGETS[target];
+      const p = toScreen(cameraAt(stands[i]!), at[0], at[1] + hit[1] / 2, at[2]);
+      expect(p.x, `${target} from step ${i}`).toBeGreaterThan(side);
+      expect(p.x, `${target} from step ${i}`).toBeLessThan(width - side);
+      expect(p.y, `${target} from step ${i}`).toBeGreaterThan(top);
+      expect(p.y, `${target} from step ${i}`).toBeLessThan(height - bottom);
+    });
     const [ex, ey, ez] = HARBOR_EXIT.position;
     const p = toScreen(cameraAt(spawn), ex, ey, ez);
     expect(p.x).toBeGreaterThan(side);

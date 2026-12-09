@@ -28,18 +28,18 @@ const FISH_SILVER = '#cbd5e1';
 
 // ------------------------------------------------------------------ boats
 
-const boatParts = (hull: string, trim: string) => [
-  paint(ball(0.5, 16, 10), hull, { scale: [0.62, 0.3, 1.45], at: [0, 0.1, 0], shade: 0.25 }),
-  paint(box(0.7, 0.05, 1.5), trim, { at: [0, 0.36, 0], shade: 0 }),
-  paint(box(0.42, 0.3, 0.5), '#f1f5f9', { at: [0, 0.52, 0.3] }),
-  paint(box(0.44, 0.06, 0.52), trim, { at: [0, 0.69, 0.3], shade: 0 }),
+const boatParts = (hull: string) => [
+  paint(ball(0.5, 16, 10), hull, { scale: [0.66, 0.55, 1.45], at: [0, 0.1, 0], shade: 0.25 }),
+  paint(box(0.5, 0.04, 1.2), '#d6b98c', { at: [0, 0.37, 0.02], shade: 0 }),
+  paint(box(0.4, 0.28, 0.44), '#f1f5f9', { at: [0, 0.52, 0.32] }),
+  paint(box(0.44, 0.05, 0.48), hull, { at: [0, 0.68, 0.32], shade: 0 }),
   paint(cyl(0.025, 0.03, 1.5, 8), DARK_WOOD, { at: [0, 1.1, -0.2] }),
-  paint(box(0.02, 0.9, 0.62), '#fff7e6', { at: [0, 1.15, -0.5], shade: 0.05 }),
+  paint(box(0.02, 0.9, 0.5), '#fff7e6', { at: [0, 1.15, -0.5], shade: 0.05 }),
   paint(box(0.2, 0.1, 0.02), '#facc15', { at: [0.1, 1.8, -0.2], shade: 0 }),
 ];
 
 /** Pointed at the sea (-z). */
-const hullParts = (hull: string) => () => boatParts(hull, '#f8fafc');
+const hullParts = (hull: string) => () => boatParts(hull);
 
 // ------------------------------------------------------------------ the anchor
 
@@ -200,12 +200,14 @@ export function Boat({ color, sails = false, anchorAboard = false, phase = 0 }: 
   });
   return (
     <group ref={ref}>
-      <HarborProp kind={color} />
-      {anchorAboard && (
-        <group position={[0.42, 0.1, -0.5]} scale={0.5} rotation={[0, 0, -0.5]}>
-          <mesh geometry={anchorGeometry()} material={toyMaterial()} castShadow raycast={noRaycast} />
-        </group>
-      )}
+      <group scale={1.5}>
+        <HarborProp kind={color} />
+        {anchorAboard && (
+          <group position={[0, 0.43, 0.1]} scale={0.45} rotation={[-HALF, 0, 0]}>
+            <mesh geometry={anchorGeometry()} material={toyMaterial()} castShadow raycast={noRaycast} />
+          </group>
+        )}
+      </group>
     </group>
   );
 }
