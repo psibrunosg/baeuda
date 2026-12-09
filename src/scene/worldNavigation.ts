@@ -116,6 +116,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'festival',
   'cinema',
   'amusement_park',
+  'winter_village',
 ];
 
 export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
@@ -685,6 +686,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     id: 'festival',
     icon: '🎪',
     label: 'Festival Grounds',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 6.5, yaw: Math.PI },
+    bounds: { minX: -10, maxX: 10, minZ: -8, maxZ: 8 },
+    cameraOffset: [0, 11.4, 9.4],
+    cameraTargetOffset: [0, 0.35, -0.35],
+    shadowFrustum: { left: -15, right: 15, top: 13, bottom: -13, far: 38 },
+    contactShadowScale: 26,
+    portraitPullback: 0.7,
+  },
+  winter_village: {
+    id: 'winter_village',
+    icon: '❄️',
+    label: 'Snowy Alpine Village',
     kind: 'exterior',
     defaultSpawn: { x: 0, y: 0.06, z: 6.5, yaw: Math.PI },
     bounds: { minX: -10, maxX: 10, minZ: -8, maxZ: 8 },

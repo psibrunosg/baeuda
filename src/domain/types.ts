@@ -36,6 +36,7 @@ import type { CavernSpeechKey } from '../content/speech/cavern';
 import type { ObservatorySpeechKey } from '../content/speech/observatory';
 import type { RestaurantSpeechKey } from '../content/speech/restaurant';
 import type { FestivalSpeechKey } from '../content/speech/festival';
+import type { WinterSpeechKey } from '../content/speech/winterVillage';
 import type { CinemaSpeechKey } from '../content/speech/cinema';
 import type { AmusementSpeechKey } from '../content/speech/amusement';
 export type ConceptId =
@@ -339,7 +340,15 @@ export type ConceptId =
   | 'prize'
   | 'ice_cream'
   | 'excited'
-  | 'scared';
+  | 'scared'
+  | 'snow'
+  | 'ice'
+  | 'skate'
+  | 'gloves'
+  | 'freezing'
+  | 'cozy'
+  | 'holiday'
+  | 'memories';
 
 export type CefrLevel = 'pre_a1' | 'a1' | 'a2' | 'b1';
 
@@ -474,6 +483,7 @@ export type BiomeMapId =
   | 'station'
   | 'airport'
   | 'festival'
+  | 'winter_village'
   | 'eco_park'
   | 'campsite'
   | 'sports_park'
@@ -822,6 +832,7 @@ export type SpeechKey =
   | RestaurantSpeechKey
   | FestivalSpeechKey
   | CinemaSpeechKey
+  | WinterSpeechKey
   | AmusementSpeechKey;
 
 export type HomeSpeechKey =

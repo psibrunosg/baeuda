@@ -12,6 +12,8 @@ import { playRewardFanfare } from '../../services/soundEngine';
 import { MOUNTAIN_CAVE_MOUTH, MOUNTAIN_EXIT, MOUNTAIN_OBSTACLES, MOUNTAIN_TARGETS, MOUNTAIN_TOWN_RETURN, mountainBlocked } from '../mountainLayout';
 import { Binoculars, Campfire, MountainProp, MountainStructure, TrailSign } from '../mountainProps';
 import { PortalTrigger } from '../PortalTrigger';
+import { WINTER_MOUNTAIN_DOOR } from '../winterLayout';
+import { WinterTrailGate } from '../winterProps';
 import { StylizedHumanoid } from '../StylizedCharacters';
 import { WorldMapBase, type WorldMapBaseRenderApi } from '../WorldMapBase';
 import { WORLD_MAP_REGISTRY, type AvatarPose } from '../worldNavigation';
@@ -152,6 +154,15 @@ export const MountainBiomeMap = memo(function MountainBiomeMap({
               avatarPoseRef={avatarPoseRef}
               enableProximity
               onEnter={() => onTravelToMap('cavern')}
+            />
+            {/* East side of the trail's foot: the way on to the Snowy Alpine Village */}
+            <WinterTrailGate />
+            <PortalTrigger
+              {...WINTER_MOUNTAIN_DOOR}
+              color="#7dd3fc"
+              avatarPoseRef={avatarPoseRef}
+              enableProximity
+              onEnter={() => onTravelToMap('winter_village')}
             />
             <PortalTrigger
               {...MOUNTAIN_EXIT}

@@ -309,7 +309,7 @@ export function CafeCatNpc({ happy = false }: { happy?: boolean }) {
   );
 }
 
-export type HumanoidHatPreset = 'none' | 'toque' | 'cap' | 'hardhat' | 'beret' | 'sunhat' | 'postal';
+export type HumanoidHatPreset = 'none' | 'toque' | 'cap' | 'hardhat' | 'beret' | 'sunhat' | 'postal' | 'beanie';
 
 export interface StylizedHumanoidProps {
   shirtColor: string;
