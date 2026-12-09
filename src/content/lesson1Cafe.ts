@@ -403,6 +403,14 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   ice_cream: { id: 'ice_cream', color: '#fbcfe8', position3D: [0.3, -18.65, 0.2], iconSymbol: '🍦' },
   excited: { id: 'excited', color: '#f97316', position3D: [0.6, -18.65, 0.2], iconSymbol: '😄' },
   scared: { id: 'scared', color: '#94a3b8', position3D: [0.9, -18.65, 0.2], iconSymbol: '😨' },
+  // Street Food Night Market (own bottom row)
+  taco: { id: 'taco', color: '#f97316', position3D: [-1.2, -27.05, 0.2], iconSymbol: '🌮' },
+  noodles: { id: 'noodles', color: '#dc2626', position3D: [-0.9, -27.05, 0.2], iconSymbol: '🍜' },
+  waffle: { id: 'waffle', color: '#f59e0b', position3D: [-0.6, -27.05, 0.2], iconSymbol: '🧇' },
+  spicy: { id: 'spicy', color: '#ef4444', position3D: [-0.3, -27.05, 0.2], iconSymbol: '🌶️' },
+  mild: { id: 'mild', color: '#86efac', position3D: [0.0, -27.05, 0.2], iconSymbol: '🙂' },
+  crunchy: { id: 'crunchy', color: '#d97706', position3D: [0.3, -27.05, 0.2], iconSymbol: '🥨' },
+  take_away: { id: 'take_away', color: '#a16207', position3D: [0.6, -27.05, 0.2], iconSymbol: '🥡' },
   // Snowy Alpine Village (own bottom row)
   snow: { id: 'snow', color: '#e0f2fe', position3D: [-1.2, -16.55, 0.2], iconSymbol: '❄️' },
   ice: { id: 'ice', color: '#7dd3fc', position3D: [-0.9, -16.55, 0.2], iconSymbol: '🧊' },

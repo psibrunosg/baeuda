@@ -201,6 +201,12 @@ export const INTERIOR_TASKS: Partial<
     concepts: ['ticket', 'ferris_wheel', 'carousel', 'ice_cream', 'excited'],
     heard: ['ride', 'spin', 'prize', 'scared'],
   },
+  night_mia_done: {
+    activityId: 'map_night_market',
+    // the three foods, the mild sauce and the bag are found or chosen; the rest is only heard
+    concepts: ['taco', 'mild', 'noodles', 'take_away', 'waffle'],
+    heard: ['spicy', 'crunchy', 'recommend'],
+  },
   cinema_done: {
     activityId: 'cinema',
     concepts: ['ticket', 'movie', 'seat', 'row', 'popcorn'],

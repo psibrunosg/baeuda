@@ -59,6 +59,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   fresh_fish: { id: 'fresh_fish', icon: '🐟', label: 'Fresh fish', speechKey: 'harbor_word_fish' },
   teddy_prize: { id: 'teddy_prize', icon: '🧸', label: 'Teddy bear prize', speechKey: 'pier_prize' },
   hot_chocolate: { id: 'hot_chocolate', icon: '☕', label: 'Hot chocolate', speechKey: 'winter_word_hot_chocolate' },
+  food_box: { id: 'food_box', icon: '🥡', label: 'Street food box', speechKey: 'night_box' },
   movie_stub: { id: 'movie_stub', icon: '🎟️', label: 'Movie ticket stub', speechKey: 'cinema_stub' },
 };
 
