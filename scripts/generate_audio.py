@@ -68,6 +68,8 @@ VOICES = [
     (r"sports_(?!word_)", "bm_daniel"),
     (r"cinema_(?!word_)", "bm_lewis"),
     (r"harbor_(?!word_)", "bf_lily"),
+    (r"flea_(done|artisan_)", "bf_isabella"),
+    (r"flea_(?!word_)", "bm_george"),
     (r"pier_(done|lia_)", "af_nova"),
     (r"pier_(?!word_)", "am_eric"),
     (r"winter_(?!word_)", "bf_alice"),

@@ -403,6 +403,15 @@ export const CONCEPT_VISUALS: Record<ConceptId, ConceptVisualMeta> = {
   ice_cream: { id: 'ice_cream', color: '#fbcfe8', position3D: [0.3, -18.65, 0.2], iconSymbol: '🍦' },
   excited: { id: 'excited', color: '#f97316', position3D: [0.6, -18.65, 0.2], iconSymbol: '😄' },
   scared: { id: 'scared', color: '#94a3b8', position3D: [0.9, -18.65, 0.2], iconSymbol: '😨' },
+  // Open-Air Flea Market (own bottom row)
+  antique: { id: 'antique', color: '#b45309', position3D: [-1.2, -22.85, 0.2], iconSymbol: '🕰️' },
+  handmade: { id: 'handmade', color: '#0e7490', position3D: [-0.9, -22.85, 0.2], iconSymbol: '🏺' },
+  wooden: { id: 'wooden', color: '#a16207', position3D: [-0.6, -22.85, 0.2], iconSymbol: '🪵' },
+  silver: { id: 'silver', color: '#94a3b8', position3D: [-0.3, -22.85, 0.2], iconSymbol: '🥈' },
+  discount: { id: 'discount', color: '#ef4444', position3D: [0.0, -22.85, 0.2], iconSymbol: '🏷️' },
+  cheaper: { id: 'cheaper', color: '#22c55e', position3D: [0.3, -22.85, 0.2], iconSymbol: '💸' },
+  bargain: { id: 'bargain', color: '#f59e0b', position3D: [0.6, -22.85, 0.2], iconSymbol: '🛍️' },
+  worth: { id: 'worth', color: '#a855f7', position3D: [0.9, -22.85, 0.2], iconSymbol: '💎' },
   // Snowy Alpine Village (own bottom row)
   snow: { id: 'snow', color: '#e0f2fe', position3D: [-1.2, -16.55, 0.2], iconSymbol: '❄️' },
   ice: { id: 'ice', color: '#7dd3fc', position3D: [-0.9, -16.55, 0.2], iconSymbol: '🧊' },

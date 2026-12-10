@@ -39,6 +39,7 @@ import { RESTAURANT_AUDIO_LINES } from './speech/restaurant';
 import { CINEMA_AUDIO_LINES } from './speech/cinema';
 import { HARBOR_AUDIO_LINES } from './speech/harbor';
 import { AMUSEMENT_AUDIO_LINES } from './speech/amusement';
+import { FLEA_AUDIO_LINES } from './speech/fleaMarket';
 import { FAMILY_HOME_AUDIO_LINES } from './speech/familyHome';
 import { line, type SpeechLine } from './speech/line';
 import { SCHOOL_AUDIO_LINES } from './speech/school';
@@ -1243,6 +1244,7 @@ export const AUDIO_MANIFEST: Record<SpeechKey, SpeechLine> = {
   ...CINEMA_AUDIO_LINES,
   ...HARBOR_AUDIO_LINES,
   ...AMUSEMENT_AUDIO_LINES,
+  ...FLEA_AUDIO_LINES,
   ...BARBER_AUDIO_LINES,
   ...SCHOOL_AUDIO_LINES,
   ...FAMILY_HOME_AUDIO_LINES,
@@ -1570,4 +1572,12 @@ export const CONCEPT_AUDIO_KEY: Record<ConceptId, SpeechKey> = {
   ice_cream: 'pier_word_ice_cream',
   excited: 'pier_word_excited',
   scared: 'pier_word_scared',
+  antique: 'flea_word_antique',
+  handmade: 'flea_word_handmade',
+  wooden: 'flea_word_wooden',
+  silver: 'flea_word_silver',
+  discount: 'flea_word_discount',
+  cheaper: 'flea_word_cheaper',
+  bargain: 'flea_word_bargain',
+  worth: 'flea_word_worth',
 };
