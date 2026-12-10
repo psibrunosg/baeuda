@@ -87,6 +87,16 @@ describe('amusement pier day', () => {
     expect(isLiaLine(tap({ step: 4 }, 'scared').say)).toBe(false);
   });
 
+  it('voices Lia differently from Joe, as scripts/generate_audio.py says', () => {
+    const source = Object.values(import.meta.glob('../../../scripts/generate_audio.py', { query: '?raw', import: 'default', eager: true }))[0] as string;
+    const rules = [...source.matchAll(/\(r"([^"]+)", "([a-z]{2}_[a-z]+)"\)/g)].map(([, re, voice]) => [new RegExp(`^(?:${re})`), voice] as const);
+    const voiceFor = (key: string) => rules.find(([re]) => re.test(key))?.[1] ?? 'af_heart';
+    const keys = Object.keys(AMUSEMENT_AUDIO_LINES) as AmusementSpeechKey[];
+    const joe = new Set(keys.filter((k) => !k.startsWith('pier_word_') && !isLiaLine(k)).map(voiceFor));
+    expect(joe.size).toBe(1);
+    for (const key of keys.filter(isLiaLine)) expect(voiceFor(key), key).not.toBe([...joe][0]);
+  });
+
   it('records the ride words as learned and the rest as only heard, and rewards a teddy', () => {
     const { concepts, heard = [] } = INTERIOR_TASKS.pier_done!;
     expect(concepts).toEqual(['ticket', 'ferris_wheel', 'carousel', 'ice_cream', 'excited']);
