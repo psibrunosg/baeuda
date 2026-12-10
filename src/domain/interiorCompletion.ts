@@ -227,9 +227,9 @@ export const INTERIOR_TASKS: Partial<
   },
   castle_done: {
     activityId: 'map_old_castle',
-    concepts: ['castle', 'tower', 'bridge', 'stone', 'king', 'queen'],
-    // the plaque is read once: the date and "used to" are only heard
-    heard: ['century', 'built', 'used_to'],
+    concepts: ['tower', 'bridge', 'stone', 'king', 'queen'],
+    // 'castle' is only said by the guide (nothing to tap); the plaque is read once: the date and "used to" are only heard
+    heard: ['castle', 'century', 'built', 'used_to'],
   },
   winter_done: {
     activityId: 'map_winter_village',

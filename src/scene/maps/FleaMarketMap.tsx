@@ -183,7 +183,7 @@ export const FleaMarketMap = memo(function FleaMarketMap({
               'camera',
               <>
                 <FleaProp kind="cameraTable" />
-                <StallSign text="SILVER $20" color="#475569" width={0.8} position={[0, 1.45, 0.2]} />
+                <StallSign text={hasDone(game, 'discount') ? 'SILVER $10' : 'SILVER $20'} color="#475569" width={0.8} position={[0, 1.45, 0.2]} />
               </>,
             )}
             {target('discount', <AnswerCard id="discount" lines={['Can I have', 'a discount?']} />)}
