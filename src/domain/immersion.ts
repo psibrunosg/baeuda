@@ -72,6 +72,7 @@ export type GuidanceContext =
   | 'wellness_task'
   | 'lakeside_task'
   | 'amusement_task'
+  | 'night_market_task'
   | 'flea_task'
   | 'festival_task'
   | 'winter_task'
@@ -913,6 +914,23 @@ const GUIDANCE_TABLE: Record<GuidanceContext, Record<ImmersionTier, readonly Gui
       { text: 'Tap what ' },
       { text: 'Joe', highlight: true },
       { text: ' asks for · tap Joe to listen again' },
+    ],
+  },
+  night_market_task: {
+    onboarding: [{ text: 'Fale com a Mia · toque no que ela e os cozinheiros pedem · toque neles para ouvir de novo' }],
+    blended: [
+      { text: 'Toque no que a ' },
+      { text: 'Mia', highlight: true },
+      { text: ' e o ' },
+      { text: 'chef', highlight: true },
+      { text: ' pedirem · toque neles para ouvir' },
+    ],
+    immersive: [
+      { text: 'Tap what ' },
+      { text: 'Mia', highlight: true },
+      { text: ' and the ' },
+      { text: 'chefs', highlight: true },
+      { text: ' ask for · tap them to listen again' },
     ],
   },
   flea_task: {

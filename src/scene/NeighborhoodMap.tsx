@@ -39,6 +39,8 @@ import { LAKE_TOWN_DOOR } from './lakesideLayout';
 import { LakesideTownGate } from './lakesideProps';
 import { PIER_TOWN_DOOR } from './amusementLayout';
 import { PierTownGate } from './amusementProps';
+import { NIGHT_TOWN_DOOR } from './nightMarketLayout';
+import { NightTownGate } from './nightMarketProps';
 import { FLEA_TOWN_DOOR } from './fleaLayout';
 import { FleaTownGate } from './fleaProps';
 import { FESTIVAL_TOWN_DOOR } from './festivalLayout';
@@ -1234,6 +1236,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('amusement_park')}
+        />
+      )}
+      {/* East of the river, between the main avenue and the shops: the night market */}
+      <NightTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...NIGHT_TOWN_DOOR}
+          color="#a78bfa"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('night_market')}
         />
       )}
       {/* North-east alley, at the head of the east-centre street: the flea market */}
