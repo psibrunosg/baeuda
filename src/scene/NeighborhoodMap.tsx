@@ -76,6 +76,8 @@ import { CINEMA_TOWN_BUILDING, CINEMA_TOWN_DOOR } from './cinemaLayout';
 import { CinemaTownGate } from './CinemaFacade';
 import { HARBOR_TOWN_DOOR } from './harborLayout';
 import { HarborTownGate } from './harborProps';
+import { CASTLE_TOWN_DOOR } from './castleLayout';
+import { CastleTownGate } from './castleProps';
 import { SchoolFacade } from './SchoolFacade';
 import { SCHOOL_TOWN_DOOR } from './schoolLayout';
 import { HOUSE_TOWN_DOOR } from './familyHomeLayout';
@@ -1093,6 +1095,17 @@ export const NeighborhoodMap = memo(function NeighborhoodMap({
           avatarPoseRef={avatarPoseRef}
           enableProximity
           onEnter={() => onTravelToMap('harbor')}
+        />
+      )}
+      {/* West of the west street, on the pavement south of the main avenue: the old castle */}
+      <CastleTownGate />
+      {onTravelToMap && (
+        <PortalTrigger
+          {...CASTLE_TOWN_DOOR}
+          color="#a78bfa"
+          avatarPoseRef={avatarPoseRef}
+          enableProximity
+          onEnter={() => onTravelToMap('old_castle')}
         />
       )}
       {/* North-east corner: the gate of the Eco-Park */}

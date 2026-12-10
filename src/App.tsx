@@ -705,6 +705,7 @@ export default function App() {
         pier_done: { id: 'teddy_prize', toast: '🎒 +1 🧸 Teddy bear prize in backpack!' },
         cinema_done: { id: 'movie_stub', toast: '🎒 +1 🎟️ Movie ticket stub in backpack!' },
         harbor_done: { id: 'fresh_fish', toast: '🎒 +1 🐟 Fresh fish in backpack!' },
+        castle_done: { id: 'castle_key', toast: '🎒 +1 🗝️ Old castle key in backpack!' },
         winter_done: { id: 'hot_chocolate', toast: '🎒 +1 ☕ Hot chocolate in backpack!' },
       };
       const pickup = itemMap[key];
@@ -1059,6 +1060,8 @@ export default function App() {
                   ? 'cinema_task'
                 : activeView === 'map' && currentMapId === 'harbor'
                   ? 'harbor_task'
+                : activeView === 'map' && currentMapId === 'old_castle'
+                  ? 'castle_task'
                 : activeView === 'map' && currentMapId === 'airport'
                   ? 'airport_task'
                 : activeView === 'map' && currentMapId === 'mountain'

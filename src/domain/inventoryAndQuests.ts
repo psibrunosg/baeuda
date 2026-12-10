@@ -57,6 +57,7 @@ export const INVENTORY_CATALOG: Record<string, InventoryItem> = {
   work_badge: { id: 'work_badge', icon: '📛', label: 'Work badge', speechKey: 'office_word_teamwork' },
   trophy: { id: 'trophy', icon: '🏆', label: 'Trophy', speechKey: 'sports_word_win' },
   fresh_fish: { id: 'fresh_fish', icon: '🐟', label: 'Fresh fish', speechKey: 'harbor_word_fish' },
+  castle_key: { id: 'castle_key', icon: '🗝️', label: 'Old castle key', speechKey: 'castle_word_castle' },
   silver_camera: { id: 'silver_camera', icon: '📷', label: 'Silver camera', speechKey: 'flea_camera' },
   teddy_prize: { id: 'teddy_prize', icon: '🧸', label: 'Teddy bear prize', speechKey: 'pier_prize' },
   hot_chocolate: { id: 'hot_chocolate', icon: '☕', label: 'Hot chocolate', speechKey: 'winter_word_hot_chocolate' },

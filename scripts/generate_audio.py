@@ -68,6 +68,7 @@ VOICES = [
     (r"sports_(?!word_)", "bm_daniel"),
     (r"cinema_(?!word_)", "bm_lewis"),
     (r"harbor_(?!word_)", "bf_lily"),
+    (r"castle_(?!word_)", "bm_fable"),
     (r"night_mia_|night_that_", "af_sky"),
     (r"night_luis_", "am_onyx"),
     (r"night_mei_", "af_aoede"),
