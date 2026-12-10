@@ -78,6 +78,7 @@ const WellnessGardenMap = lazy(() => import('./maps/WellnessGardenMap'));
 const LakesideParkMap = lazy(() => import('./maps/LakesideParkMap'));
 const AmusementPierMap = lazy(() => import('./maps/AmusementPierMap'));
 const NightMarketMap = lazy(() => import('./maps/NightMarketMap'));
+const FleaMarketMap = lazy(() => import('./maps/FleaMarketMap'));
 const FestivalBiomeMap = lazy(() => import('./maps/FestivalBiomeMap'));
 const WinterVillageMap = lazy(() => import('./maps/WinterVillageMap'));
 const CavernBiomeMap = lazy(() => import('./maps/CavernBiomeMap'));
@@ -1097,6 +1098,19 @@ export const ExperienceCanvas = memo(function ExperienceCanvas(props: Experience
       {isMap && currentMapId === 'night_market' && (
         <Suspense fallback={null}>
           <NightMarketMap
+            visible={isMap}
+            weather={props.weather}
+            avatarStyle={props.avatarStyle}
+            avatarPoseRef={avatarPoseRef}
+            teleportRequest={props.teleportRequest}
+            onExploreObject={props.onExploreObject}
+            onTravelToMap={props.onTravelToMap ?? (() => {})}
+          />
+        </Suspense>
+      )}
+      {isMap && currentMapId === 'flea_market' && (
+        <Suspense fallback={null}>
+          <FleaMarketMap
             visible={isMap}
             weather={props.weather}
             avatarStyle={props.avatarStyle}

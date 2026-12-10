@@ -72,6 +72,8 @@ VOICES = [
     (r"night_luis_", "am_onyx"),
     (r"night_mei_", "af_aoede"),
     (r"night_sam_", "bm_daniel"),
+    (r"flea_(done|artisan_)", "bf_isabella"),
+    (r"flea_(?!word_)", "bm_george"),
     (r"pier_(done|lia_)", "af_nova"),
     (r"pier_(?!word_)", "am_eric"),
     (r"winter_(?!word_)", "bf_alice"),

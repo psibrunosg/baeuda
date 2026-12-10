@@ -118,6 +118,7 @@ export const ACTIVE_WORLD_MAPS: readonly WorldMapId[] = [
   'harbor',
   'amusement_park',
   'night_market',
+  'flea_market',
   'winter_village',
 ];
 
@@ -674,6 +675,19 @@ export const WORLD_MAP_REGISTRY: Record<WorldMapId, WorldMapConfig> = {
     id: 'night_market',
     icon: '🏮',
     label: 'Street Food Night Market',
+    kind: 'exterior',
+    defaultSpawn: { x: 0, y: 0.06, z: 4.4, yaw: Math.PI },
+    bounds: { minX: -4.8, maxX: 4.8, minZ: -3.4, maxZ: 5.6 },
+    cameraOffset: [0, 15.4, 12.6],
+    cameraTargetOffset: [0, 0.35, -3.1],
+    shadowFrustum: { left: -10, right: 10, top: 10, bottom: -10, far: 36 },
+    contactShadowScale: 18,
+    portraitPullback: 0.7,
+  },
+  flea_market: {
+    id: 'flea_market',
+    icon: '🏺',
+    label: 'Open-Air Flea Market',
     kind: 'exterior',
     defaultSpawn: { x: 0, y: 0.06, z: 4.4, yaw: Math.PI },
     bounds: { minX: -4.8, maxX: 4.8, minZ: -3.4, maxZ: 5.6 },
